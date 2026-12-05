@@ -2,12 +2,26 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { Loader2, MapPin, Search } from 'lucide-react';
-import { AddressSuggestion, ResolvedAddress, newSessionToken, resolveAddress, suggestAddresses } from '@/lib/api/places';
+import {
+  AddressSuggestion,
+  ResolvedAddress,
+  getPlacesStatus,
+  newSessionToken,
+  resolveAddress,
+  suggestAddresses,
+} from '@/lib/api/places';
 import { cn } from '@/lib/utils';
 
 interface AddressSearchProps {
   onSelect: (address: ResolvedAddress) => void;
 }
+
+// Asked once per page load and shared by every address card
+let statusPromise: Promise<boolean> | null = null;
+const suggestionsEnabled = () =>
+  (statusPromise ??= getPlacesStatus()
+    .then((s) => s.enabled === true)
+    .catch(() => false));
 
 /**
  * Optional address search that fills the fields below it. Typing the address
@@ -20,10 +34,19 @@ export function AddressSearch({ onSelect }: AddressSearchProps) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [loading, setLoading] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
+  // Hidden until core confirms suggestions are switched on
+  const [unavailable, setUnavailable] = useState(true);
   const [notice, setNotice] = useState('');
   const sessionRef = useRef<string>('');
   const requestRef = useRef(0);
+
+  useEffect(() => {
+    let active = true;
+    suggestionsEnabled().then((on) => active && setUnavailable(!on));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const text = query.trim();
