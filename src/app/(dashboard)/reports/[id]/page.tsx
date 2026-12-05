@@ -210,7 +210,7 @@ export default function ReportDetailsPage() {
         <ReportNavigation currentPage="edit" />
         <div className="mx-auto max-w-3xl space-y-4 p-6">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="rounded-xl border border-gray-200 bg-white p-6">
+            <div key={i} className="rounded-xl border border-gray-200 bg-surface p-6">
               <div className="mb-4 h-6 w-48 animate-pulse rounded bg-gray-200" />
               <div className="h-16 w-full animate-pulse rounded bg-gray-100" />
             </div>
@@ -226,7 +226,7 @@ export default function ReportDetailsPage() {
     <div>
       <ReportNavigation currentPage="edit" report={report} />
 
-      <div className="sticky top-0 z-20 border-b border-gray-200 bg-white/95 backdrop-blur">
+      <div className="sticky top-0 z-20 border-b border-gray-200 bg-surface/95 backdrop-blur">
         <div className="flex items-center justify-between gap-3 px-6 py-3">
           <div className="flex min-w-0 items-center gap-3">
             <p className="truncate text-sm text-gray-500">
@@ -239,7 +239,7 @@ export default function ReportDetailsPage() {
               <button
                 onClick={confirmUnpublish}
                 disabled={!!saving}
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-surface px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
               >
                 <EyeOff className="h-4 w-4" />
                 {saving === 'unpublish' ? 'Unpublishing…' : 'Unpublish'}
@@ -281,7 +281,7 @@ export default function ReportDetailsPage() {
             </p>
           )}
 
-          <section className="rounded-xl border border-gray-200 border-t-4 border-t-primary bg-white p-6 shadow-sm">
+          <section className="rounded-xl border border-gray-200 border-t-4 border-t-primary bg-surface p-6 shadow-sm">
             <label htmlFor="report-title" className="sr-only">
               Report title
             </label>
@@ -317,7 +317,7 @@ export default function ReportDetailsPage() {
         </main>
 
         <aside className="hidden w-60 shrink-0 xl:block">
-          <div className="sticky top-20 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="sticky top-20 rounded-xl border border-gray-200 bg-surface p-4 shadow-sm">
             <h2 className="mb-3 px-2 text-sm font-semibold text-gray-900">Add a question</h2>
             <QuestionTypePalette
               onPick={(type) => {

@@ -219,7 +219,7 @@ function SurveyResponseTrendsCard({
               className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors ${
                 hasCustomFilter || showFilterDrawer
                   ? 'bg-indigo-50 border-indigo-200 text-indigo-700'
-                  : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+                  : 'bg-surface border-gray-200 text-gray-600 hover:bg-gray-50'
               }`}
             >
               <Filter className="w-3.5 h-3.5" />
@@ -247,7 +247,7 @@ function SurveyResponseTrendsCard({
                 <select
                   value={orgId}
                   onChange={(e) => handleOrgChange(e.target.value)}
-                  className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+                  className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
                 >
                   {renderOrgOptions(organizations)}
                 </select>
@@ -260,7 +260,7 @@ function SurveyResponseTrendsCard({
               <select
                 value={getTimeValue(timeframe, month)}
                 onChange={(e) => handleTimeChange(e.target.value)}
-                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
               >
                 {renderTimeFilterOptions(availableMonths)}
               </select>
@@ -385,7 +385,7 @@ function KYCStatusCardSection({
               className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors ${
                 hasCustomFilter || showFilterDrawer
                   ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                  : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+                  : 'bg-surface border-gray-200 text-gray-600 hover:bg-gray-50'
               }`}
             >
               <Filter className="w-3.5 h-3.5" />
@@ -413,7 +413,7 @@ function KYCStatusCardSection({
                 <select
                   value={orgId}
                   onChange={(e) => handleOrgChange(e.target.value)}
-                  className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+                  className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
                 >
                   {renderOrgOptions(organizations)}
                 </select>
@@ -426,7 +426,7 @@ function KYCStatusCardSection({
               <select
                 value={getTimeValue('6months', month)}
                 onChange={(e) => handleTimeChange(e.target.value)}
-                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
               >
                 {renderTimeFilterOptions(availableMonths)}
               </select>
@@ -565,7 +565,7 @@ function RecentActivityCardSection({
               className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors ${
                 hasCustomFilter || showFilterDrawer
                   ? 'bg-orange-50 border-orange-200 text-orange-700'
-                  : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+                  : 'bg-surface border-gray-200 text-gray-600 hover:bg-gray-50'
               }`}
             >
               <Filter className="w-3.5 h-3.5" />
@@ -588,7 +588,7 @@ function RecentActivityCardSection({
                 <select
                   value={orgId}
                   onChange={(e) => handleOrgChange(e.target.value)}
-                  className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+                  className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
                 >
                   {renderOrgOptions(organizations)}
                 </select>
@@ -601,7 +601,7 @@ function RecentActivityCardSection({
               <select
                 value={getTimeValue('6months', month)}
                 onChange={(e) => handleTimeChange(e.target.value)}
-                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
               >
                 {renderTimeFilterOptions(availableMonths)}
               </select>
@@ -699,7 +699,7 @@ function RegionalDistributionCardSection({
               <CardTitle>Regional Distribution</CardTitle>
               <div className="group relative">
                 <Info className="w-4 h-4 text-gray-400 cursor-help" />
-                <div className="absolute left-0 bottom-full mb-2 hidden group-hover:block w-72 p-2.5 bg-gray-900 text-white text-xs rounded-lg shadow-lg z-50">
+                <div className="absolute left-0 bottom-full mb-2 hidden group-hover:block w-72 p-2.5 bg-gray-900 text-gray-50 text-xs rounded-lg shadow-lg z-50">
                   Dynamic geographical breakdown aggregated directly from active Portfolio projects and beneficiary counts in MongoDB.
                 </div>
               </div>
@@ -715,7 +715,7 @@ function RegionalDistributionCardSection({
                 className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors ${
                   hasCustomFilter || showFilterDrawer
                     ? 'bg-blue-50 border-blue-200 text-blue-700'
-                    : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+                    : 'bg-surface border-gray-200 text-gray-600 hover:bg-gray-50'
                 }`}
               >
                 <Filter className="w-3.5 h-3.5" />
@@ -743,7 +743,7 @@ function RegionalDistributionCardSection({
               <select
                 value={orgId}
                 onChange={(e) => handleOrgChange(e.target.value)}
-                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
               >
                 {renderOrgOptions(organizations)}
               </select>
@@ -772,7 +772,7 @@ function RegionalDistributionCardSection({
             {data.map((region, index) => (
               <div
                 key={index}
-                className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:bg-white hover:border-gray-300 transition-all shadow-sm"
+                className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:bg-surface hover:border-gray-300 transition-all shadow-sm"
               >
                 <h4 className="text-xs font-bold text-gray-700 tracking-wider mb-3 uppercase">
                   {region.region.replace(/_/g, ' ')}
@@ -891,11 +891,11 @@ export default function OverviewPage() {
   if (loading && !dashboardStats) {
     return (
       <div className="space-y-6">
-        <div className="h-20 bg-white rounded-xl border border-gray-200 p-5 animate-pulse"></div>
+        <div className="h-20 bg-surface rounded-xl border border-gray-200 p-5 animate-pulse"></div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-3">
           {[...Array(7)].map((_, i) => (
-            <div key={i} className="bg-white rounded-xl border border-gray-200/90 p-3 sm:p-3.5 min-h-[104px] flex flex-col justify-between">
+            <div key={i} className="bg-surface rounded-xl border border-gray-200/90 p-3 sm:p-3.5 min-h-[104px] flex flex-col justify-between">
               <div className="flex items-start justify-between mb-2">
                 <div className="h-3 w-16 bg-gray-200 rounded animate-pulse"></div>
                 <div className="h-5 w-5 bg-gray-200 rounded animate-pulse"></div>
@@ -906,11 +906,11 @@ export default function OverviewPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-white rounded-lg border border-gray-200 p-6">
+          <div className="lg:col-span-2 bg-surface rounded-lg border border-gray-200 p-6">
             <div className="h-5 w-40 bg-gray-200 rounded animate-pulse mb-4"></div>
             <div className="h-64 bg-gray-100 rounded-lg animate-pulse"></div>
           </div>
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="h-5 w-36 bg-gray-200 rounded animate-pulse mb-4"></div>
             <div className="h-52 bg-gray-100 rounded-lg animate-pulse"></div>
           </div>
@@ -937,7 +937,7 @@ export default function OverviewPage() {
   return (
     <div className="space-y-6">
       {/* Unified Global Filter Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-xl border border-gray-200 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface p-4 sm:p-5 rounded-xl border border-gray-200 shadow-sm">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">Dashboard Overview</h1>
           <p className="text-xs text-gray-500 mt-0.5">
@@ -951,7 +951,7 @@ export default function OverviewPage() {
                 Organization
               </label>
               <select
-                className="w-full truncate px-3 py-2 text-sm font-medium border border-gray-200 rounded-lg bg-gray-50/50 hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer transition-colors pr-8 text-gray-800"
+                className="w-full truncate px-3 py-2 text-sm font-medium border border-gray-200 rounded-lg bg-gray-50/50 hover:bg-surface focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer transition-colors pr-8 text-gray-800"
                 value={organizationId}
                 onChange={(e) => setOrganizationId(e.target.value)}
                 style={{
@@ -972,7 +972,7 @@ export default function OverviewPage() {
             <select
               value={getTimeValue(timeframe, monthFilter)}
               onChange={(e) => handleGlobalTimeChange(e.target.value)}
-              className="w-full truncate px-3 py-2 text-sm font-medium border border-gray-200 rounded-lg bg-gray-50/50 hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer transition-colors pr-8 text-gray-800"
+              className="w-full truncate px-3 py-2 text-sm font-medium border border-gray-200 rounded-lg bg-gray-50/50 hover:bg-surface focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer transition-colors pr-8 text-gray-800"
               style={{
                 backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`,
                 backgroundRepeat: 'no-repeat',

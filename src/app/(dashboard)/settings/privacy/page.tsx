@@ -127,7 +127,7 @@ export default function PrivacySettingsPage() {
           <button
             onClick={handleSave}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -140,10 +140,10 @@ export default function PrivacySettingsPage() {
       </div>
 
       {/* Privacy Settings */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center gap-3 mb-6">
           <div className="p-2 bg-blue-100 rounded-lg">
-            <Eye className="w-5 h-5 text-[#5B94E5]" />
+            <Eye className="w-5 h-5 text-primary" />
           </div>
           <div>
             <h2 className="text-lg font-medium text-gray-900">Privacy Settings</h2>
@@ -165,7 +165,7 @@ export default function PrivacySettingsPage() {
                     value={option.value}
                     checked={settings.profileVisibility === option.value}
                     onChange={(e) => handleSettingChange('profileVisibility', e.target.value)}
-                    className="h-4 w-4 text-[#5B94E5] border-gray-300 focus:ring-[#5B94E5] cursor-pointer"
+                    className="h-4 w-4 text-primary border-gray-300 focus:ring-primary cursor-pointer"
                   />
                   <div className="ml-3">
                     <p className="text-sm font-medium text-gray-900">{option.label}</p>
@@ -184,12 +184,12 @@ export default function PrivacySettingsPage() {
               </div>
               <button
                 onClick={() => handleSettingChange('dataSharing', !settings.dataSharing)}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${
-                  settings.dataSharing ? 'bg-[#5B94E5]' : 'bg-gray-200'
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+                  settings.dataSharing ? 'bg-primary' : 'bg-gray-200'
                 }`}
               >
                 <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                  className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${
                     settings.dataSharing ? 'translate-x-6' : 'translate-x-1'
                   }`}
                 />
@@ -203,12 +203,12 @@ export default function PrivacySettingsPage() {
               </div>
               <button
                 onClick={() => handleSettingChange('analyticsOptOut', !settings.analyticsOptOut)}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${
-                  settings.analyticsOptOut ? 'bg-[#5B94E5]' : 'bg-gray-200'
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+                  settings.analyticsOptOut ? 'bg-primary' : 'bg-gray-200'
                 }`}
               >
                 <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                  className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${
                     settings.analyticsOptOut ? 'translate-x-6' : 'translate-x-1'
                   }`}
                 />
@@ -222,12 +222,12 @@ export default function PrivacySettingsPage() {
               </div>
               <button
                 onClick={() => handleSettingChange('cookieConsent', !settings.cookieConsent)}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${
-                  settings.cookieConsent ? 'bg-[#5B94E5]' : 'bg-gray-200'
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+                  settings.cookieConsent ? 'bg-primary' : 'bg-gray-200'
                 }`}
               >
                 <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                  className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${
                     settings.cookieConsent ? 'translate-x-6' : 'translate-x-1'
                   }`}
                 />
@@ -238,7 +238,7 @@ export default function PrivacySettingsPage() {
       </div>
 
       {/* Security Settings */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center gap-3 mb-6">
           <div className="p-2 bg-green-100 rounded-lg">
             <Shield className="w-5 h-5 text-green-600" />
@@ -266,7 +266,7 @@ export default function PrivacySettingsPage() {
               </span>
               <button
                 onClick={() => handleSettingChange('twoFactorAuth', !settings.twoFactorAuth)}
-                className="px-3 py-1 text-sm text-[#5B94E5] border border-[#5B94E5] rounded hover:bg-blue-50 transition-colors cursor-pointer"
+                className="px-3 py-1 text-sm text-primary border border-primary rounded hover:bg-blue-50 transition-colors cursor-pointer"
               >
                 {settings.twoFactorAuth ? 'Disable' : 'Enable'}
               </button>
@@ -281,7 +281,7 @@ export default function PrivacySettingsPage() {
               <select
                 value={settings.sessionTimeout}
                 onChange={(e) => handleSettingChange('sessionTimeout', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] cursor-pointer"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary cursor-pointer"
               >
                 {sessionTimeoutOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -298,7 +298,7 @@ export default function PrivacySettingsPage() {
               <select
                 value={settings.dataRetention}
                 onChange={(e) => handleSettingChange('dataRetention', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] cursor-pointer"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary cursor-pointer"
               >
                 {dataRetentionOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -325,7 +325,7 @@ export default function PrivacySettingsPage() {
       </div>
 
       {/* Data Management */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center gap-3 mb-6">
           <div className="p-2 bg-purple-100 rounded-lg">
             <Database className="w-5 h-5 text-purple-600" />
@@ -359,7 +359,7 @@ export default function PrivacySettingsPage() {
                       value={option.value}
                       checked={settings.exportFormat === option.value}
                       onChange={(e) => handleSettingChange('exportFormat', e.target.value)}
-                      className="h-4 w-4 text-[#5B94E5] border-gray-300 focus:ring-[#5B94E5] cursor-pointer"
+                      className="h-4 w-4 text-primary border-gray-300 focus:ring-primary cursor-pointer"
                     />
                     <div className="ml-3">
                       <p className="text-sm font-medium text-gray-900">{option.label}</p>
@@ -372,7 +372,7 @@ export default function PrivacySettingsPage() {
 
             <button
               onClick={handleDataExport}
-              className="px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors cursor-pointer"
+              className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors cursor-pointer"
             >
               Export Data
             </button>
@@ -387,7 +387,7 @@ export default function PrivacySettingsPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-red-200 rounded p-3 mb-4">
+            <div className="bg-surface border border-red-200 rounded p-3 mb-4">
               <p className="text-sm text-gray-700 mb-2">
                 <strong>Warning:</strong> This action cannot be undone. All your projects, metrics, 
                 reports, and data will be permanently deleted.
@@ -413,7 +413,7 @@ export default function PrivacySettingsPage() {
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+          <div className="bg-surface rounded-lg p-6 max-w-md w-full mx-4">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-red-100 rounded-lg">
                 <AlertTriangle className="w-6 h-6 text-red-600" />

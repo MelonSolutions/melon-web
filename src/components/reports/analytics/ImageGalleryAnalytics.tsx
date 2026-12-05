@@ -27,7 +27,7 @@ export default function ImageGalleryAnalytics({ stats }: { stats: ImageStats }) 
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="block aspect-square rounded-lg overflow-hidden border border-gray-200 hover:border-[#5B94E5] hover:shadow-md transition-all group"
+              className="block aspect-square rounded-lg overflow-hidden border border-gray-200 hover:border-primary hover:shadow-md transition-all group"
             >
               <img
                 src={url}

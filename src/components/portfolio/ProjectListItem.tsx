@@ -37,7 +37,7 @@ export function ProjectListItem({ project }: ProjectListItemProps) {
           <div className="min-w-0 flex-1">
             <Link
               href={`/portfolio/${project._id}`}
-              className="text-sm font-medium text-gray-900 hover:text-[#5B94E5] transition-colors"
+              className="text-sm font-medium text-gray-900 hover:text-primary transition-colors"
             >
               {project.title}
             </Link>
@@ -75,7 +75,7 @@ export function ProjectListItem({ project }: ProjectListItemProps) {
         <div className="flex items-center gap-3">
           <div className="w-20 bg-gray-200 rounded-full h-1.5">
             <div
-              className="bg-[#5B94E5] h-1.5 rounded-full transition-all duration-300"
+              className="bg-primary h-1.5 rounded-full transition-all duration-300"
               style={{ width: `${project.progressPercentage}%` }}
             />
           </div>
@@ -117,7 +117,7 @@ export function ProjectListItem({ project }: ProjectListItemProps) {
       <td className="px-6 py-4 whitespace-nowrap text-right">
         <Link
           href={`/portfolio/${project._id}`}
-          className="text-sm font-medium text-[#5B94E5] hover:text-[#4A7BC8] transition-colors"
+          className="text-sm font-medium text-primary hover:text-primary-hover transition-colors"
         >
           View
         </Link>

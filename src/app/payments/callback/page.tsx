@@ -106,7 +106,7 @@ export default function PaymentCallbackPage() {
 
   return (
     <div className="max-w-md mx-auto p-6 mt-20">
-      <div className="bg-white rounded-lg shadow p-6 text-center">
+      <div className="bg-surface rounded-lg shadow p-6 text-center">
         {isLoading && (
           <div>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>

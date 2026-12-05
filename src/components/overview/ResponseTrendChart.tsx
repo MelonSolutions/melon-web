@@ -65,19 +65,19 @@ export const ResponseTrendChart: React.FC<ResponseTrendChartProps> = ({ data }) 
               <stop offset="95%" stopColor="#5B94E5" stopOpacity={0.01} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid)" />
           <XAxis
             dataKey="date"
             tickFormatter={formatDate}
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 11, fill: '#9CA3AF' }}
+            tick={{ fontSize: 11, fill: 'var(--color-gray-400)' }}
             minTickGap={40}
           />
           <YAxis
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 11, fill: '#9CA3AF' }}
+            tick={{ fontSize: 11, fill: 'var(--color-gray-400)' }}
             width={40}
             allowDecimals={false}
             domain={[0, getYAxisUpperDomain(maxCount)]}
@@ -86,8 +86,8 @@ export const ResponseTrendChart: React.FC<ResponseTrendChartProps> = ({ data }) 
             labelFormatter={formatDate}
             formatter={(value: number) => [value, 'Responses']}
             contentStyle={{
-              backgroundColor: '#FFF',
-              border: '1px solid #E5E7EB',
+              backgroundColor: 'var(--chart-tooltip-bg)',
+              border: '1px solid var(--chart-tooltip-border)',
               borderRadius: '8px',
               boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
               fontSize: '13px',

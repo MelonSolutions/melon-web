@@ -107,7 +107,7 @@ export default function CreateImpactMetricPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4">
+      <div className="bg-surface border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link href="/impact-metrics" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
@@ -123,21 +123,21 @@ export default function CreateImpactMetricPage() {
             <button
               onClick={() => router.push('/impact-metrics')}
               disabled={loading}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+              className="px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
             >
               Cancel
             </button>
             <button 
               onClick={() => handleSubmit(true)}
               disabled={loading}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+              className="px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
             >
               Save as Draft
             </button>
             <button 
               onClick={() => handleSubmit(false)}
               disabled={!isFormValid || loading}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors disabled:opacity-50"
             >
               {loading && <Loader2 className="w-4 h-4 animate-spin" />}
               Create Metric
@@ -149,7 +149,7 @@ export default function CreateImpactMetricPage() {
       {/* Form Content */}
       <div className="max-w-4xl mx-auto p-6 space-y-8">
         {/* Basic Information */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <h2 className="text-lg font-medium text-gray-900 mb-6">Basic Information</h2>
           
           <div className="grid grid-cols-1 gap-6">
@@ -161,7 +161,7 @@ export default function CreateImpactMetricPage() {
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                 placeholder="e.g., Number of Households Reached"
                 required
               />
@@ -175,7 +175,7 @@ export default function CreateImpactMetricPage() {
                 value={formData.description}
                 onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
                 rows={3}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors resize-none"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors resize-none"
                 placeholder="Brief description of what this metric measures"
               />
             </div>
@@ -188,7 +188,7 @@ export default function CreateImpactMetricPage() {
                 <select
                   value={formData.metricType}
                   onChange={(e) => setFormData(prev => ({ ...prev, metricType: e.target.value as MetricType }))}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] bg-white transition-colors"
+                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-surface transition-colors"
                   required
                 >
                   {metricTypes.map(type => (
@@ -207,7 +207,7 @@ export default function CreateImpactMetricPage() {
                   type="number"
                   value={formData.scoringWeight || ''}
                   onChange={(e) => setFormData(prev => ({ ...prev, scoringWeight: Number(e.target.value) }))}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   placeholder="20"
                   min="1"
                   max="100"
@@ -220,7 +220,7 @@ export default function CreateImpactMetricPage() {
         </div>
 
         {/* Target & Timeline */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <h2 className="text-lg font-medium text-gray-900 mb-6">Target & Timeline</h2>
           
           <div className="grid grid-cols-1 gap-6">
@@ -233,7 +233,7 @@ export default function CreateImpactMetricPage() {
                   type="number"
                   value={formData.target || ''}
                   onChange={(e) => setFormData(prev => ({ ...prev, target: Number(e.target.value) }))}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   placeholder="1000"
                   min="1"
                   required
@@ -248,7 +248,7 @@ export default function CreateImpactMetricPage() {
                   type="number"
                   value={formData.actualValue || ''}
                   onChange={(e) => setFormData(prev => ({ ...prev, actualValue: Number(e.target.value) }))}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   placeholder="0"
                   min="0"
                 />
@@ -265,7 +265,7 @@ export default function CreateImpactMetricPage() {
                   type="date"
                   value={formData.startDate}
                   onChange={(e) => setFormData(prev => ({ ...prev, startDate: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   required
                 />
               </div>
@@ -278,7 +278,7 @@ export default function CreateImpactMetricPage() {
                   type="date"
                   value={formData.endDate}
                   onChange={(e) => setFormData(prev => ({ ...prev, endDate: e.target.value }))}
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   required
                 />
               </div>
@@ -287,7 +287,7 @@ export default function CreateImpactMetricPage() {
         </div>
 
         {/* Report Integration */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <h2 className="text-lg font-medium text-gray-900 mb-6">Report Integration</h2>
           <p className="text-sm text-gray-500 mb-6">Link this metric to a report question for automatic data updates</p>
           
@@ -298,7 +298,7 @@ export default function CreateImpactMetricPage() {
         </div>
 
         {/* Tags & Classification */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <h2 className="text-lg font-medium text-gray-900 mb-6">Tags & Classification</h2>
           
           <div>
@@ -308,13 +308,13 @@ export default function CreateImpactMetricPage() {
                 value={newTag}
                 onChange={(e) => setNewTag(e.target.value)}
                 onKeyPress={handleKeyPress}
-                className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                 placeholder="Add a tag"
               />
               <button
                 type="button"
                 onClick={handleAddTag}
-                className="px-4 py-2 bg-[#5B94E5] text-white rounded-lg hover:bg-[#4A7BC8] transition-colors"
+                className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover transition-colors"
               >
                 <Plus className="w-4 h-4" />
               </button>

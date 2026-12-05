@@ -262,11 +262,11 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       <div 
-        className="fixed inset-0 backdrop-blur-sm bg-black/30" 
+        className="fixed inset-0 bg-black/30" 
         onClick={handleClose} 
       />
       
-      <div className="relative bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-hidden border border-gray-200">
+      <div className="relative bg-surface rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-hidden border border-gray-200">
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <div>
             <h3 className="text-lg font-semibold text-gray-900">Import CSV Data</h3>
@@ -282,7 +282,7 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
         </div>
 
         <div className="p-6 max-h-[70vh] overflow-y-auto">
-          <div className="mb-6 p-4 bg-[#5B94E5]/5 border border-[#5B94E5]/20 rounded-lg">
+          <div className="mb-6 p-4 bg-primary/5 border border-primary/20 rounded-lg">
             <div className="flex items-center justify-between">
               <div>
                 <h4 className="text-sm font-medium text-gray-900 mb-1">Need a sample format?</h4>
@@ -290,7 +290,7 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
               </div>
               <button
                 onClick={generateSampleCSV}
-                className="cursor-pointer flex items-center gap-2 px-3 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+                className="cursor-pointer flex items-center gap-2 px-3 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
                 disabled={isProcessing}
               >
                 <Download className="w-4 h-4" />
@@ -306,7 +306,7 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
             <div 
               className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors cursor-pointer ${
                 isDragOver 
-                  ? 'border-[#5B94E5] bg-[#5B94E5]/5' 
+                  ? 'border-primary bg-primary/5' 
                   : file 
                   ? 'border-green-400 bg-green-50'
                   : 'border-gray-300 hover:border-gray-400'
@@ -354,7 +354,7 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
                 type="text"
                 value={importName}
                 onChange={(e) => setImportName(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] outline-none"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none"
                 placeholder="Enter name for this dataset"
                 disabled={isProcessing}
               />
@@ -372,7 +372,7 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
                   <select
                     value={mappings.latitude}
                     onChange={(e) => setMappings(prev => ({ ...prev, latitude: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] outline-none"
+                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none"
                     disabled={isProcessing}
                   >
                     <option value="">Select column...</option>
@@ -389,7 +389,7 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
                   <select
                     value={mappings.longitude}
                     onChange={(e) => setMappings(prev => ({ ...prev, longitude: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] outline-none"
+                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none"
                     disabled={isProcessing}
                   >
                     <option value="">Select column...</option>
@@ -406,7 +406,7 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
                   <select
                     value={mappings.label}
                     onChange={(e) => setMappings(prev => ({ ...prev, label: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] outline-none"
+                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none"
                     disabled={isProcessing}
                   >
                     <option value="">Select column...</option>
@@ -423,7 +423,7 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
                   <select
                     value={mappings.region}
                     onChange={(e) => setMappings(prev => ({ ...prev, region: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] outline-none"
+                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none"
                     disabled={isProcessing}
                   >
                     <option value="">Select column...</option>
@@ -503,14 +503,14 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
             <button
               onClick={handleClose}
               disabled={isProcessing}
-              className="cursor-pointer px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+              className="cursor-pointer px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               onClick={handleImport}
               disabled={!file || !mappings.latitude || !mappings.longitude || isProcessing}
-              className="cursor-pointer px-6 py-2 text-sm font-medium text-white bg-[#5B94E5] rounded-lg hover:bg-[#4A7BC8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+              className="cursor-pointer px-6 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
             >
               {isProcessing ? (
                 <>

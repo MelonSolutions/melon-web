@@ -335,7 +335,7 @@ export default function RestrictionEditorModal({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+      <div className="bg-surface rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -381,7 +381,7 @@ export default function RestrictionEditorModal({
                     onClick={() => setSelectedStatus(option.value)}
                     className={`
                       px-4 py-3 rounded-xl text-left border-2 transition-all
-                      ${isSelected ? `${option.color} border-current ring-2 ring-offset-1 ring-blue-500` : 'bg-white border-gray-100 hover:border-gray-200 shadow-sm'}
+                      ${isSelected ? `${option.color} border-current ring-2 ring-offset-1 ring-blue-500` : 'bg-surface border-gray-100 hover:border-gray-200 shadow-sm'}
                     `}
                   >
                     <div className="font-bold text-sm mb-1">{option.label}</div>
@@ -410,7 +410,7 @@ export default function RestrictionEditorModal({
                   <div key={feature.key} className={`border rounded-xl p-4 transition-colors ${hasChanged ? 'border-blue-200 bg-blue-50/50' : 'border-gray-100 bg-gray-50/30'}`}>
                     <div className="flex flex-col md:flex-row md:items-center gap-4">
                       <div className="flex-1 flex gap-3">
-                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${hasChanged ? 'bg-blue-100 text-blue-600' : 'bg-white text-gray-400 border border-gray-100'}`}>
+                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${hasChanged ? 'bg-blue-100 text-blue-600' : 'bg-surface text-gray-400 border border-gray-100'}`}>
                           <Icon className="w-5 h-5" />
                         </div>
                         <div>
@@ -429,7 +429,7 @@ export default function RestrictionEditorModal({
                             onClick={() => handleAccessLevelChange(feature.key, level.value)}
                             className={`
                               px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border-2 transition-all
-                              ${currentLevel === level.value ? `${getAccessLevelColor(level.value)} border-current` : 'bg-white text-gray-400 border-gray-100 hover:border-gray-200'}
+                              ${currentLevel === level.value ? `${getAccessLevelColor(level.value)} border-current` : 'bg-surface text-gray-400 border-gray-100 hover:border-gray-200'}
                             `}
                           >
                             {level.label}
@@ -458,7 +458,7 @@ export default function RestrictionEditorModal({
                 }`}
               >
                 <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                  className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${
                     isWhiteLabel ? 'translate-x-6' : 'translate-x-1'
                   }`}
                 />

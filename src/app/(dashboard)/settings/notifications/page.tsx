@@ -197,7 +197,7 @@ export default function NotificationSettingsPage() {
           <button
             onClick={handleSave}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -210,7 +210,7 @@ export default function NotificationSettingsPage() {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <h2 className="text-lg font-medium text-gray-900 mb-4">Quick Actions</h2>
         <div className="flex flex-wrap gap-3">
           <button
@@ -250,7 +250,7 @@ export default function NotificationSettingsPage() {
       </div>
 
       {/* Notification Matrix */}
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="bg-surface rounded-lg border border-gray-200 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-200">
           <h2 className="text-lg font-medium text-gray-900">Notification Preferences</h2>
           <p className="text-sm text-gray-500 mt-1">Choose how you want to be notified for each type of activity</p>
@@ -283,7 +283,7 @@ export default function NotificationSettingsPage() {
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-surface divide-y divide-gray-200">
               {notificationTypes.map((type) => (
                 <tr key={type.id} className="hover:bg-gray-50">
                   <td className="px-6 py-4">
@@ -303,12 +303,12 @@ export default function NotificationSettingsPage() {
                   <td className="px-6 py-4 text-center">
                     <button
                       onClick={() => handleToggle('email', type.id)}
-                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${
-                        settings.email[type.id as keyof typeof settings.email] ? 'bg-[#5B94E5]' : 'bg-gray-200'
+                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+                        settings.email[type.id as keyof typeof settings.email] ? 'bg-primary' : 'bg-gray-200'
                       }`}
                     >
                       <span
-                        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                        className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${
                           settings.email[type.id as keyof typeof settings.email] ? 'translate-x-6' : 'translate-x-1'
                         }`}
                       />
@@ -317,12 +317,12 @@ export default function NotificationSettingsPage() {
                   <td className="px-6 py-4 text-center">
                     <button
                       onClick={() => handleToggle('push', type.id)}
-                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${
-                        settings.push[type.id as keyof typeof settings.push] ? 'bg-[#5B94E5]' : 'bg-gray-200'
+                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+                        settings.push[type.id as keyof typeof settings.push] ? 'bg-primary' : 'bg-gray-200'
                       }`}
                     >
                       <span
-                        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                        className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${
                           settings.push[type.id as keyof typeof settings.push] ? 'translate-x-6' : 'translate-x-1'
                         }`}
                       />
@@ -331,12 +331,12 @@ export default function NotificationSettingsPage() {
                   <td className="px-6 py-4 text-center">
                     <button
                       onClick={() => handleToggle('inApp', type.id)}
-                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${
-                        settings.inApp[type.id as keyof typeof settings.inApp] ? 'bg-[#5B94E5]' : 'bg-gray-200'
+                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+                        settings.inApp[type.id as keyof typeof settings.inApp] ? 'bg-primary' : 'bg-gray-200'
                       }`}
                     >
                       <span
-                        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                        className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${
                           settings.inApp[type.id as keyof typeof settings.inApp] ? 'translate-x-6' : 'translate-x-1'
                         }`}
                       />
@@ -350,7 +350,7 @@ export default function NotificationSettingsPage() {
       </div>
 
       {/* Timing & Frequency */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <h2 className="text-lg font-medium text-gray-900 mb-6">Timing & Frequency</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -361,7 +361,7 @@ export default function NotificationSettingsPage() {
             <select
               value={settings.frequency.digestFrequency}
               onChange={(e) => handleFrequencyChange('digestFrequency', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] cursor-pointer"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary cursor-pointer"
             >
               <option value="daily">Daily</option>
               <option value="weekly">Weekly</option>
@@ -377,7 +377,7 @@ export default function NotificationSettingsPage() {
             <select
               value={settings.frequency.reminderTiming}
               onChange={(e) => handleFrequencyChange('reminderTiming', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] cursor-pointer"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary cursor-pointer"
             >
               <option value="1hour">1 hour before</option>
               <option value="24hours">24 hours before</option>
@@ -389,7 +389,7 @@ export default function NotificationSettingsPage() {
       </div>
 
       {/* Quiet Hours */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-lg font-medium text-gray-900">Quiet Hours</h2>
@@ -397,12 +397,12 @@ export default function NotificationSettingsPage() {
           </div>
           <button
             onClick={() => handleQuietHoursChange('enabled', !settings.frequency.quietHours.enabled)}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${
-              settings.frequency.quietHours.enabled ? 'bg-[#5B94E5]' : 'bg-gray-200'
+            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+              settings.frequency.quietHours.enabled ? 'bg-primary' : 'bg-gray-200'
             }`}
           >
             <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+              className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${
                 settings.frequency.quietHours.enabled ? 'translate-x-6' : 'translate-x-1'
               }`}
             />
@@ -419,7 +419,7 @@ export default function NotificationSettingsPage() {
                 type="time"
                 value={settings.frequency.quietHours.start}
                 onChange={(e) => handleQuietHoursChange('start', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5]"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
                 />
             </div>
             <div>
@@ -430,7 +430,7 @@ export default function NotificationSettingsPage() {
                 type="time"
                 value={settings.frequency.quietHours.end}
                 onChange={(e) => handleQuietHoursChange('end', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5]"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
               />
             </div>
           </div>

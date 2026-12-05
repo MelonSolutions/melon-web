@@ -187,11 +187,11 @@ export default function SettingsPage() {
               </div>
               <button
                 onClick={() => setNotifications(prev => ({ ...prev, [item.key]: !prev[item.key as keyof typeof prev] }))}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${notifications[item.key as keyof typeof notifications] ? 'bg-[#5B94E5]' : 'bg-gray-200'
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${notifications[item.key as keyof typeof notifications] ? 'bg-primary' : 'bg-gray-200'
                   }`}
               >
                 <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${notifications[item.key as keyof typeof notifications] ? 'translate-x-6' : 'translate-x-1'
+                  className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${notifications[item.key as keyof typeof notifications] ? 'translate-x-6' : 'translate-x-1'
                     }`}
                 />
               </button>
@@ -214,7 +214,7 @@ export default function SettingsPage() {
             <select
               value={privacy.profileVisibility}
               onChange={(e) => setPrivacy(prev => ({ ...prev, profileVisibility: e.target.value }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] cursor-pointer"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary cursor-pointer"
             >
               <option value="public">Public</option>
               <option value="organization">Organization Only</option>
@@ -229,11 +229,11 @@ export default function SettingsPage() {
             </div>
             <button
               onClick={() => setPrivacy(prev => ({ ...prev, dataSharing: !prev.dataSharing }))}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${privacy.dataSharing ? 'bg-[#5B94E5]' : 'bg-gray-200'
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${privacy.dataSharing ? 'bg-primary' : 'bg-gray-200'
                 }`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${privacy.dataSharing ? 'translate-x-6' : 'translate-x-1'
+                className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${privacy.dataSharing ? 'translate-x-6' : 'translate-x-1'
                   }`}
               />
             </button>
@@ -246,11 +246,11 @@ export default function SettingsPage() {
             </div>
             <button
               onClick={() => setPrivacy(prev => ({ ...prev, analyticsOptOut: !prev.analyticsOptOut }))}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${privacy.analyticsOptOut ? 'bg-[#5B94E5]' : 'bg-gray-200'
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${privacy.analyticsOptOut ? 'bg-primary' : 'bg-gray-200'
                 }`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${privacy.analyticsOptOut ? 'translate-x-6' : 'translate-x-1'
+                className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${privacy.analyticsOptOut ? 'translate-x-6' : 'translate-x-1'
                   }`}
               />
             </button>
@@ -263,11 +263,11 @@ export default function SettingsPage() {
             </div>
             <button
               onClick={() => setPrivacy(prev => ({ ...prev, twoFactorAuth: !prev.twoFactorAuth }))}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${privacy.twoFactorAuth ? 'bg-[#5B94E5]' : 'bg-gray-200'
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${privacy.twoFactorAuth ? 'bg-primary' : 'bg-gray-200'
                 }`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${privacy.twoFactorAuth ? 'translate-x-6' : 'translate-x-1'
+                className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${privacy.twoFactorAuth ? 'translate-x-6' : 'translate-x-1'
                   }`}
               />
             </button>
@@ -314,7 +314,7 @@ export default function SettingsPage() {
             <select
               value={preferences.language}
               onChange={(e) => setPreferences(prev => ({ ...prev, language: e.target.value }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] cursor-pointer"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary cursor-pointer"
             >
               <option value="en">English</option>
               <option value="fr">Français</option>
@@ -329,7 +329,7 @@ export default function SettingsPage() {
             <select
               value={preferences.timezone}
               onChange={(e) => setPreferences(prev => ({ ...prev, timezone: e.target.value }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] cursor-pointer"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary cursor-pointer"
             >
               <option value="Africa/Lagos">Africa/Lagos (WAT)</option>
               <option value="UTC">UTC</option>
@@ -345,7 +345,7 @@ export default function SettingsPage() {
             <select
               value={preferences.dateFormat}
               onChange={(e) => setPreferences(prev => ({ ...prev, dateFormat: e.target.value }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] cursor-pointer"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary cursor-pointer"
             >
               <option value="DD/MM/YYYY">DD/MM/YYYY</option>
               <option value="MM/DD/YYYY">MM/DD/YYYY</option>
@@ -360,7 +360,7 @@ export default function SettingsPage() {
             <select
               value={preferences.currency}
               onChange={(e) => setPreferences(prev => ({ ...prev, currency: e.target.value }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] cursor-pointer"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary cursor-pointer"
             >
               <option value="NGN">Nigerian Naira (₦)</option>
               <option value="USD">US Dollar ($)</option>
@@ -383,7 +383,7 @@ export default function SettingsPage() {
                 key={theme}
                 onClick={() => setPreferences(prev => ({ ...prev, theme }))}
                 className={`px-4 py-2 rounded-lg border transition-colors cursor-pointer ${preferences.theme === theme
-                  ? 'border-[#5B94E5] bg-blue-50 text-[#5B94E5]'
+                  ? 'border-primary bg-blue-50 text-primary'
                   : 'border-gray-300 hover:border-gray-400'
                   }`}
               >
@@ -497,9 +497,9 @@ export default function SettingsPage() {
               <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">Branding Live Preview</h4>
               
               {/* Preview Box mimicking part of layout */}
-              <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden flex flex-col h-48">
+              <div className="bg-surface rounded-lg border border-gray-200 shadow-sm overflow-hidden flex flex-col h-48">
                 {/* Header preview */}
-                <div className="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between">
+                <div className="bg-surface border-b border-gray-100 px-4 py-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {brandingForm.logoUrl ? (
                       <img 
@@ -583,7 +583,7 @@ export default function SettingsPage() {
       <div className="flex gap-6">
         {/* Sidebar */}
         <div className="w-64 flex-shrink-0">
-          <div className="bg-white rounded-lg border border-gray-200 p-4">
+          <div className="bg-surface rounded-lg border border-gray-200 p-4">
             <h2 className="text-lg font-medium text-gray-900 mb-4">Settings</h2>
             <nav className="space-y-1">
               {settingsTabs.map((tab) => (
@@ -591,7 +591,7 @@ export default function SettingsPage() {
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center justify-between px-3 py-2 text-sm rounded-lg transition-colors cursor-pointer ${activeTab === tab.id
-                    ? 'bg-blue-50 text-[#5B94E5] font-medium'
+                    ? 'bg-blue-50 text-primary font-medium'
                     : 'text-gray-700 hover:bg-gray-50'
                     }`}
                 >
@@ -612,7 +612,7 @@ export default function SettingsPage() {
 
         {/* Main Content */}
         <div className="flex-1">
-          <div className="bg-white rounded-lg border border-gray-200">
+          <div className="bg-surface rounded-lg border border-gray-200">
             <div className="px-6 py-4 border-b border-gray-200">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-medium text-gray-900">
@@ -622,7 +622,7 @@ export default function SettingsPage() {
                   <button
                     onClick={handleSave}
                     disabled={loading}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     {loading ? (
                       <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

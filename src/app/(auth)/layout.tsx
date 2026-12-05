@@ -16,7 +16,7 @@ export default function AuthLayout({
 }) {
   return (
     <div className="min-h-screen flex">
-      <div className="w-full lg:w-1/2 flex items-center justify-center bg-white p-8">
+      <div className="w-full lg:w-1/2 flex items-center justify-center bg-surface p-8">
         <div className="w-full max-w-md">
           {children}
         </div>
@@ -43,14 +43,14 @@ export default function AuthLayout({
           </div>
 
           <div className="text-white max-w-lg">
-            <h1 className="text-4xl text-[#FFFFFF] font-semibold mb-10 leading-tight">
+            <h1 className="text-4xl text-white font-semibold mb-10 leading-tight">
               Transform Data into Measurable Impact
             </h1>
 
             <DynamicTestimonials />
           </div>
 
-          <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-6 mt-12 shadow-xl border border-white/20 w-full max-w-lg overflow-hidden">
+          <div className="bg-surface/95 backdrop-blur-sm rounded-2xl p-6 mt-12 shadow-xl border border-white/20 w-full max-w-lg overflow-hidden">
             <p className="text-gray-500 text-xs uppercase tracking-[0.2em] mb-4 font-bold">
               LEADING CLIENTS
             </p>

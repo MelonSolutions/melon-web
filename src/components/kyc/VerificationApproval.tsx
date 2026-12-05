@@ -255,7 +255,7 @@ export function VerificationApproval({
 
       {showRejectModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
-          <div className="bg-white rounded-lg max-w-md w-full p-6 shadow-xl">
+          <div className="bg-surface rounded-lg max-w-md w-full p-6 shadow-xl">
             <div className="flex items-start gap-3 mb-4">
               <div className="p-2 bg-error-light rounded-lg">
                 <XCircle className="w-5 h-5 text-error" />

@@ -41,7 +41,7 @@ function ReportCard({ report }: { report: Report }) {
   };
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+    <div className="bg-surface rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
       <div className="flex justify-between items-start mb-4">
         <div className="flex-1">
           <Link 
@@ -100,7 +100,7 @@ function ReportCard({ report }: { report: Report }) {
 export function ReportsList({ reports, view, onRefetch }: ReportsListProps) {
   if (view === 'list') {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="bg-surface rounded-lg border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
@@ -113,7 +113,7 @@ export function ReportsList({ reports, view, onRefetch }: ReportsListProps) {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-surface divide-y divide-gray-200">
               {reports.map((report) => (
                 <tr key={report._id} className="hover:bg-gray-50">
                   <td className="px-6 py-4 whitespace-nowrap">

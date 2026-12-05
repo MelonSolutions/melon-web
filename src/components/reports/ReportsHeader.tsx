@@ -13,7 +13,7 @@ interface StatsCardProps {
 
 function StatsCard({ icon: Icon, title, value, change, color }: StatsCardProps) {
   return (
-    <div className="bg-white p-6 rounded-lg border border-gray-200">
+    <div className="bg-surface p-6 rounded-lg border border-gray-200">
       <div className="flex items-center">
         <div className={`p-2 rounded-lg ${color}`}>
           <Icon className="w-5 h-5 text-white" />

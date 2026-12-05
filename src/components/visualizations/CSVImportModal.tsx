@@ -226,13 +226,13 @@ Africa,4.4,"Outstanding performance",2024-08-02T13:30:00Z,9`;
     <div className="fixed inset-0 z-50 overflow-y-auto">
       {/* Backdrop with blur effect */}
       <div 
-        className="fixed inset-0 bg-black/20 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-gray-900/40 dark:bg-black/60 transition-opacity"
         onClick={handleClose}
       />
       
       {/* Modal */}
       <div className="flex min-h-full items-center justify-center p-4">
-        <div className="relative bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-auto">
+        <div className="relative bg-surface rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-auto">
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-gray-200">
             <div>
@@ -304,7 +304,7 @@ Africa,4.4,"Outstanding performance",2024-08-02T13:30:00Z,9`;
                     </div>
                     <button
                       onClick={handleDownloadSample}
-                      className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+                      className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
                     >
                       <Download className="w-4 h-4" />
                       Download Sample
@@ -326,7 +326,7 @@ Africa,4.4,"Outstanding performance",2024-08-02T13:30:00Z,9`;
                   <p className="text-gray-500 mb-4">
                     Drag and drop your CSV file here, or click to browse
                   </p>
-                  <button className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors">
+                  <button className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors">
                     Choose File
                   </button>
                 </div>
@@ -417,7 +417,7 @@ Africa,4.4,"Outstanding performance",2024-08-02T13:30:00Z,9`;
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="bg-white divide-y divide-gray-200">
+                        <tbody className="bg-surface divide-y divide-gray-200">
                           {csvData.map((row, rowIndex) => (
                             <tr key={rowIndex}>
                               {headers.map((header, colIndex) => (
@@ -441,7 +441,7 @@ Africa,4.4,"Outstanding performance",2024-08-02T13:30:00Z,9`;
                   <h4 className="text-sm font-medium text-gray-900 mb-3">Column Configuration</h4>
                   <div className="space-y-3">
                     {columnMappings.map((mapping, index) => (
-                      <div key={index} className="grid grid-cols-3 gap-4 p-3 bg-gray-50 rounded-lg">
+                      <div key={index} className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 p-3 bg-gray-50 rounded-lg">
                         <div>
                           <label className="block text-xs font-medium text-gray-500 mb-1">
                             Original Column
@@ -499,7 +499,7 @@ Africa,4.4,"Outstanding performance",2024-08-02T13:30:00Z,9`;
               <button
                 onClick={handleClose}
                 disabled={isUploading || isProcessing}
-                className="cursor-pointer px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+                className="cursor-pointer px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -508,7 +508,7 @@ Africa,4.4,"Outstanding performance",2024-08-02T13:30:00Z,9`;
                 <button
                   onClick={handleImport}
                   disabled={isUploading || isProcessing || !importConfig.name.trim()}
-                  className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isUploading || isProcessing ? (
                     <div className="flex items-center">

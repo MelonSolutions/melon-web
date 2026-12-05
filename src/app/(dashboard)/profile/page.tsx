@@ -114,7 +114,7 @@ export default function ProfilePage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-semibold text-gray-900">Profile Settings</h1>
@@ -125,14 +125,14 @@ export default function ProfilePage() {
               <>
                 <button
                   onClick={handleCancel}
-                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
+                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={loading}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {loading ? (
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -149,7 +149,7 @@ export default function ProfilePage() {
             ) : (
               <button
                 onClick={() => setIsEditing(true)}
-                className="px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors cursor-pointer"
+                className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors cursor-pointer"
               >
                 Edit Profile
               </button>
@@ -159,24 +159,24 @@ export default function ProfilePage() {
       </div>
 
       {/* Profile Picture & Basic Info */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <h2 className="text-lg font-medium text-gray-900 mb-6">Profile Picture & Basic Information</h2>
 
         <div className="flex items-start gap-6">
           {/* Profile Picture */}
           <div className="flex-shrink-0">
             <div className="relative">
-              <div className="w-24 h-24 bg-[#5B94E5] text-white rounded-full flex items-center justify-center text-2xl font-medium">
+              <div className="w-24 h-24 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-medium">
                 {getInitials()}
               </div>
               {isEditing && (
-                <button className="absolute -bottom-1 -right-1 w-8 h-8 bg-white border border-gray-300 rounded-full flex items-center justify-center hover:bg-gray-50 transition-colors cursor-pointer">
+                <button className="absolute -bottom-1 -right-1 w-8 h-8 bg-surface border border-gray-300 rounded-full flex items-center justify-center hover:bg-gray-50 transition-colors cursor-pointer">
                   <Camera className="w-4 h-4 text-gray-600" />
                 </button>
               )}
             </div>
             {isEditing && (
-              <button className="mt-3 text-sm text-[#5B94E5] hover:text-blue-600 font-medium cursor-pointer">
+              <button className="mt-3 text-sm text-primary hover:text-blue-600 font-medium cursor-pointer">
                 Upload new photo
               </button>
             )}
@@ -193,7 +193,7 @@ export default function ProfilePage() {
                   type="text"
                   value={formData.firstName}
                   onChange={(e) => setFormData(prev => ({ ...prev, firstName: e.target.value }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-text"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-text"
                 />
               ) : (
                 <p className="text-gray-900">{formData.firstName}</p>
@@ -209,7 +209,7 @@ export default function ProfilePage() {
                   type="text"
                   value={formData.lastName}
                   onChange={(e) => setFormData(prev => ({ ...prev, lastName: e.target.value }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-text"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-text"
                 />
               ) : (
                 <p className="text-gray-900">{formData.lastName}</p>
@@ -234,7 +234,7 @@ export default function ProfilePage() {
                   type="text"
                   value={formData.title}
                   onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-text"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-text"
                 />
               ) : (
                 <p className="text-gray-900">{formData.title}</p>
@@ -245,7 +245,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Contact Information */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6 relative overflow-hidden">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6 relative overflow-hidden">
         <h2 className="text-lg font-medium text-gray-900 mb-6 flex items-center justify-between">
           Contact Information
           {isTrial && <span className="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded-md flex items-center gap-1"><Shield className="w-3 h-3" /> Locked</span>}
@@ -270,7 +270,7 @@ export default function ProfilePage() {
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-text"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-text"
               />
             ) : (
               <p className="text-gray-900">{formData.phone || '+1 234 567 8900'}</p>
@@ -286,7 +286,7 @@ export default function ProfilePage() {
                 type="text"
                 value={formData.location}
                 onChange={(e) => setFormData(prev => ({ ...prev, location: e.target.value }))}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-text"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-text"
               />
             ) : (
               <p className="text-gray-900">{formData.location || 'Lagos, Nigeria'}</p>
@@ -301,7 +301,7 @@ export default function ProfilePage() {
               <select
                 value={formData.timezone}
                 onChange={(e) => setFormData(prev => ({ ...prev, timezone: e.target.value }))}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-pointer"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-pointer"
               >
                 <option value="Africa/Lagos">Africa/Lagos (WAT)</option>
                 <option value="UTC">UTC</option>
@@ -318,7 +318,7 @@ export default function ProfilePage() {
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center">
             <button
               onClick={() => window.location.href = 'mailto:admin@melon.ng'}
-              className="px-4 py-2 bg-white border border-gray-300 shadow-sm text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors"
+              className="px-4 py-2 bg-surface border border-gray-300 shadow-sm text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors"
             >
               Upgrade to Add Contact Details
             </button>
@@ -327,7 +327,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Bio & Skills */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6 relative overflow-hidden">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6 relative overflow-hidden">
         <h2 className="text-lg font-medium text-gray-900 mb-6 flex items-center justify-between">
           Professional Information
           {isTrial && <span className="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded-md flex items-center gap-1"><Shield className="w-3 h-3" /> Locked</span>}
@@ -343,7 +343,7 @@ export default function ProfilePage() {
                 value={formData.bio}
                 onChange={(e) => setFormData(prev => ({ ...prev, bio: e.target.value }))}
                 rows={4}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors resize-none cursor-text"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors resize-none cursor-text"
                 placeholder="Tell us about yourself and your experience"
               />
             ) : (
@@ -384,7 +384,7 @@ export default function ProfilePage() {
                         value={newSkill}
                         onChange={(e) => setNewSkill(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleAddSkill()}
-                        className="px-3 py-1 border border-gray-300 rounded-full text-sm focus:ring-1 focus:ring-[#5B94E5] outline-none"
+                        className="px-3 py-1 border border-gray-300 rounded-full text-sm focus:ring-1 focus:ring-primary outline-none"
                         placeholder="Type skill..."
                         autoFocus
                       />
@@ -423,7 +423,7 @@ export default function ProfilePage() {
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center">
             <button
               onClick={() => window.location.href = 'mailto:admin@melon.ng'}
-              className="px-4 py-2 bg-white border border-gray-300 shadow-sm text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors"
+              className="px-4 py-2 bg-surface border border-gray-300 shadow-sm text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors"
             >
               Upgrade to Build Profile
             </button>

@@ -185,7 +185,7 @@ export function LayerManager({
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="cursor-pointer absolute top-6 right-6 z-[1000] bg-white p-3 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-200 hover:scale-105 group"
+        className="cursor-pointer absolute top-6 right-6 z-[1000] bg-surface p-3 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-200 hover:scale-105 group"
         title="Manage Layers & Data"
       >
         <div className="relative">
@@ -201,9 +201,9 @@ export function LayerManager({
   }
 
   return (
-    <div className="absolute top-6 right-6 z-[1000] w-96 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden">
+    <div className="absolute top-3 right-3 sm:top-6 sm:right-6 z-[1000] w-[calc(100%-1.5rem)] sm:w-96 max-h-[calc(100%-1.5rem)] overflow-y-auto bg-surface rounded-xl shadow-xl border border-gray-200">
      {/* Enhanced Header */}
-        <div className="bg-[#5B94E5] p-4">
+        <div className="bg-primary p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <Layers className="w-5 h-5 text-white" />
@@ -217,14 +217,14 @@ export function LayerManager({
             <div className="flex items-center space-x-2">
               <button
                 onClick={onImportClick}
-                className="cursor-pointer p-2 text-white/80 hover:text-white hover:bg-white/15 rounded-lg transition-all duration-200"
+                className="cursor-pointer p-2 text-white/80 hover:text-white hover:bg-surface/15 rounded-lg transition-all duration-200"
                 title="Import Data"
               >
                 <Plus className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setIsOpen(false)}
-                className="cursor-pointer p-2 text-white/80 hover:text-white hover:bg-white/15 rounded-lg transition-all duration-200"
+                className="cursor-pointer p-2 text-white/80 hover:text-white hover:bg-surface/15 rounded-lg transition-all duration-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -232,13 +232,13 @@ export function LayerManager({
           </div>
 
           {/* Tab Navigation */}
-          <div className="flex mt-4 bg-white/15 rounded-lg p-1">
+          <div className="flex mt-4 bg-surface/15 rounded-lg p-1">
             <button
               onClick={() => setActiveTab('layers')}
               className={`cursor-pointer flex-1 px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
                 activeTab === 'layers'
-                  ? 'bg-white text-[#5B94E5] shadow-sm'
-                  : 'text-white/90 hover:text-white hover:bg-white/10'
+                  ? 'bg-surface text-primary shadow-sm'
+                  : 'text-white/90 hover:text-white hover:bg-surface/10'
               }`}
             >
               <Layers className="w-4 h-4 inline mr-2" />
@@ -248,8 +248,8 @@ export function LayerManager({
               onClick={() => setActiveTab('data')}
               className={`cursor-pointer flex-1 px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
                 activeTab === 'data'
-                  ? 'bg-white text-[#5B94E5] shadow-sm'
-                  : 'text-white/90 hover:text-white hover:bg-white/10'
+                  ? 'bg-surface text-primary shadow-sm'
+                  : 'text-white/90 hover:text-white hover:bg-surface/10'
               }`}
             >
               <Database className="w-4 h-4 inline mr-2" />
@@ -269,7 +269,7 @@ export function LayerManager({
                 <p className="text-sm text-gray-600 mb-4">No layers yet</p>
                 <button 
                   onClick={onImportClick}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                   Import Data
@@ -282,7 +282,7 @@ export function LayerManager({
                     key={layer.id}
                     className={`rounded-lg border transition-all duration-200 ${
                       layer.visible 
-                        ? 'border-[#5B94E5]/30 bg-[#5B94E5]/5' 
+                        ? 'border-primary/30 bg-primary/5' 
                         : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                     }`}
                   >
@@ -290,17 +290,17 @@ export function LayerManager({
                       <div className="flex items-center space-x-3 flex-1 min-w-0">
                         <button
                           onClick={() => toggleLayer(layer.id)}
-                          className="cursor-pointer p-1.5 hover:bg-white/80 rounded-lg transition-colors"
+                          className="cursor-pointer p-1.5 hover:bg-surface/80 rounded-lg transition-colors"
                         >
                           {layer.visible ? (
-                            <Eye className="w-4 h-4 text-[#5B94E5]" />
+                            <Eye className="w-4 h-4 text-primary" />
                           ) : (
                             <EyeOff className="w-4 h-4 text-gray-400 hover:text-gray-600" />
                           )}
                         </button>
                         
                         <div className="flex items-center space-x-3 flex-1 min-w-0">
-                          <div className="p-1.5 rounded-lg bg-white shadow-sm border border-gray-100">
+                          <div className="p-1.5 rounded-lg bg-surface shadow-sm border border-gray-100">
                             {getLayerIcon(layer.type)}
                           </div>
                           <div className="flex-1 min-w-0">
@@ -321,7 +321,7 @@ export function LayerManager({
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => setEditingLayer(editingLayer === layer.id ? null : layer.id)}
-                          className="cursor-pointer p-1.5 text-gray-400 hover:text-[#5B94E5] hover:bg-[#5B94E5]/10 rounded-lg transition-all duration-200"
+                          className="cursor-pointer p-1.5 text-gray-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all duration-200"
                           title="Layer Settings"
                         >
                           <Settings className="w-4 h-4" />
@@ -382,7 +382,7 @@ export function LayerManager({
                         <div className="flex gap-2 pt-2">
                           <button
                             onClick={() => exportLayerData(layer)}
-                            className="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-[#5B94E5] bg-[#5B94E5]/10 rounded-lg hover:bg-[#5B94E5]/20 transition-colors duration-200"
+                            className="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-primary bg-primary/10 rounded-lg hover:bg-primary/20 transition-colors duration-200"
                           >
                             <Download className="w-3 h-3" />
                             Export
@@ -407,8 +407,8 @@ export function LayerManager({
               <div className="mt-4 pt-4 border-t border-gray-200">
                 <h4 className="text-sm font-medium text-gray-700 mb-3">Global Settings</h4>
                 <div className="space-y-3">
-                  <div className="text-center p-3 bg-gradient-to-br from-[#5B94E5]/10 to-[#5B94E5]/5 rounded-lg border border-[#5B94E5]/20">
-                    <div className="text-lg font-bold text-[#5B94E5]">{visibleLayers.length}</div>
+                  <div className="text-center p-3 bg-primary/10 rounded-lg border border-primary/20">
+                    <div className="text-lg font-bold text-primary">{visibleLayers.length}</div>
                     <div className="text-xs text-gray-600">Visible Layers</div>
                   </div>
                 </div>
@@ -448,7 +448,7 @@ export function LayerManager({
                   <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     <button
                       onClick={() => exportLayerData(layer)}
-                      className="p-1.5 text-gray-400 hover:text-[#5B94E5] hover:bg-[#5B94E5]/10 rounded-lg transition-all duration-200"
+                      className="p-1.5 text-gray-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all duration-200"
                       title="Export Data"
                     >
                       <Download className="w-4 h-4" />
@@ -468,13 +468,13 @@ export function LayerManager({
             {/* Data Summary */}
             <div className="mt-4 pt-4 border-t border-gray-200">
               <div className="grid grid-cols-2 gap-3">
-                <div className="text-center p-3 bg-[#5B94E5] rounded-lg">
+                <div className="text-center p-3 bg-primary rounded-lg">
                   <div className="text-lg font-bold text-white">
                     {totalPoints}
                   </div>
                   <div className="text-xs text-white/80">Total Points</div>
                 </div>
-                <div className="text-center p-3 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg">
+                <div className="text-center p-3 bg-emerald-600 rounded-lg">
                   <div className="text-lg font-bold text-white">{currentLayers.length}</div>
                   <div className="text-xs text-white/80">Datasets</div>
                 </div>
@@ -485,7 +485,7 @@ export function LayerManager({
             <div className="mt-4 space-y-2">
               <button
                 onClick={onImportClick}
-                className="cursor-pointer w-full flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-medium text-[#5B94E5] bg-[#5B94E5]/10 rounded-lg hover:bg-[#5B94E5]/20 transition-colors duration-200"
+                className="cursor-pointer w-full flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-medium text-primary bg-primary/10 rounded-lg hover:bg-primary/20 transition-colors duration-200"
               >
                 <Plus className="w-4 h-4" />
                 Import New Dataset

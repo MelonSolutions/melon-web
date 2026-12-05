@@ -26,7 +26,7 @@ export const StatCard: React.FC<StatCardProps> = ({
     <Card
       padding="none"
       className={cn(
-        'p-3 sm:p-3.5 rounded-xl border border-gray-200/90 bg-white hover:border-gray-300 hover:shadow-sm transition-all flex flex-col justify-between min-h-[104px]',
+        'p-3 sm:p-3.5 rounded-xl border border-gray-200/90 bg-surface hover:border-gray-300 hover:shadow-sm transition-all flex flex-col justify-between min-h-[104px]',
         className
       )}
     >

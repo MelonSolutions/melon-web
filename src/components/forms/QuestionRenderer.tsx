@@ -18,7 +18,7 @@ const cx = (...classes: Array<string | false | null | undefined>) => classes.fil
 // 16px text on phones stops iOS zooming into the field
 const fieldClass = (invalid?: boolean) =>
   cx(
-    'w-full rounded-xl border bg-white px-4 py-3 text-base sm:text-[15px] text-gray-900 placeholder-gray-400 outline-none transition',
+    'w-full rounded-xl border bg-surface px-4 py-3 text-base sm:text-[15px] text-gray-900 placeholder-gray-400 outline-none transition',
     'focus:border-primary focus:ring-2 focus:ring-primary/20',
     invalid ? 'border-red-300' : 'border-gray-200 hover:border-gray-300',
   );
@@ -44,12 +44,12 @@ const OptionTile: React.FC<{
         'flex h-5 w-5 shrink-0 items-center justify-center border-2 transition-colors',
         'peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 peer-focus-visible:ring-offset-1',
         type === 'radio' ? 'rounded-full' : 'rounded-md',
-        checked ? 'border-primary bg-primary' : 'border-gray-300 bg-white',
+        checked ? 'border-primary bg-primary' : 'border-gray-300 bg-surface',
       )}
     >
       {checked &&
         (type === 'radio' ? (
-          <span className="h-2 w-2 rounded-full bg-white" />
+          <span className="h-2 w-2 rounded-full bg-surface" />
         ) : (
           <Check className="h-3.5 w-3.5 text-white" strokeWidth={3} />
         ))}
@@ -302,7 +302,7 @@ export const QuestionInput: React.FC<QuestionInputProps> = ({ question, value, o
                             checked={answer[row] === col}
                             onChange={() => pick(row, col)}
                             aria-label={`${row}: ${col}`}
-                            className="h-[18px] w-[18px] cursor-pointer accent-[#5B94E5]"
+                            className="h-[18px] w-[18px] cursor-pointer accent-primary"
                           />
                         </label>
                       </td>
@@ -475,7 +475,7 @@ const GpsLocationInput: React.FC<{ value: unknown; onChange: (value: GpsAnswer |
           className={cx(
             'inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors disabled:opacity-60',
             captured
-              ? 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+              ? 'border border-gray-200 bg-surface text-gray-700 hover:bg-gray-50'
               : 'bg-primary text-white hover:bg-primary-hover',
           )}
         >

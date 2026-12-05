@@ -20,7 +20,7 @@ export function MetricsEmpty() {
       
       <Link
         href="/impact-metrics/create"
-        className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
       >
         <Plus className="w-4 h-4" />
         New Metric

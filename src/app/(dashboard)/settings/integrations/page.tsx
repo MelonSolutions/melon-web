@@ -24,7 +24,7 @@ const Tooltip = ({ children, content }: { children: React.ReactNode; content: st
   return (
     <div className="group relative inline-flex items-center">
       {children}
-      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block px-2.5 py-1 bg-gray-900 text-white text-[11px] font-medium rounded shadow-lg whitespace-nowrap z-[100] pointer-events-none animate-fadeIn">
+      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block px-2.5 py-1 bg-gray-900 text-gray-50 text-[11px] font-medium rounded shadow-lg whitespace-nowrap z-[100] pointer-events-none animate-fadeIn">
         {content}
         <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-gray-900" />
       </div>
@@ -329,11 +329,11 @@ export default function IntegrationsSettingsPage() {
   return (
     <div className="space-y-8">
       {/* API Keys Section */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-blue-100 rounded-lg">
-              <Key className="w-5 h-5 text-[#5B94E5]" />
+              <Key className="w-5 h-5 text-primary" />
             </div>
             <div>
               <h2 className="text-lg font-medium text-gray-900 flex items-center gap-2">
@@ -352,7 +352,7 @@ export default function IntegrationsSettingsPage() {
           </div>
           <button
             onClick={() => setShowCreateKey(!showCreateKey)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white rounded-lg hover:bg-[#5B94E5]/90"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
           >
             <Plus className="w-4 h-4" /> Generate Key
           </button>
@@ -388,7 +388,7 @@ export default function IntegrationsSettingsPage() {
               </button>
               <button
                 onClick={() => setShowCreateKey(false)}
-                className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                className="px-4 py-2 bg-surface border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
               >
                 Cancel
               </button>
@@ -406,7 +406,7 @@ export default function IntegrationsSettingsPage() {
             
             <div className="space-y-4">
               <div className="flex gap-3">
-                <code className="flex-1 p-3 bg-white border border-green-300 rounded-lg text-sm font-mono text-gray-800 break-all">
+                <code className="flex-1 p-3 bg-surface border border-green-300 rounded-lg text-sm font-mono text-gray-800 break-all">
                   {newKeySecret}
                 </code>
                 <button
@@ -418,7 +418,7 @@ export default function IntegrationsSettingsPage() {
               </div>
 
               <div className="flex gap-3">
-                <code className="flex-1 p-3 bg-white border border-green-300 rounded-lg text-sm font-mono text-gray-800 break-all">
+                <code className="flex-1 p-3 bg-surface border border-green-300 rounded-lg text-sm font-mono text-gray-800 break-all">
                   <span className="text-gray-500 mr-2">Base URL:</span> {API_BASE_URL}
                 </code>
                 <button
@@ -455,7 +455,7 @@ export default function IntegrationsSettingsPage() {
             <p className="text-sm text-gray-500">No API keys found.</p>
           ) : (
             apiKeys.map((key) => (
-              <div key={key.id} className="bg-white p-4 rounded-lg border border-gray-200 flex items-center justify-between hover:shadow-sm transition-shadow">
+              <div key={key.id} className="bg-surface p-4 rounded-lg border border-gray-200 flex items-center justify-between hover:shadow-sm transition-shadow">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="text-sm font-medium text-gray-900">{key.name}</h3>
@@ -501,7 +501,7 @@ export default function IntegrationsSettingsPage() {
       {/* Revoke Key Modal */}
       {mounted && keyToDelete && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black bg-opacity-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg max-w-sm w-full mx-4">
+          <div className="bg-surface p-6 rounded-lg shadow-lg max-w-sm w-full mx-4">
             <h3 className="text-lg font-bold text-gray-900 mb-2">Revoke API Key</h3>
             <p className="text-sm text-gray-600 mb-6">
               Are you sure you want to revoke this API key? Any applications using it will immediately lose access. This action cannot be undone.
@@ -527,8 +527,8 @@ export default function IntegrationsSettingsPage() {
 
       {/* Rotate API Key Modal */}
       {mounted && keyToRotate && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fadeIn p-4">
-          <div className="bg-white p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4 border border-gray-100">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 animate-fadeIn p-4">
+          <div className="bg-surface p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4 border border-gray-100">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-yellow-100 rounded-full text-yellow-600">
                 <Key className="w-5 h-5" />
@@ -559,8 +559,8 @@ export default function IntegrationsSettingsPage() {
 
       {/* Rotate Webhook Secret Modal */}
       {mounted && webhookToRotate && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fadeIn p-4">
-          <div className="bg-white p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4 border border-gray-100">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 animate-fadeIn p-4">
+          <div className="bg-surface p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4 border border-gray-100">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-yellow-100 rounded-full text-yellow-600">
                 <RefreshCw className="w-5 h-5" />
@@ -591,8 +591,8 @@ export default function IntegrationsSettingsPage() {
 
       {/* Delete Webhook Modal */}
       {mounted && webhookToDelete && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fadeIn p-4">
-          <div className="bg-white p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4 border border-gray-100">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 animate-fadeIn p-4">
+          <div className="bg-surface p-6 rounded-2xl shadow-xl max-w-sm w-full mx-4 border border-gray-100">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-red-100 rounded-full text-red-600">
                 <Trash2 className="w-5 h-5" />
@@ -623,8 +623,8 @@ export default function IntegrationsSettingsPage() {
 
       {/* Custom Alert Modal */}
       {mounted && customAlert && createPortal(
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fadeIn p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-gray-100 transform transition-all">
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 animate-fadeIn p-4">
+          <div className="bg-surface rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-gray-100 transform transition-all">
             <div className={`p-6 ${
               customAlert.type === 'error' ? 'bg-red-50/80 border-b border-red-100' :
               customAlert.type === 'success' ? 'bg-green-50/80 border-b border-green-100' :
@@ -677,11 +677,11 @@ export default function IntegrationsSettingsPage() {
       )}
 
       {/* Webhooks Section */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-blue-100 rounded-lg">
-              <Globe className="w-5 h-5 text-[#5B94E5]" />
+              <Globe className="w-5 h-5 text-primary" />
             </div>
             <div>
               <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
@@ -700,7 +700,7 @@ export default function IntegrationsSettingsPage() {
           </div>
           <button
             onClick={() => setShowCreateWebhook(!showCreateWebhook)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white rounded-lg hover:bg-[#5B94E5]/90"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
           >
             <Plus className="w-4 h-4" /> Add Endpoint
           </button>
@@ -758,7 +758,7 @@ export default function IntegrationsSettingsPage() {
                         className={`flex items-start gap-3 p-2.5 rounded-lg border cursor-pointer transition-all ${
                           isSelected
                             ? 'bg-blue-50 border-blue-300 shadow-sm'
-                            : 'bg-white border-gray-200 hover:bg-gray-50'
+                            : 'bg-surface border-gray-200 hover:bg-gray-50'
                         }`}
                       >
                         <input
@@ -781,7 +781,7 @@ export default function IntegrationsSettingsPage() {
                   })}
                 </div>
                 <p className="text-[11px] text-gray-500 mt-1.5 flex items-center gap-1">
-                  <span>💡</span> Select exactly which lifecycle events should trigger POST notifications to your endpoint.
+                  Select exactly which lifecycle events should trigger POST notifications to your endpoint.
                 </p>
               </div>
               <div>
@@ -789,7 +789,7 @@ export default function IntegrationsSettingsPage() {
                 <select
                   value={newWebhookEnv}
                   onChange={(e) => setNewWebhookEnv(e.target.value as any)}
-                  className="w-full p-2 border border-gray-300 rounded-lg bg-white text-sm text-gray-900"
+                  className="w-full p-2 border border-gray-300 rounded-lg bg-surface text-sm text-gray-900"
                 >
                   <option value="all">All Environments (Live & Sandbox)</option>
                   <option value="live">Live Only</option>
@@ -805,7 +805,7 @@ export default function IntegrationsSettingsPage() {
                 </button>
                 <button
                   onClick={() => setShowCreateWebhook(false)}
-                  className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                  className="px-4 py-2 bg-surface border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
                 >
                   Cancel
                 </button>
@@ -823,7 +823,7 @@ export default function IntegrationsSettingsPage() {
             </p>
             
             <div className="flex gap-3">
-              <code className="flex-1 p-3 bg-white border border-green-300 rounded-lg text-sm font-mono text-gray-800 break-all">
+              <code className="flex-1 p-3 bg-surface border border-green-300 rounded-lg text-sm font-mono text-gray-800 break-all">
                 {newWebhookSecret}
               </code>
               <button
@@ -850,7 +850,7 @@ export default function IntegrationsSettingsPage() {
             <p className="text-sm text-gray-500">No webhooks configured.</p>
           ) : (
             webhooks.map((webhook) => (
-              <div key={webhook.id} className="bg-white rounded-lg border border-gray-200 hover:shadow-sm transition-shadow">
+              <div key={webhook.id} className="bg-surface rounded-lg border border-gray-200 hover:shadow-sm transition-shadow">
                 <div className="p-4 flex items-center justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
@@ -954,7 +954,7 @@ export default function IntegrationsSettingsPage() {
                     ) : (
                       <div className="space-y-2 max-h-64 overflow-y-auto">
                         {webhookHistory.map((evt) => (
-                          <div key={evt.id} className="flex items-center justify-between bg-white rounded-md border border-gray-100 px-3 py-2">
+                          <div key={evt.id} className="flex items-center justify-between bg-surface rounded-md border border-gray-100 px-3 py-2">
                             <div className="flex items-center gap-3 min-w-0">
                               <span className={`w-2 h-2 rounded-full flex-shrink-0 ${
                                 evt.status === 'success' ? 'bg-green-500' :
@@ -1007,7 +1007,7 @@ export default function IntegrationsSettingsPage() {
         <h2 className="text-lg font-medium text-gray-900 mb-4">No-Code Integrations</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {integrations.map((integration) => (
-            <div key={integration.id} className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+            <div key={integration.id} className="bg-surface p-4 rounded-lg border border-gray-200 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
                 <integration.icon className="w-6 h-6 text-blue-600" />
                 <div>
@@ -1029,7 +1029,7 @@ export default function IntegrationsSettingsPage() {
                 ))}
               </ul>
               <button
-                className="w-full px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                className="w-full px-4 py-2 bg-surface border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
               >
                 {integration.status === 'connected' ? 'Configure' : 'Connect'}
               </button>

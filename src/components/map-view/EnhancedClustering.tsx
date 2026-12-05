@@ -547,7 +547,7 @@ function ClusterPopupContent({
       {/* Cluster Metrics */}
       <div className="grid grid-cols-2 gap-2 mb-3">
         <div className="text-center p-2 bg-gray-50 rounded-lg">
-          <div className="text-sm font-bold text-[#5B94E5]">{avgImpactScore}</div>
+          <div className="text-sm font-bold text-primary">{avgImpactScore}</div>
           <div className="text-xs text-gray-600">Avg Impact</div>
         </div>
         <div className="text-center p-2 bg-gray-50 rounded-lg">
@@ -574,7 +574,7 @@ function ClusterPopupContent({
               </div>
               <div className="text-xs text-gray-500">{project.sector}</div>
             </div>
-            <div className="text-xs font-medium text-[#5B94E5]">
+            <div className="text-xs font-medium text-primary">
               {project.impactScore}
             </div>
           </div>
@@ -588,7 +588,7 @@ function ClusterPopupContent({
 
       <div className="mt-3 pt-2 border-t border-gray-200">
         <button 
-          className="w-full bg-[#5B94E5] text-white text-sm font-medium py-2 px-3 rounded-lg hover:bg-[#4A7BC8] transition-colors"
+          className="w-full bg-primary text-white text-sm font-medium py-2 px-3 rounded-lg hover:bg-primary-hover transition-colors"
           onClick={() => {
             // You can implement zoom to cluster bounds here
             console.log('Zoom to cluster bounds');
@@ -642,7 +642,7 @@ function ProjectPopupContent({
 
       <div className="grid grid-cols-2 gap-3 mb-3">
         <div className="text-center p-2 bg-gray-50 rounded-lg">
-          <div className="text-lg font-bold text-[#5B94E5]">{project.impactScore}</div>
+          <div className="text-lg font-bold text-primary">{project.impactScore}</div>
           <div className="text-xs text-gray-600">Impact Score</div>
         </div>
         <div className="text-center p-2 bg-gray-50 rounded-lg">
@@ -666,7 +666,7 @@ function ProjectPopupContent({
       <div className="pt-2 border-t border-gray-200">
         <button 
           onClick={() => onSelect(project)}
-          className="w-full bg-[#5B94E5] text-white text-sm font-medium py-2 px-3 rounded-lg hover:bg-[#4A7BC8] transition-colors"
+          className="w-full bg-primary text-white text-sm font-medium py-2 px-3 rounded-lg hover:bg-primary-hover transition-colors"
         >
           View Details
         </button>
@@ -692,7 +692,7 @@ export function HeatmapLegend({ metric, visible, onMetricChange }: HeatmapLegend
   ];
 
   return (
-    <div className="absolute bottom-20 left-4 z-[1000] bg-white rounded-xl shadow-lg border border-gray-200 p-4 min-w-[200px]">
+    <div className="absolute bottom-20 left-4 z-[1000] bg-surface rounded-xl shadow-lg border border-gray-200 p-4 min-w-[200px]">
       <h4 className="text-sm font-semibold text-gray-900 mb-3">Heatmap Intensity</h4>
       
       <div className="mb-3">
@@ -700,7 +700,7 @@ export function HeatmapLegend({ metric, visible, onMetricChange }: HeatmapLegend
         <select 
           value={metric}
           onChange={(e) => onMetricChange(e.target.value as any)}
-          className="w-full text-xs px-2 py-1 border border-gray-300 rounded focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] outline-none"
+          className="w-full text-xs px-2 py-1 border border-gray-300 rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none"
         >
           {metrics.map(m => (
             <option key={m.key} value={m.key}>

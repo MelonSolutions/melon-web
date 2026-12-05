@@ -115,14 +115,14 @@ export default function BillingDashboardPage() {
         </div>
         <Link
           href="/billing/plans"
-          className="px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors cursor-pointer"
+          className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors cursor-pointer"
         >
           Upgrade Plan
         </Link>
       </div>
 
       {/* Current Plan */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-medium text-gray-900">Current Plan</h2>
           <div className="flex items-center gap-2">
@@ -151,7 +151,7 @@ export default function BillingDashboardPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/billing/plans"
-              className="px-4 py-2 text-[#5B94E5] border border-[#5B94E5] rounded-lg hover:bg-blue-50 transition-colors cursor-pointer"
+              className="px-4 py-2 text-primary border border-primary rounded-lg hover:bg-blue-50 transition-colors cursor-pointer"
             >
               Change Plan
             </Link>
@@ -167,7 +167,7 @@ export default function BillingDashboardPage() {
       </div>
 
       {/* Usage Overview */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <h2 className="text-lg font-medium text-gray-900 mb-6">Usage Overview</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -224,10 +224,10 @@ export default function BillingDashboardPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Payment Methods */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-lg font-medium text-gray-900">Payment Methods</h2>
-            <button className="inline-flex items-center gap-2 px-3 py-2 text-[#5B94E5] border border-[#5B94E5] rounded-lg hover:bg-blue-50 transition-colors cursor-pointer">
+            <button className="inline-flex items-center gap-2 px-3 py-2 text-primary border border-primary rounded-lg hover:bg-blue-50 transition-colors cursor-pointer">
               <Plus className="w-4 h-4" />
               Add Method
             </button>
@@ -267,12 +267,12 @@ export default function BillingDashboardPage() {
         </div>
 
         {/* Recent Invoices */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-lg font-medium text-gray-900">Recent Invoices</h2>
             <Link
               href="/billing/invoices"
-              className="text-sm text-[#5B94E5] hover:text-blue-600 cursor-pointer"
+              className="text-sm text-primary hover:text-blue-600 cursor-pointer"
             >
               View All
             </Link>
@@ -305,10 +305,10 @@ export default function BillingDashboardPage() {
       </div>
 
       {/* Billing Information */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-medium text-gray-900">Billing Information</h2>
-          <button className="px-4 py-2 text-[#5B94E5] border border-[#5B94E5] rounded-lg hover:bg-blue-50 transition-colors cursor-pointer">
+          <button className="px-4 py-2 text-primary border border-primary rounded-lg hover:bg-blue-50 transition-colors cursor-pointer">
             Edit Information
           </button>
         </div>

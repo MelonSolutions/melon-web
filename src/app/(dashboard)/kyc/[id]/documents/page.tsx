@@ -193,7 +193,7 @@ export default function KYCDocumentsPage({ params }: PageProps) {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50">
-        <div className="bg-white border-b border-gray-200 px-6 py-4">
+        <div className="bg-surface border-b border-gray-200 px-6 py-4">
           <div className="flex items-center gap-4">
             <div className="h-8 w-8 bg-gray-200 rounded animate-pulse"></div>
             <div className="h-6 w-64 bg-gray-200 rounded animate-pulse"></div>
@@ -203,7 +203,7 @@ export default function KYCDocumentsPage({ params }: PageProps) {
         <div className="max-w-7xl mx-auto px-6 py-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-white border border-gray-200 rounded-lg p-4">
+              <div key={i} className="bg-surface border border-gray-200 rounded-lg p-4">
                 <div className="h-48 bg-gray-200 rounded animate-pulse mb-4"></div>
                 <div className="h-4 w-32 bg-gray-200 rounded animate-pulse mb-2"></div>
                 <div className="h-3 w-24 bg-gray-200 rounded animate-pulse"></div>
@@ -218,7 +218,7 @@ export default function KYCDocumentsPage({ params }: PageProps) {
   if (!user) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center bg-white rounded-lg border border-gray-200 p-8">
+        <div className="text-center bg-surface rounded-lg border border-gray-200 p-8">
           <p className="text-sm text-gray-500 mb-3">User not found</p>
           <Link href="/kyc">
             <Button variant="secondary" size="sm">
@@ -235,7 +235,7 @@ export default function KYCDocumentsPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4">
+      <div className="bg-surface border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link href={`/kyc/${userId}`} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
@@ -310,7 +310,7 @@ export default function KYCDocumentsPage({ params }: PageProps) {
                   return docId ? (
                     <div
                       key={docId}
-                      className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow bg-white"
+                      className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow bg-surface"
                     >
                       {/* Preview */}
                       <div className="relative bg-gray-50 h-48 flex items-center justify-center cursor-pointer" onClick={() => handleViewDocument(doc)}>
@@ -377,14 +377,14 @@ export default function KYCDocumentsPage({ params }: PageProps) {
                           <a
                             href={doc.fileUrl}
                             download={doc.fileName}
-                            className="inline-flex items-center justify-center p-2 text-gray-700 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                            className="inline-flex items-center justify-center p-2 text-gray-700 bg-surface border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
 
                           >
                             <Download className="w-4 h-4" />
                           </a>
                           <button
                             onClick={() => handleDeleteDocument(doc)}
-                            className="inline-flex items-center justify-center p-2 text-error bg-white border border-gray-200 rounded-lg hover:bg-error-light transition-colors"
+                            className="inline-flex items-center justify-center p-2 text-error bg-surface border border-gray-200 rounded-lg hover:bg-error-light transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -430,7 +430,7 @@ export default function KYCDocumentsPage({ params }: PageProps) {
       {/* Document Viewer Modal */}
       {selectedDocument && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 p-4">
-          <div className="bg-white rounded-lg max-w-5xl w-full max-h-[90vh] flex flex-col">
+          <div className="bg-surface rounded-lg max-w-5xl w-full max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
               <div className="flex items-center gap-3">
                 {getFileIcon(selectedDocument.fileName)}
@@ -497,7 +497,7 @@ export default function KYCDocumentsPage({ params }: PageProps) {
                       ? `https://docs.google.com/viewer?url=${encodeURIComponent(selectedDocument.fileUrl)}&embedded=true`
                       : selectedDocument.fileUrl
                   }
-                  className="w-full h-full min-h-[650px] border border-gray-200 rounded-lg bg-white shadow-inner"
+                  className="w-full h-full min-h-[650px] border border-gray-200 rounded-lg bg-surface shadow-inner"
                   title={selectedDocument.fileName}
                 />
               ) : (
@@ -518,7 +518,7 @@ export default function KYCDocumentsPage({ params }: PageProps) {
             </div>
 
             {selectedDocument.ocrData && (
-              <div className="p-4 border-t border-gray-200 bg-white">
+              <div className="p-4 border-t border-gray-200 bg-surface">
                 <h4 className="font-semibold text-gray-900 mb-3">OCR Extracted Data</h4>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                   {selectedDocument.ocrData.detectedFields?.name && (

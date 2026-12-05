@@ -37,14 +37,14 @@ export function VisualizationEmpty({
         <div className="flex items-center justify-center gap-3">
           <button 
             onClick={onImportData}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
           >
             <Upload className="w-4 h-4" />
             Import CSV Data
           </button>
           <button
             onClick={onConnectReport}
-            className="inline-flex items-center gap-2 px-4 py-2 text-[#5B94E5] bg-blue-50 text-sm font-medium rounded-lg hover:bg-blue-100 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 text-primary bg-blue-50 text-sm font-medium rounded-lg hover:bg-blue-100 transition-colors"
           >
             <Database className="w-4 h-4" />
             Connect Survey Data
@@ -71,7 +71,7 @@ export function VisualizationEmpty({
         
         <button 
           onClick={onSwitchToChartBuilder}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors"
         >
           <Plus className="w-4 h-4" />
           Create Your First Chart
@@ -98,14 +98,14 @@ export function VisualizationEmpty({
       <div className="flex items-center justify-center gap-3">
         <button 
           onClick={onImportData}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors"
         >
           <Upload className="w-4 h-4" />
           Import Data
         </button>
         <button
           onClick={onConnectReport}
-          className="inline-flex items-center gap-2 px-4 py-2 text-[#5B94E5] bg-blue-50 text-sm font-medium rounded-lg hover:bg-blue-100 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 text-primary bg-blue-50 text-sm font-medium rounded-lg hover:bg-blue-100 transition-colors"
         >
           <Database className="w-4 h-4" />
           Use Survey Data

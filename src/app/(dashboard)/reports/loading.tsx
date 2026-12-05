@@ -14,7 +14,7 @@ export default function ReportsLoading() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {[...Array(4)].map((_, i) => (
-          <div key={i} className="bg-white p-6 rounded-lg border border-gray-200">
+          <div key={i} className="bg-surface p-6 rounded-lg border border-gray-200">
             <div className="flex items-center justify-between mb-4">
               <div className="w-12 h-12 bg-gray-200 rounded-lg animate-pulse"></div>
             </div>
@@ -39,7 +39,7 @@ export default function ReportsLoading() {
       {/* Reports Grid Skeleton */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[...Array(6)].map((_, i) => (
-          <div key={i} className="bg-white rounded-lg border border-gray-200 p-6">
+          <div key={i} className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="flex justify-between items-start mb-4">
               <div className="flex-1">
                 <div className="h-6 w-48 bg-gray-200 rounded animate-pulse mb-2"></div>

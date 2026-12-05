@@ -127,9 +127,9 @@ export default function GettingStartedPage() {
           Back to Help Center
         </Link>
         
-        <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-8">
-          <h1 className="text-3xl font-semibold text-gray-900 mb-4">
-            Welcome to Melon! 👋
+        <div className="bg-surface border border-gray-200 rounded-lg p-5 sm:p-8">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 mb-4">
+            Welcome to Melon
           </h1>
           <p className="text-lg text-gray-600 mb-6">
             Get started with impact measurement in just a few steps. We&rsquo;ll guide you through 
@@ -149,13 +149,13 @@ export default function GettingStartedPage() {
       </div>
 
       {/* Progress Overview */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-semibold text-gray-900">Your Progress</h2>
           <span className="text-sm text-gray-500">1 of 4 steps completed</span>
         </div>
         <div className="w-full bg-gray-200 rounded-full h-2">
-          <div className="bg-[#5B94E5] h-2 rounded-full transition-all duration-300" style={{ width: '25%' }}></div>
+          <div className="bg-primary h-2 rounded-full transition-all duration-300" style={{ width: '25%' }}></div>
         </div>
       </div>
 
@@ -164,7 +164,7 @@ export default function GettingStartedPage() {
         <h2 className="text-2xl font-semibold text-gray-900">Setup Steps</h2>
         
         {steps.map((step, index) => (
-          <div key={step.id} className="bg-white rounded-lg border border-gray-200 p-6">
+          <div key={step.id} className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="flex items-start gap-4">
               <div className={`p-3 rounded-lg ${step.completed ? 'bg-green-100' : 'bg-gray-100'}`}>
                 {step.completed ? (
@@ -201,8 +201,8 @@ export default function GettingStartedPage() {
                         href={action.href}
                         className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
                           actionIndex === 0
-                            ? 'bg-[#5B94E5] text-white hover:bg-blue-600'
-                            : 'text-[#5B94E5] hover:text-blue-600'
+                            ? 'bg-primary text-white hover:bg-blue-600'
+                            : 'text-primary hover:text-blue-600'
                         }`}
                       >
                         {action.label}
@@ -221,12 +221,12 @@ export default function GettingStartedPage() {
         <h2 className="text-2xl font-semibold text-gray-900 mb-6">Quick Wins</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {quickWins.map((item, index) => (
-            <div key={index} className="bg-white rounded-lg border border-gray-200 p-6">
+            <div key={index} className="bg-surface rounded-lg border border-gray-200 p-6">
               <h3 className="text-lg font-medium text-gray-900 mb-2">{item.title}</h3>
               <p className="text-gray-600 mb-4">{item.description}</p>
               <Link
                 href={item.href}
-                className="inline-flex items-center gap-2 text-[#5B94E5] hover:text-blue-600 font-medium cursor-pointer"
+                className="inline-flex items-center gap-2 text-primary hover:text-blue-600 font-medium cursor-pointer"
               >
                 {item.action}
                 <ChevronRight className="w-4 h-4" />
@@ -244,19 +244,19 @@ export default function GettingStartedPage() {
             <Link
               key={index}
               href={resource.href}
-              className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer group"
+              className="bg-surface rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer group"
             >
               <div className="flex items-center gap-4">
                 <div className="p-2 bg-blue-50 rounded-lg">
-                  <resource.icon className="w-6 h-6 text-[#5B94E5]" />
+                  <resource.icon className="w-6 h-6 text-primary" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-medium text-gray-900 group-hover:text-[#5B94E5]">
+                  <h3 className="text-lg font-medium text-gray-900 group-hover:text-primary">
                     {resource.title}
                   </h3>
                   <p className="text-gray-600">{resource.description}</p>
                 </div>
-                <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-[#5B94E5]" />
+                <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-primary" />
               </div>
             </Link>
           ))}
@@ -273,13 +273,13 @@ export default function GettingStartedPage() {
         <div className="flex items-center gap-4">
           <Link
             href="/help/contact"
-            className="px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors cursor-pointer"
+            className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors cursor-pointer"
           >
             Contact Support
           </Link>
           <Link
             href="/help/onboarding"
-            className="px-4 py-2 text-[#5B94E5] text-sm font-medium hover:text-blue-600 transition-colors cursor-pointer"
+            className="px-4 py-2 text-primary text-sm font-medium hover:text-blue-600 transition-colors cursor-pointer"
           >
             Schedule Onboarding
           </Link>

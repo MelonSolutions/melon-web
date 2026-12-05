@@ -149,7 +149,7 @@ export function QuestionBuilder({ questions, onChange, confirmDelete, errors, mi
           Add question
         </button>
         {menuOpen && (
-          <div className="absolute inset-x-0 bottom-full z-20 mb-2 rounded-xl border border-gray-200 bg-white p-4 shadow-lg">
+          <div className="absolute inset-x-0 bottom-full z-20 mb-2 rounded-xl border border-gray-200 bg-surface p-4 shadow-lg">
             <QuestionTypePalette onPick={add} compact />
           </div>
         )}

@@ -140,7 +140,7 @@ function CreateReportContent() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-gray-200 bg-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link href="/reports" aria-label="Back to reports" className="rounded-lg p-2 text-gray-600 hover:bg-gray-100">
@@ -177,7 +177,7 @@ function CreateReportContent() {
       <div className="mx-auto flex max-w-6xl gap-6 px-4 py-6 sm:px-6">
         <main className="min-w-0 flex-1 space-y-4">
           {/* Title + description */}
-          <section className="rounded-xl border border-gray-200 border-t-4 border-t-primary bg-white p-6 shadow-sm">
+          <section className="rounded-xl border border-gray-200 border-t-4 border-t-primary bg-surface p-6 shadow-sm">
             <label htmlFor="report-title" className="sr-only">
               Report title
             </label>
@@ -214,7 +214,7 @@ function CreateReportContent() {
         </main>
 
         <aside className="hidden w-60 shrink-0 lg:block">
-          <div className="sticky top-20 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="sticky top-20 rounded-xl border border-gray-200 bg-surface p-4 shadow-sm">
             <h2 className="mb-3 px-2 text-sm font-semibold text-gray-900">Add a question</h2>
             <QuestionTypePalette
               onPick={(type) => {

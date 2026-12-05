@@ -497,7 +497,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50">
-        <div className="bg-white border-b border-gray-200 px-6 py-4">
+        <div className="bg-surface border-b border-gray-200 px-6 py-4">
           <div className="flex items-center gap-4">
             <div className="h-8 w-8 bg-gray-200 rounded animate-pulse"></div>
             <div className="h-6 w-64 bg-gray-200 rounded animate-pulse"></div>
@@ -508,7 +508,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-6">
               {[...Array(3)].map((_, i) => (
-                <div key={i} className="bg-white rounded-lg border border-gray-200 p-6">
+                <div key={i} className="bg-surface rounded-lg border border-gray-200 p-6">
                   <div className="h-6 w-48 bg-gray-200 rounded animate-pulse mb-4"></div>
                   <div className="space-y-3">
                     {[...Array(4)].map((_, j) => (
@@ -520,7 +520,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
             </div>
 
             <div className="space-y-6">
-              <div className="bg-white rounded-lg border border-gray-200 p-6">
+              <div className="bg-surface rounded-lg border border-gray-200 p-6">
                 <div className="h-6 w-32 bg-gray-200 rounded animate-pulse mb-4"></div>
                 <div className="space-y-3">
                   {[...Array(3)].map((_, i) => (
@@ -538,7 +538,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
   if (!user) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center bg-white rounded-lg border border-gray-200 p-8">
+        <div className="text-center bg-surface rounded-lg border border-gray-200 p-8">
           <p className="text-sm text-gray-500 mb-3">User not found</p>
           <Link href="/kyc">
             <Button variant="secondary" size="sm">
@@ -588,7 +588,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="bg-white border-b border-gray-200 px-4 sm:px-6 py-4">
+      <div className="bg-surface border-b border-gray-200 px-4 sm:px-6 py-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link href="/kyc" className="p-2 hover:bg-gray-100 rounded-lg transition-colors shrink-0">
@@ -901,7 +901,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
             </Card>
 
             {isMultiAddressRequest && (
-              <Card className="border border-blue-200 bg-gradient-to-r from-blue-50/70 via-indigo-50/30 to-white shadow-sm mb-6">
+              <Card className="border border-blue-200 bg-blue-50/60 shadow-sm mb-6">
                 <CardContent className="p-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -1253,7 +1253,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                               setViewerZoom(100);
                             }}
                           >
-                            <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center shrink-0 border border-gray-200 shadow-sm">
+                            <div className="w-10 h-10 bg-surface rounded-lg flex items-center justify-center shrink-0 border border-gray-200 shadow-sm">
                               <FileText className="w-5 h-5 text-primary" />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -1289,7 +1289,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                               href={doc.fileUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="p-2 text-gray-400 hover:text-primary hover:bg-white rounded-lg transition-colors border border-transparent hover:border-gray-200"
+                              className="p-2 text-gray-400 hover:text-primary hover:bg-surface rounded-lg transition-colors border border-transparent hover:border-gray-200"
                               title="Open in new tab"
                             >
                               <ExternalLink className="w-4 h-4" />
@@ -1297,7 +1297,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                             {canUploadDocuments && (
                               <button
                                 onClick={() => handleDeleteDocument(doc._id || doc.id || '')}
-                                className="p-2 text-gray-400 hover:text-error hover:bg-white rounded-lg transition-colors border border-transparent hover:border-error-light/30"
+                                className="p-2 text-gray-400 hover:text-error hover:bg-surface rounded-lg transition-colors border border-transparent hover:border-error-light/30"
                                 title="Delete document"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -1597,7 +1597,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
 
       {rejectingIndex !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
-          <div className="bg-white rounded-lg max-w-md w-full p-6 shadow-xl">
+          <div className="bg-surface rounded-lg max-w-md w-full p-6 shadow-xl">
             <div className="flex items-start gap-3 mb-4">
               <div className="p-2 bg-error-light rounded-lg">
                 <XCircle className="w-5 h-5 text-error" />
@@ -1669,7 +1669,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
       {/* Document Viewer Modal */}
       {previewDocument && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="bg-white rounded-xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-surface rounded-xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-gray-50">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -1701,7 +1701,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
 
               <div className="flex items-center gap-2 shrink-0 ml-4">
                 {isRenderableAsImage(previewDocument.fileName, previewDocument.fileType, previewDocument.fileUrl) && (
-                  <div className="flex items-center bg-white border border-gray-200 rounded-lg p-0.5 shadow-sm">
+                  <div className="flex items-center bg-surface border border-gray-200 rounded-lg p-0.5 shadow-sm">
                     <button
                       onClick={() => setViewerZoom(Math.max(50, viewerZoom - 25))}
                       className="p-1.5 hover:bg-gray-100 rounded text-gray-600 transition-colors"
@@ -1726,7 +1726,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                   download={previewDocument.fileName}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 hover:bg-white text-gray-600 hover:text-primary rounded-lg border border-gray-200 bg-white transition-colors shadow-sm"
+                  className="p-2 hover:bg-surface text-gray-600 hover:text-primary rounded-lg border border-gray-200 bg-surface transition-colors shadow-sm"
                   title="Download / Open Original"
                 >
                   <Download className="w-4 h-4" />
@@ -1761,11 +1761,11 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                       ? `https://docs.google.com/viewer?url=${encodeURIComponent(previewDocument.fileUrl)}&embedded=true`
                       : previewDocument.fileUrl
                   }
-                  className="w-full h-full min-h-[650px] border border-gray-200 rounded-lg bg-white shadow-inner"
+                  className="w-full h-full min-h-[650px] border border-gray-200 rounded-lg bg-surface shadow-inner"
                   title={previewDocument.fileName}
                 />
               ) : (
-                <div className="text-center py-12 bg-white p-8 rounded-xl border border-gray-200 shadow-sm max-w-md">
+                <div className="text-center py-12 bg-surface p-8 rounded-xl border border-gray-200 shadow-sm max-w-md">
                   <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3 text-gray-400">
                     <FileText className="w-6 h-6" />
                   </div>

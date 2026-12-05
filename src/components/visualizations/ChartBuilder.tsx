@@ -338,12 +338,12 @@ export function ChartBuilder({ dataSources, onSave, onPreview }: ChartBuilderPro
   if (normalizedDataSources.length === 0) {
     return (
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <h3 className="text-lg font-medium text-gray-900 mb-6">Chart Configuration</h3>
           <p className="text-sm text-gray-500">Import a data source to start building charts</p>
         </div>
 
-        <div className="lg:col-span-2 bg-white rounded-lg border border-gray-200 p-6">
+        <div className="lg:col-span-2 bg-surface rounded-lg border border-gray-200 p-6">
           <div className="text-center py-16">
             <div className="w-16 h-16 mx-auto bg-gray-100 rounded-lg flex items-center justify-center mb-6">
               <BarChart3 className="w-8 h-8 text-gray-400" />
@@ -358,7 +358,7 @@ export function ChartBuilder({ dataSources, onSave, onPreview }: ChartBuilderPro
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <h3 className="text-lg font-medium text-gray-900 mb-6">Chart Configuration</h3>
         <p className="text-sm text-gray-500 mb-6">Configure your visualization settings</p>
 
@@ -531,7 +531,7 @@ export function ChartBuilder({ dataSources, onSave, onPreview }: ChartBuilderPro
         </div>
       </div>
 
-      <div className="lg:col-span-2 bg-white rounded-lg border border-gray-200 p-6">
+      <div className="lg:col-span-2 bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h3 className="text-lg font-medium text-gray-900">Chart Preview</h3>
@@ -545,7 +545,7 @@ export function ChartBuilder({ dataSources, onSave, onPreview }: ChartBuilderPro
             <button
               onClick={handleExportChart}
               disabled={!canCreateChart || isExporting}
-              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Download className="w-4 h-4" />
               {isExporting ? 'Exporting...' : 'Export'}

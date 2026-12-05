@@ -11,7 +11,6 @@ import {
   FileText,
   BarChart3,
   MapIcon,
-  Bot,
   User,
   Settings,
   Bell,
@@ -291,7 +290,7 @@ export function SearchModal() {
     <div className="fixed inset-0 z-50 overflow-y-auto">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-gray-900/40 dark:bg-black/60 transition-opacity"
         onClick={() => setIsOpen(false)}
       />
 
@@ -301,7 +300,7 @@ export function SearchModal() {
         onClick={() => setIsOpen(false)}
       >
         <div 
-          className="relative w-full max-w-lg bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden"
+          className="relative w-full max-w-lg bg-surface rounded-xl shadow-2xl border border-gray-200 overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Search Input */}

@@ -221,7 +221,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
           {/* Stats Skeleton */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             {[...Array(4)].map((_, i) => (
-              <div key={i} className="bg-white rounded-lg border border-gray-200 p-4">
+              <div key={i} className="bg-surface rounded-lg border border-gray-200 p-4">
                 <div className="h-6 w-16 bg-gray-200 rounded animate-pulse mb-2"></div>
                 <div className="h-4 w-20 bg-gray-200 rounded animate-pulse"></div>
               </div>
@@ -229,7 +229,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
           </div>
 
           {/* Content Skeleton */}
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="space-y-4">
               {[...Array(5)].map((_, i) => (
                 <div key={i} className="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
@@ -257,7 +257,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
         <div className="p-6">
           <div className="text-center py-12">
             <div className="text-gray-400 text-sm mb-2">Report not found</div>
-            <Link href="/reports" className="text-sm text-[#5B94E5] hover:text-blue-700 font-medium">
+            <Link href="/reports" className="text-sm text-primary hover:text-blue-700 font-medium">
               Back to Reports
             </Link>
           </div>
@@ -295,7 +295,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                 <button
                   onClick={() => handleExport('selected')}
                   disabled={exportingMode !== null}
-                  className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Download className="w-4 h-4" />
                   {exportingMode === 'selected' ? 'Exporting...' : `Export Selected (${selectedResponses.size})`}
@@ -306,7 +306,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                 <button
                   onClick={() => handleExport('page')}
                   disabled={!responses || responses.length === 0 || exportingMode !== null}
-                  className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   title="Export only the currently visible page of responses"
                 >
                   <Download className="w-4 h-4" />
@@ -315,7 +315,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                 <button
                   onClick={() => handleExport('all')}
                   disabled={!responses || responses.length === 0 || exportingMode !== null}
-                  className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-white bg-[#5B94E5] hover:bg-blue-600 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-white bg-primary hover:bg-blue-600 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   title="Export all responses across all pages"
                 >
                   <Download className="w-4 h-4" />
@@ -328,19 +328,19 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-white rounded-lg border border-gray-200 p-4">
+          <div className="bg-surface rounded-lg border border-gray-200 p-4">
             <div className="text-2xl font-semibold text-gray-900">{totalResponsesCount}</div>
             <div className="text-sm text-gray-500">Total Responses</div>
           </div>
-          <div className="bg-white rounded-lg border border-gray-200 p-4">
+          <div className="bg-surface rounded-lg border border-gray-200 p-4">
             <div className="text-2xl font-semibold text-gray-900">94%</div>
             <div className="text-sm text-gray-500">Completion Rate</div>
           </div>
-          <div className="bg-white rounded-lg border border-gray-200 p-4">
+          <div className="bg-surface rounded-lg border border-gray-200 p-4">
             <div className="text-2xl font-semibold text-gray-900">3m 24s</div>
             <div className="text-sm text-gray-500">Avg. Time</div>
           </div>
-          <div className="bg-white rounded-lg border border-gray-200 p-4">
+          <div className="bg-surface rounded-lg border border-gray-200 p-4">
             <div className="text-2xl font-semibold text-gray-900">
               {responses?.length > 0 
                 ? formatDistanceToNow(new Date(responses[0].submittedAt), { addSuffix: true })
@@ -360,7 +360,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`py-3 px-1 border-b-2 font-medium text-sm transition-colors ${
                   activeTab === tab.id
-                    ? 'border-[#5B94E5] text-[#5B94E5]'
+                    ? 'border-primary text-primary'
                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                 }`}
               >
@@ -379,14 +379,14 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
         {activeTab === 'overview' && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Response List */}
-            <div className="bg-white rounded-lg border border-gray-200">
+            <div className="bg-surface rounded-lg border border-gray-200">
               <div className="p-4 border-b border-gray-200">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="font-medium text-gray-900">Responses</h3>
                   {filteredResponses.length > 0 && (
                     <button
                       onClick={toggleSelectAll}
-                      className="text-xs text-[#5B94E5] hover:text-blue-700 font-medium"
+                      className="text-xs text-primary hover:text-blue-700 font-medium"
                     >
                       {selectedResponses.size === filteredResponses.length ? 'Deselect All' : 'Select All'}
                     </button>
@@ -399,7 +399,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                     placeholder="Search responses..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors w-full"
+                    className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors w-full"
                   />
                 </div>
               </div>
@@ -409,7 +409,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                     <div
                       key={response._id}
                       className={`p-4 hover:bg-gray-50 transition-colors ${
-                        selectedResponse?._id === response._id ? 'bg-blue-50 border-r-2 border-[#5B94E5]' : ''
+                        selectedResponse?._id === response._id ? 'bg-blue-50 border-r-2 border-primary' : ''
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -417,7 +417,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                           type="checkbox"
                           checked={selectedResponses.has(response._id)}
                           onChange={() => toggleResponseSelection(response._id)}
-                          className="mt-1 w-4 h-4 text-[#5B94E5] focus:ring-[#5B94E5] focus:ring-offset-0 border-gray-300 rounded"
+                          className="mt-1 w-4 h-4 text-primary focus:ring-primary focus:ring-offset-0 border-gray-300 rounded"
                         />
                         <button
                           onClick={() => setSelectedResponse(response)}
@@ -462,7 +462,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                     <button
                       onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
                       disabled={pagination.currentPage <= 1 || responsesLoading}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium border border-gray-300 rounded bg-white text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium border border-gray-300 rounded bg-surface text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
                       Previous
@@ -470,7 +470,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                     <button
                       onClick={() => setCurrentPage((prev) => Math.min(pagination.totalPages, prev + 1))}
                       disabled={pagination.currentPage >= pagination.totalPages || responsesLoading}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium border border-gray-300 rounded bg-white text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium border border-gray-300 rounded bg-surface text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       Next
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -483,7 +483,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
             {/* Response Details */}
             <div className="lg:col-span-2">
               {selectedResponse ? (
-                <div className="bg-white rounded-lg border border-gray-200 p-6">
+                <div className="bg-surface rounded-lg border border-gray-200 p-6">
                   <div className="border-b border-gray-200 pb-4 mb-6">
                     <h3 className="text-lg font-medium text-gray-900">
                       Response #{selectedResponse._id.slice(-6)}
@@ -529,7 +529,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                   </div>
                 </div>
               ) : (
-                <div className="bg-white rounded-lg border border-gray-200 p-12 text-center">
+                <div className="bg-surface rounded-lg border border-gray-200 p-12 text-center">
                   <Eye className="mx-auto h-12 w-12 text-gray-400 mb-4" />
                   <h3 className="text-lg font-medium text-gray-900 mb-2">Select a response</h3>
                   <p className="text-sm text-gray-500">
@@ -560,15 +560,15 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
         {activeTab === 'impact' && progress && (
           <div className="space-y-6">
             {/* Overall Progress */}
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <div className="bg-surface rounded-lg border border-gray-200 p-6">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-medium text-gray-900">Overall Impact Progress</h3>
-                <span className="text-2xl font-semibold text-[#5B94E5]">{progress.overallProgress}%</span>
+                <span className="text-2xl font-semibold text-primary">{progress.overallProgress}%</span>
               </div>
               
               <div className="w-full bg-gray-200 rounded-full h-2 mb-6">
                 <div 
-                  className="bg-[#5B94E5] h-2 rounded-full transition-all duration-300"
+                  className="bg-primary h-2 rounded-full transition-all duration-300"
                   style={{ width: `${progress.overallProgress}%` }}
                 ></div>
               </div>
@@ -599,7 +599,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
                 }[metric.trackingStatus] || 'text-gray-700 bg-gray-50';
 
                 return (
-                  <div key={metric.metricId} className="bg-white rounded-lg border border-gray-200 p-6">
+                  <div key={metric.metricId} className="bg-surface rounded-lg border border-gray-200 p-6">
                     <div className="flex items-center justify-between mb-4">
                       <h4 className="font-medium text-gray-900">{metric.metricName}</h4>
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${statusColor}`}>

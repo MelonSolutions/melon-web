@@ -14,7 +14,7 @@ interface StatsCardProps {
 
 function StatsCard({ icon: Icon, title, value }: StatsCardProps) {
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
+    <div className="bg-surface rounded-lg border border-gray-200 p-6">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm font-medium text-gray-600">{title}</p>

@@ -14,9 +14,9 @@ export const PublicFormLayout: React.FC<PublicFormLayoutProps> = ({ children }) 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
       {/* Header bar */}
-      <div className="bg-white border-b border-gray-200">
+      <div className="bg-surface border-b border-gray-200">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-[#5B94E5] flex items-center justify-center">
+          <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
             <svg
               className="w-4 h-4 text-white"
               viewBox="0 0 24 24"

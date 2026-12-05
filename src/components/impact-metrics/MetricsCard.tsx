@@ -28,14 +28,14 @@ export function MetricCard({ metric }: MetricCardProps) {
   const isOverTarget = metric.actualValue > metric.target;
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 hover:shadow-sm transition-shadow">
+    <div className="bg-surface rounded-lg border border-gray-200 hover:shadow-sm transition-shadow">
       <div className="p-6">
         {/* Header */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1 min-w-0">
             <Link 
               href={`/impact-metrics/${metric._id}`}
-              className="text-lg font-medium text-gray-900 hover:text-[#5B94E5] transition-colors line-clamp-1"
+              className="text-lg font-medium text-gray-900 hover:text-primary transition-colors line-clamp-1"
             >
               {metric.name}
             </Link>
@@ -68,7 +68,7 @@ export function MetricCard({ metric }: MetricCardProps) {
             <div 
               className={`h-2 rounded-full transition-all duration-300 ${
                 isOverTarget ? 'bg-green-500' :
-                progress >= 75 ? 'bg-[#5B94E5]' :
+                progress >= 75 ? 'bg-primary' :
                 progress >= 50 ? 'bg-yellow-500' : 'bg-red-500'
               }`}
               style={{ width: `${Math.min(progress, 100)}%` }}

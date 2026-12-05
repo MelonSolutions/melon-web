@@ -153,8 +153,8 @@ export default function MessagesPage() {
               className={cn(
                 'inline-flex items-center px-3.5 py-1.5 text-xs font-semibold rounded-full border transition-all cursor-pointer',
                 isActive
-                  ? 'bg-gray-900 border-gray-900 text-white shadow-xs'
-                  : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
+                  ? 'bg-gray-900 border-gray-900 text-gray-50 shadow-xs'
+                  : 'bg-surface border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
               )}
             >
               <span>{tab.label}</span>
@@ -174,7 +174,7 @@ export default function MessagesPage() {
       </div>
 
       {loading ? (
-        <div className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100 shadow-sm">
+        <div className="bg-surface rounded-xl border border-gray-200 divide-y divide-gray-100 shadow-sm">
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="animate-pulse p-4 sm:p-5 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 flex-1">
@@ -189,14 +189,14 @@ export default function MessagesPage() {
           ))}
         </div>
       ) : error ? (
-        <div className="text-center py-12 bg-white rounded-xl border border-gray-200 p-8">
+        <div className="text-center py-12 bg-surface rounded-xl border border-gray-200 p-8">
           <p className="text-sm text-gray-700 mb-4">Couldn't load messages.</p>
           <Button variant="secondary" size="sm" onClick={() => refetch()}>
             Try again
           </Button>
         </div>
       ) : !data || data.items.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
+        <div className="bg-surface rounded-xl border border-gray-200 p-8 shadow-sm">
           {statusFilter === 'OPEN' ? (
             <EmptyState
               icon={<MessageSquare className="w-8 h-8 text-gray-400" />}
@@ -213,7 +213,7 @@ export default function MessagesPage() {
         </div>
       ) : (
         <>
-          <div className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100 shadow-sm overflow-hidden">
+          <div className="bg-surface rounded-xl border border-gray-200 divide-y divide-gray-100 shadow-sm overflow-hidden">
             {data.items.map((issue) => (
               <Link
                 key={issue.id}

@@ -116,18 +116,18 @@ export function EmailSharingModal({ isOpen, onClose, report, shareUrl }: EmailSh
     <>
       {/* Blurred Backdrop */}
       <div 
-        className="fixed inset-0 bg-white/20 backdrop-blur-sm z-40 transition-opacity"
+        className="fixed inset-0 bg-surface/20 z-40 transition-opacity"
         onClick={handleClose}
       />
       
       {/* Modal */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-xl shadow-xl border border-gray-200 w-full max-w-lg max-h-[85vh] overflow-hidden">
+        <div className="bg-surface rounded-xl shadow-xl border border-gray-200 w-full max-w-lg max-h-[85vh] overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-gray-100">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-blue-50 rounded-lg">
-                <Mail className="w-5 h-5 text-[#5B94E5]" />
+                <Mail className="w-5 h-5 text-primary" />
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-gray-900">Share Report</h2>
@@ -181,7 +181,7 @@ export function EmailSharingModal({ isOpen, onClose, report, shareUrl }: EmailSh
                           value={email}
                           onChange={(e) => updateRecipient(index, e.target.value)}
                           placeholder="Enter email address"
-                          className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                          className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                           disabled={loading}
                         />
                         {recipients.length > 1 && (
@@ -200,7 +200,7 @@ export function EmailSharingModal({ isOpen, onClose, report, shareUrl }: EmailSh
                   <button
                     onClick={addRecipient}
                     disabled={loading}
-                    className="mt-2 flex items-center gap-2 text-sm text-[#5B94E5] hover:text-blue-600 font-medium disabled:opacity-50"
+                    className="mt-2 flex items-center gap-2 text-sm text-primary hover:text-blue-600 font-medium disabled:opacity-50"
                   >
                     <Plus className="w-4 h-4" />
                     Add recipient
@@ -217,7 +217,7 @@ export function EmailSharingModal({ isOpen, onClose, report, shareUrl }: EmailSh
                     onChange={(e) => setPersonalMessage(e.target.value)}
                     placeholder="Add a personal message..."
                     rows={3}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors resize-none"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors resize-none"
                     disabled={loading}
                     maxLength={300}
                   />
@@ -243,7 +243,7 @@ export function EmailSharingModal({ isOpen, onClose, report, shareUrl }: EmailSh
               <button
                 onClick={handleSend}
                 disabled={loading || recipients.every(email => !email.trim())}
-                className="inline-flex items-center gap-2 px-6 py-2 bg-[#5B94E5] text-white font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-6 py-2 bg-primary text-white font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>

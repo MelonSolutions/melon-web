@@ -164,7 +164,7 @@ export default function HelpCenterPage() {
               placeholder="Search help articles..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 border border-gray-300 rounded-lg text-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-text"
+              className="w-full pl-12 pr-4 py-4 border border-gray-300 rounded-lg text-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-text"
             />
           </div>
         </div>
@@ -176,12 +176,12 @@ export default function HelpCenterPage() {
           <Link
             key={index}
             href={link.href}
-            className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer group"
+            className="bg-surface rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow cursor-pointer group"
           >
             <div className={`w-12 h-12 rounded-lg ${link.color} flex items-center justify-center mb-4`}>
               <link.icon className="w-6 h-6 text-white" />
             </div>
-            <h3 className="text-lg font-medium text-gray-900 mb-2 group-hover:text-[#5B94E5]">
+            <h3 className="text-lg font-medium text-gray-900 mb-2 group-hover:text-primary">
               {link.title}
             </h3>
             <p className="text-gray-600 text-sm">{link.description}</p>
@@ -196,10 +196,10 @@ export default function HelpCenterPage() {
           
           <div className="space-y-6">
             {filteredCategories.map((category, index) => (
-              <div key={index} className="bg-white rounded-lg border border-gray-200 p-6">
+              <div key={index} className="bg-surface rounded-lg border border-gray-200 p-6">
                 <div className="flex items-start gap-4">
                   <div className="p-2 bg-gray-100 rounded-lg">
-                    <category.icon className="w-6 h-6 text-[#5B94E5]" />
+                    <category.icon className="w-6 h-6 text-primary" />
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg font-medium text-gray-900 mb-2">
@@ -211,7 +211,7 @@ export default function HelpCenterPage() {
                         <Link
                           key={articleIndex}
                           href={`/help/articles/${article.toLowerCase().replace(/\s+/g, '-')}`}
-                          className="flex items-center gap-2 text-sm text-gray-700 hover:text-[#5B94E5] transition-colors cursor-pointer"
+                          className="flex items-center gap-2 text-sm text-gray-700 hover:text-primary transition-colors cursor-pointer"
                         >
                           <HelpCircle className="w-4 h-4" />
                           {article}
@@ -229,14 +229,14 @@ export default function HelpCenterPage() {
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Popular Articles */}
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-4">Popular Articles</h3>
             <div className="space-y-3">
               {popularArticles.map((article, index) => (
                 <Link
                   key={index}
                   href={`/help/articles/${article.toLowerCase().replace(/\s+/g, '-')}`}
-                  className="block text-sm text-gray-700 hover:text-[#5B94E5] transition-colors cursor-pointer"
+                  className="block text-sm text-gray-700 hover:text-primary transition-colors cursor-pointer"
                 >
                   {article}
                 </Link>
@@ -253,14 +253,14 @@ export default function HelpCenterPage() {
             <div className="space-y-3">
               <Link
                 href="/help/contact"
-                className="flex items-center gap-2 text-sm text-[#5B94E5] hover:text-blue-600 transition-colors cursor-pointer"
+                className="flex items-center gap-2 text-sm text-primary hover:text-blue-600 transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />
                 Contact Support
               </Link>
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
-                className="flex items-center gap-2 text-sm text-[#5B94E5] hover:text-blue-600 transition-colors cursor-pointer"
+                className="flex items-center gap-2 text-sm text-primary hover:text-blue-600 transition-colors cursor-pointer"
               >
                 <Mail className="w-4 h-4" />
                 Email Support
@@ -269,7 +269,7 @@ export default function HelpCenterPage() {
                 href="https://community.melon.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-[#5B94E5] hover:text-blue-600 transition-colors cursor-pointer"
+                className="flex items-center gap-2 text-sm text-primary hover:text-blue-600 transition-colors cursor-pointer"
               >
                 <ExternalLink className="w-4 h-4" />
                 Community Forum
@@ -278,7 +278,7 @@ export default function HelpCenterPage() {
           </div>
 
           {/* System Status */}
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-4">System Status</h3>
             <div className="flex items-center gap-2 mb-2">
               <div className="w-3 h-3 bg-green-500 rounded-full"></div>
@@ -288,7 +288,7 @@ export default function HelpCenterPage() {
             <Link
               href="https://status.melon.com"
               target="_blank"
-              className="text-sm text-[#5B94E5] hover:text-blue-600 transition-colors cursor-pointer mt-2 inline-block"
+              className="text-sm text-primary hover:text-blue-600 transition-colors cursor-pointer mt-2 inline-block"
             >
               View status page →
             </Link>

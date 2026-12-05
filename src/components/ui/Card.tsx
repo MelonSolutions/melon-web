@@ -31,7 +31,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          'bg-white rounded-lg shadow-sm transition-all duration-200',
+          'bg-surface rounded-lg shadow-sm transition-all duration-200',
           border && 'border border-gray-200',
           hover && 'hover:shadow-md cursor-pointer',
           paddingStyles[padding],

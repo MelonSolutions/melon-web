@@ -32,7 +32,7 @@ export default function BarChartComponent({
 }: BarChartComponentProps) {
   if (loading) {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         {title && <div className="h-6 w-48 bg-gray-200 rounded animate-pulse mb-4"></div>}
         <div className={`w-full bg-gray-200 rounded animate-pulse`} style={{ height }}></div>
       </div>
@@ -41,7 +41,7 @@ export default function BarChartComponent({
 
   if (!data || data.length === 0) {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         {title && <h3 className="text-lg font-semibold text-gray-900 mb-4">{title}</h3>}
         <div
           className="flex items-center justify-center text-gray-400 text-sm"
@@ -61,15 +61,15 @@ export default function BarChartComponent({
   };
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
+    <div className="bg-surface rounded-lg border border-gray-200 p-6">
       {title && <h3 className="text-lg font-semibold text-gray-900 mb-4">{title}</h3>}
       <ResponsiveContainer width="100%" height={height}>
         <BarChart data={data} margin={{ top: 5, right: 30, left: 20, bottom: 40 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
           <XAxis
             dataKey={xKey}
             tick={{ fontSize: 11 }}
-            stroke="#9ca3af"
+            stroke="var(--color-gray-400)"
             angle={-25}
             textAnchor="end"
             height={60}
@@ -77,13 +77,13 @@ export default function BarChartComponent({
           />
           <YAxis
             tick={{ fontSize: 12 }}
-            stroke="#9ca3af"
+            stroke="var(--color-gray-400)"
             allowDecimals={false}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#fff',
-              border: '1px solid #e5e7eb',
+              backgroundColor: 'var(--chart-tooltip-bg)',
+              border: '1px solid var(--chart-tooltip-border)',
               borderRadius: '8px',
               padding: '8px 12px',
             }}

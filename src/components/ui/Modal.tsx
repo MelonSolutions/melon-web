@@ -148,11 +148,11 @@ export function ModalProvider({ children }: { children: ReactNode; }) {
     md: 'max-w-lg',
     lg: 'max-w-2xl',
     xl: 'max-w-4xl',
-    full: 'max-w-[95vw] max-h-[95vh]'
+    full: 'sm:max-w-[95vw] sm:max-h-[95vh]'
   };
 
   const backdropClasses = {
-    blur: 'bg-black/20 backdrop-blur-sm',
+    blur: 'bg-gray-900/40 dark:bg-black/60',
     dark: 'bg-black/50',
     light: 'bg-black/30'
   };
@@ -163,24 +163,29 @@ export function ModalProvider({ children }: { children: ReactNode; }) {
 
       {isOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto">
-          <div className="flex min-h-screen items-center justify-center p-4">
+          {/* Phones: sheet from the bottom edge. Larger screens: centred dialog. */}
+          <div className="flex min-h-full items-end sm:items-center justify-center sm:p-4">
             <div
               className={`fixed inset-0 transition-opacity ${backdropClasses[options.backdrop || 'blur']}`}
               onClick={options.closable !== false ? closeModal : undefined}
             />
 
-            <div className={`relative transform transition-all duration-200 ease-out w-full ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+            <div
+              role="dialog"
+              aria-modal="true"
+              className={`relative transform transition-all duration-200 ease-out w-full ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
               } ${sizeClasses[options.size || 'md']} ${options.className || ''}`}>
-              <div className="bg-white rounded-lg shadow-xl max-h-[90vh] overflow-hidden">
+              <div className="bg-surface rounded-t-xl sm:rounded-lg shadow-xl max-h-[92dvh] sm:max-h-[90vh] overflow-hidden border border-gray-200 sm:border-0">
                 {options.closable !== false && (
                   <button
                     onClick={closeModal}
-                    className="absolute top-4 right-4 z-10 p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors"
+                    className="absolute top-3 right-3 z-10 h-10 w-10 inline-flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                    aria-label="Close"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 )}
-                <div className="max-h-[90vh] overflow-y-auto">
+                <div className="max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">
                   {content}
                 </div>
               </div>
@@ -226,25 +231,25 @@ function StandardModalContent({ config, onClose }: { config: ModalConfig; onClos
   };
 
   const getButtonVariant = (variant: ModalAction['variant']) => {
-    const base = "px-4 py-2 text-sm font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
+    const base = "w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 text-sm font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
     switch (variant) {
       case 'primary':
-        return `${base} bg-blue-600 text-white hover:bg-blue-700`;
+        return `${base} bg-primary text-white hover:bg-primary-hover`;
       case 'danger':
         return `${base} bg-red-600 text-white hover:bg-red-700`;
       case 'success':
         return `${base} bg-green-600 text-white hover:bg-green-700`;
       case 'secondary':
       default:
-        return `${base} bg-white text-gray-700 border border-gray-300 hover:bg-gray-50`;
+        return `${base} bg-surface text-gray-700 border border-gray-300 hover:bg-gray-50`;
     }
   };
 
   return (
     <div>
       {/* Header */}
-      <div className="p-6 border-b border-gray-200">
-        <div className="flex items-start gap-4">
+      <div className="p-4 pr-14 sm:p-6 sm:pr-14 border-b border-gray-200">
+        <div className="flex items-start gap-3 sm:gap-4">
           {getIcon()}
           <div className="flex-1 min-w-0">
             <h3 className="text-lg font-medium text-gray-900">{config.title}</h3>
@@ -257,16 +262,16 @@ function StandardModalContent({ config, onClose }: { config: ModalConfig; onClos
 
       {/* Content */}
       {config.content && (
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {config.content}
         </div>
       )}
 
       {/* Footer */}
       {(config.footer || config.actions) && (
-        <div className="p-6 border-t border-gray-200 bg-gray-50">
+        <div className="p-4 sm:p-6 border-t border-gray-200 bg-gray-50">
           {config.footer || (
-            <div className="flex items-center justify-end gap-3">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-3">
               {config.actions?.map((action, index) => (
                 <button
                   key={index}
@@ -402,7 +407,7 @@ function UploadModalContent({ config, onClose }: { config: UploadModalConfig; on
               onClose();
             }}
             disabled={isUploading}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
           >
             Cancel
           </button>

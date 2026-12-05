@@ -40,7 +40,7 @@ export function PortfolioHeader({ stats }: PortfolioHeaderProps) {
       {statItems.map((item) => {
         
         return (
-          <div key={item.label} className="bg-white rounded-lg border border-gray-200 p-6">
+          <div key={item.label} className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="flex items-start justify-between mb-4">
               <p className="text-sm font-medium text-gray-600">{item.label}</p>
             </div>

@@ -132,10 +132,10 @@ curl -X GET "https://api.melon.com/api/portfolio" \\
         </p>
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <h3 className="text-lg font-medium text-gray-900 mb-4">Getting Your API Key</h3>
         <ol className="list-decimal list-inside space-y-2 text-gray-600">
-          <li>Go to your <Link href="/settings/integrations" className="text-[#5B94E5] hover:text-blue-600 cursor-pointer">Settings → Integrations</Link></li>
+          <li>Go to your <Link href="/settings/integrations" className="text-primary hover:text-blue-600 cursor-pointer">Settings → Integrations</Link></li>
           <li>Click &rdquo;Generate API Key&rdquo;</li>
           <li>Copy your key and store it securely</li>
           <li>Include it in the Authorization header of your requests</li>
@@ -182,7 +182,7 @@ curl -X GET "https://api.melon.com/api/portfolio" \\
 
       <div className="space-y-4">
         {endpoints.map((endpoint, index) => (
-          <div key={index} className="bg-white rounded-lg border border-gray-200 p-6">
+          <div key={index} className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="flex items-center gap-3 mb-4">
               <span className={`px-2 py-1 rounded text-xs font-medium ${
                 endpoint.method === 'GET' ? 'bg-green-100 text-green-800' :
@@ -246,7 +246,7 @@ curl -X GET "https://api.melon.com/api/portfolio" \\
       </div>
 
       {Object.entries(codeExamples).map(([language, code]) => (
-        <div key={language} className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+        <div key={language} className="bg-surface rounded-lg border border-gray-200 overflow-hidden">
           <div className="flex items-center justify-between px-6 py-4 bg-gray-50 border-b">
             <h3 className="text-lg font-medium text-gray-900 capitalize">{language}</h3>
             <button
@@ -292,7 +292,7 @@ curl -X GET "https://api.melon.com/api/portfolio" \\
             <p className="text-gray-600">
               The Melon API has rate limits to ensure fair usage and system stability.
             </p>
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <div className="bg-surface rounded-lg border border-gray-200 p-6">
               <h3 className="text-lg font-medium text-gray-900 mb-4">Current Limits</h3>
               <ul className="space-y-2 text-gray-600">
                 <li>• 1000 requests per hour for authenticated requests</li>
@@ -309,7 +309,7 @@ curl -X GET "https://api.melon.com/api/portfolio" \\
             <p className="text-gray-600">
               The API uses conventional HTTP response codes to indicate success or failure.
             </p>
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <div className="bg-surface rounded-lg border border-gray-200 p-6">
               <h3 className="text-lg font-medium text-gray-900 mb-4">Common Error Codes</h3>
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
@@ -357,7 +357,7 @@ curl -X GET "https://api.melon.com/api/portfolio" \\
       <div className="flex gap-8">
         {/* Sidebar Navigation */}
         <div className="w-64 flex-shrink-0">
-          <div className="bg-white rounded-lg border border-gray-200 p-4 sticky top-4">
+          <div className="bg-surface rounded-lg border border-gray-200 p-4 sticky top-4">
             <h3 className="text-lg font-medium text-gray-900 mb-4">Documentation</h3>
             <nav className="space-y-1">
               {navigationItems.map((item) => (
@@ -366,7 +366,7 @@ curl -X GET "https://api.melon.com/api/portfolio" \\
                   onClick={() => setActiveSection(item.id)}
                   className={`w-full flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors cursor-pointer ${
                     activeSection === item.id
-                      ? 'bg-blue-50 text-[#5B94E5] font-medium'
+                      ? 'bg-blue-50 text-primary font-medium'
                       : 'text-gray-700 hover:bg-gray-50'
                   }`}
                 >

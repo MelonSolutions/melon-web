@@ -180,7 +180,7 @@ export default function SubscriptionPlansPage() {
               onClick={() => setBillingCycle('monthly')}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                 billingCycle === 'monthly'
-                  ? 'bg-white text-gray-900 shadow-sm'
+                  ? 'bg-surface text-gray-900 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -190,7 +190,7 @@ export default function SubscriptionPlansPage() {
               onClick={() => setBillingCycle('annual')}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                 billingCycle === 'annual'
-                  ? 'bg-white text-gray-900 shadow-sm'
+                  ? 'bg-surface text-gray-900 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -212,15 +212,15 @@ export default function SubscriptionPlansPage() {
           return (
             <div
               key={plan.id}
-              className={`relative bg-white rounded-lg border-2 p-8 ${
+              className={`relative bg-surface rounded-lg border-2 p-8 ${
                 plan.popular
-                  ? 'border-[#5B94E5] shadow-lg'
+                  ? 'border-primary shadow-lg'
                   : 'border-gray-200 hover:border-gray-300'
               } transition-all duration-300`}
             >
               {plan.popular && (
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <div className="inline-flex items-center gap-1 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-full">
+                  <div className="inline-flex items-center gap-1 px-4 py-2 bg-primary text-white text-sm font-medium rounded-full">
                     <Star className="w-4 h-4" />
                     Most Popular
                   </div>
@@ -248,7 +248,7 @@ export default function SubscriptionPlansPage() {
                 disabled={loading === plan.id}
                 className={`w-full py-3 px-4 rounded-lg font-medium transition-colors mb-6 ${
                   plan.popular
-                    ? 'bg-[#5B94E5] text-white hover:bg-blue-600'
+                    ? 'bg-primary text-white hover:bg-blue-600'
                     : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
                 } disabled:opacity-50 cursor-pointer`}
               >
@@ -275,7 +275,7 @@ export default function SubscriptionPlansPage() {
       </div>
 
       {/* Feature Comparison */}
-      <div className="bg-white rounded-lg border border-gray-200 p-8">
+      <div className="bg-surface rounded-lg border border-gray-200 p-8">
         <h2 className="text-2xl font-semibold text-gray-900 text-center mb-8">
           Everything You Need for Impact Measurement
         </h2>
@@ -284,7 +284,7 @@ export default function SubscriptionPlansPage() {
           {features.map((category, index) => (
             <div key={index} className="text-center">
               <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mb-4">
-                <category.icon className="w-6 h-6 text-[#5B94E5]" />
+                <category.icon className="w-6 h-6 text-primary" />
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-4">{category.category}</h3>
               <ul className="space-y-2">
@@ -338,8 +338,8 @@ export default function SubscriptionPlansPage() {
       </div>
 
       {/* Contact Section */}
-      <div className="text-center bg-white rounded-lg border border-gray-200 p-8">
-        <Headphones className="w-12 h-12 text-[#5B94E5] mx-auto mb-4" />
+      <div className="text-center bg-surface rounded-lg border border-gray-200 p-8">
+        <Headphones className="w-12 h-12 text-primary mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-gray-900 mb-2">Need Help Choosing?</h3>
         <p className="text-gray-600 mb-6">
           Our team is here to help you find the perfect plan for your organization&rsquo;s needs.
@@ -347,13 +347,13 @@ export default function SubscriptionPlansPage() {
         <div className="flex items-center justify-center gap-4">
           <Link
             href="/help/contact"
-            className="px-6 py-3 bg-[#5B94E5] text-white font-medium rounded-lg hover:bg-blue-600 transition-colors cursor-pointer"
+            className="px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-blue-600 transition-colors cursor-pointer"
           >
             Contact Sales
           </Link>
           <Link
             href="/help"
-            className="px-6 py-3 text-[#5B94E5] border border-[#5B94E5] font-medium rounded-lg hover:bg-blue-50 transition-colors cursor-pointer"
+            className="px-6 py-3 text-primary border border-primary font-medium rounded-lg hover:bg-blue-50 transition-colors cursor-pointer"
           >
             View Documentation
           </Link>

@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 export function PortfolioEmpty() {
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-12">
+    <div className="bg-surface rounded-lg border border-gray-200 p-12">
       <div className="text-center max-w-md mx-auto">
         <div className="mx-auto w-16 h-16 bg-gray-50 rounded-lg flex items-center justify-center mb-6">
           <FolderOpen className="w-8 h-8 text-gray-400" />
@@ -21,7 +21,7 @@ export function PortfolioEmpty() {
         
         <Link
           href="/portfolio/create"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover hover:text-white transition-colors"
         >
           <Plus className="w-4 h-4" />
           New Project

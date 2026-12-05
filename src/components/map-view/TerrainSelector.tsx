@@ -17,7 +17,7 @@ export function TerrainSelector({ currentTerrain, onTerrainChange }: TerrainSele
       <div className="relative">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="cursor-pointer flex items-center space-x-2 bg-white px-3 py-2 rounded-lg shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-200 hover:scale-105"
+          className="cursor-pointer flex items-center space-x-2 bg-surface px-3 py-2 rounded-lg shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-200 hover:scale-105"
           title="Change map style"
         >
           <span className="text-lg">{currentLayer.icon}</span>
@@ -34,7 +34,7 @@ export function TerrainSelector({ currentTerrain, onTerrainChange }: TerrainSele
             />
             
             {/* Dropdown */}
-            <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden">
+            <div className="absolute top-full left-0 mt-2 w-48 bg-surface rounded-xl shadow-xl border border-gray-200 overflow-hidden">
               <div className="p-2">
                 <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-2 py-1 mb-1">
                   Map Styles
@@ -50,7 +50,7 @@ export function TerrainSelector({ currentTerrain, onTerrainChange }: TerrainSele
                       }}
                       className={`w-full flex items-center space-x-3 px-2 py-2 rounded-lg text-left transition-colors ${
                         currentTerrain === layer.id
-                          ? 'bg-[#5B94E5] text-white'
+                          ? 'bg-primary text-white'
                           : 'hover:bg-gray-100 text-gray-700'
                       }`}
                     >
@@ -68,7 +68,7 @@ export function TerrainSelector({ currentTerrain, onTerrainChange }: TerrainSele
                         )}
                       </div>
                       {currentTerrain === layer.id && (
-                        <div className="w-2 h-2 bg-white rounded-full flex-shrink-0" />
+                        <div className="w-2 h-2 bg-surface rounded-full flex-shrink-0" />
                       )}
                     </button>
                   ))}

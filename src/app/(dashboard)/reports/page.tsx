@@ -55,7 +55,7 @@ function ReportsContent() {
           <div className="text-gray-400 text-sm mb-2">Something went wrong</div>
           <button 
             onClick={refetch}
-            className="text-sm text-[#5B94E5] hover:text-blue-700 font-medium"
+            className="text-sm text-primary hover:text-blue-700 font-medium"
           >
             Try again
           </button>
@@ -79,7 +79,7 @@ function ReportsContent() {
         </div>
         <Link
           href="/reports/create"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
         >
           <Plus className="w-4 h-4" />
           New Report
@@ -89,19 +89,19 @@ function ReportsContent() {
       {/* Stats Overview */}
       {hasReports && (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="text-2xl font-semibold text-gray-900">{dashboardStats.totalReports}</div>
             <div className="text-sm text-gray-500">Total Reports</div>
           </div>
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="text-2xl font-semibold text-gray-900">{dashboardStats.activeReports}</div>
             <div className="text-sm text-gray-500">Active Reports</div>
           </div>
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="text-2xl font-semibold text-gray-900">{dashboardStats.totalResponses}</div>
             <div className="text-sm text-gray-500">Total Responses</div>
           </div>
-          <div className="bg-white rounded-lg border border-gray-200 p-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="text-2xl font-semibold text-gray-900">{dashboardStats.avgResponseRate}</div>
             <div className="text-sm text-gray-500">Response Rate</div>
           </div>
@@ -119,14 +119,14 @@ function ReportsContent() {
                 placeholder="Search reports..."
                 value={filters.search}
                 onChange={(e) => handleFilterChange('search', e.target.value)}
-                className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors w-64"
+                className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors w-64"
               />
             </div>
             
             <select
               value={filters.status}
               onChange={(e) => handleFilterChange('status', e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+              className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
             >
               <option value="">All Status</option>
               <option value="DRAFT">Draft</option>
@@ -138,7 +138,7 @@ function ReportsContent() {
             <select
               value={filters.category}
               onChange={(e) => handleFilterChange('category', e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+              className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
             >
               <option value="">All Categories</option>
               <option value="Impact Assessment">Impact Assessment</option>
@@ -181,8 +181,8 @@ function ReportsContent() {
             }).filter(Boolean)}
           </div>
         ) : (
-          <div className="bg-white rounded-lg border border-gray-200">
-            <div className="px-6 py-4 border-b border-gray-200">
+          <div className="bg-surface rounded-lg border border-gray-200">
+            <div className="hidden md:block px-6 py-4 border-b border-gray-200">
               <div className="grid grid-cols-12 gap-4 text-xs font-medium text-gray-500 uppercase tracking-wider">
                 <div className="col-span-4">Name</div>
                 <div className="col-span-2">Status</div>
@@ -208,7 +208,7 @@ function ReportsContent() {
           <div className="text-gray-500 mb-4">No reports found matching your criteria</div>
           <button
             onClick={() => setFilters({ search: '', status: '', category: '' })}
-            className="text-sm text-[#5B94E5] hover:text-blue-700 font-medium"
+            className="text-sm text-primary hover:text-blue-700 font-medium"
           >
             Clear filters
           </button>

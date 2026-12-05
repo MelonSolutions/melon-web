@@ -55,7 +55,7 @@ function ImpactMetricsContent() {
           <p className="text-red-600 text-sm mb-4">{error}</p>
           <button 
             onClick={refetch}
-            className="text-sm text-[#5B94E5] hover:text-blue-700 font-medium cursor-pointer"
+            className="text-sm text-primary hover:text-blue-700 font-medium cursor-pointer"
           >
             Try again
           </button>
@@ -77,17 +77,17 @@ function ImpactMetricsContent() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+          <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
             <Filter className="w-4 h-4" />
             Filter
           </button>
-          <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+          <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
             <Download className="w-4 h-4" />
             Export
           </button>
           <Link
             href="/impact-metrics/create"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
           >
             <Plus className="w-4 h-4" />
             New Metric
@@ -112,7 +112,7 @@ function ImpactMetricsContent() {
               onClick={() => setActiveTab(tab.id as any)}
               className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
                 activeTab === tab.id
-                  ? 'border-[#5B94E5] text-[#5B94E5]'
+                  ? 'border-primary text-primary'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >
@@ -130,7 +130,7 @@ function ImpactMetricsContent() {
           ) : (
             <div className="space-y-6">
               {/* Key Impact Metrics */}
-              <div className="bg-white rounded-lg border border-gray-200 p-6">
+              <div className="bg-surface rounded-lg border border-gray-200 p-6">
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <h3 className="text-lg font-medium text-gray-900">Key Impact Metrics</h3>
@@ -138,7 +138,7 @@ function ImpactMetricsContent() {
                   </div>
                   <Link
                     href="/impact-metrics?tab=all-metrics"
-                    className="text-sm text-[#5B94E5] hover:text-[#4A7BC8] font-medium"
+                    className="text-sm text-primary hover:text-primary-hover font-medium"
                   >
                     View all →
                   </Link>
@@ -148,7 +148,7 @@ function ImpactMetricsContent() {
 
               {/* Quick Stats */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="bg-white rounded-lg border border-gray-200 p-6">
+                <div className="bg-surface rounded-lg border border-gray-200 p-6">
                   <h3 className="text-lg font-medium text-gray-900 mb-4">Performance Summary</h3>
                   <div className="space-y-4">
                     <div className="flex justify-between items-center">
@@ -166,12 +166,12 @@ function ImpactMetricsContent() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-lg border border-gray-200 p-6">
+                <div className="bg-surface rounded-lg border border-gray-200 p-6">
                   <h3 className="text-lg font-medium text-gray-900 mb-4">Recent Activity</h3>
                   <div className="space-y-3">
                     {metrics.slice(0, 3).map((metric) => (
                       <div key={metric._id} className="flex items-start gap-3">
-                        <div className="w-2 h-2 bg-[#5B94E5] rounded-full mt-2"></div>
+                        <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-gray-900 truncate">{metric.name}</p>
                           <p className="text-xs text-gray-500">Updated {new Date(metric.updatedAt).toLocaleDateString()}</p>
@@ -201,7 +201,7 @@ function ImpactMetricsContent() {
       )}
 
       {activeTab === 'analytics' && (
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <h3 className="text-lg font-medium text-gray-900 mb-4">Analytics & Insights</h3>
           <div className="text-center py-12">
             <p className="text-gray-500 mb-4">Advanced analytics and insights coming soon</p>
@@ -211,7 +211,7 @@ function ImpactMetricsContent() {
       )}
 
       {activeTab === 'reports' && (
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <h3 className="text-lg font-medium text-gray-900 mb-4">Report Integration</h3>
           <div className="text-center py-12">
             <p className="text-gray-500 mb-4">Report linking functionality coming soon</p>
@@ -220,7 +220,7 @@ function ImpactMetricsContent() {
             </p>
             <Link
               href="/impact-metrics/create"
-              className="text-[#5B94E5] hover:text-[#4A7BC8] font-medium text-sm"
+              className="text-primary hover:text-primary-hover font-medium text-sm"
             >
               Create a metric with report linking →
             </Link>

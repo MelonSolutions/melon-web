@@ -53,7 +53,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           maxLength={maxLength}
           value={value}
           className={cn(
-            'w-full px-3 py-2.5 text-sm text-gray-900 bg-white border rounded-lg transition-all duration-200 resize-y',
+            'w-full px-3 py-2.5 text-sm text-gray-900 bg-surface border rounded-lg transition-all duration-200 resize-y',
             'placeholder:text-gray-400',
             'focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent',
             'disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed',

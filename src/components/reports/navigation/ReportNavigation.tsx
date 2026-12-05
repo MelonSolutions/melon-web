@@ -38,7 +38,7 @@ export function ReportNavigation({ showBackButton = true, currentPage, report: r
   // Skeleton Navigation for loading state
   if (loading || !report) {
     return (
-      <div className="border-b border-gray-200 bg-white">
+      <div className="border-b border-gray-200 bg-surface">
         <div className="px-6 py-4">
           {/* Loading Navigation */}
           <div className="flex items-center justify-between mb-4">
@@ -96,7 +96,7 @@ export function ReportNavigation({ showBackButton = true, currentPage, report: r
   ];
 
   return (
-    <div className="border-b border-gray-200 bg-white">
+    <div className="border-b border-gray-200 bg-surface">
       <div className="px-6 py-4">
         {/* Top Navigation */}
         <div className="flex items-center justify-between mb-4">
@@ -133,7 +133,7 @@ export function ReportNavigation({ showBackButton = true, currentPage, report: r
                 href={`/reports/public/${reportId}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <Eye className="w-4 h-4" />
                 View Form
@@ -154,7 +154,7 @@ export function ReportNavigation({ showBackButton = true, currentPage, report: r
                 href={item.href}
                 className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                   isActive
-                    ? 'bg-blue-50 text-[#5B94E5] border border-blue-200'
+                    ? 'bg-blue-50 text-primary border border-blue-200'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
                 }`}
               >

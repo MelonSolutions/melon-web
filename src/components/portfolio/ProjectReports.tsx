@@ -59,7 +59,7 @@ export function ProjectReports({ projectId }: ProjectReportsProps) {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-8 h-8 animate-spin text-[#5B94E5]" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -71,7 +71,7 @@ export function ProjectReports({ projectId }: ProjectReportsProps) {
         <p className="text-xs text-gray-500">{error}</p>
         <button
           onClick={refetch}
-          className="mt-4 text-sm text-[#5B94E5] hover:text-[#4A7BC8] font-medium"
+          className="mt-4 text-sm text-primary hover:text-primary-hover font-medium"
         >
           Try again
         </button>
@@ -91,14 +91,14 @@ export function ProjectReports({ projectId }: ProjectReportsProps) {
         <div className="flex gap-3">
           <button
             onClick={() => setShowLinkModal(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
           >
             <LinkIcon className="w-4 h-4" />
             Link Existing Report
           </button>
           <button
             onClick={handleCreateReport}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
           >
             <Plus className="w-4 h-4" />
             Create New Report
@@ -116,14 +116,14 @@ export function ProjectReports({ projectId }: ProjectReportsProps) {
           <div className="flex items-center justify-center gap-3">
             <button
               onClick={() => setShowLinkModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
             >
               <LinkIcon className="w-4 h-4" />
               Link Existing Report
             </button>
             <button
               onClick={handleCreateReport}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
             >
               <Plus className="w-4 h-4" />
               Create New Report
@@ -135,7 +135,7 @@ export function ProjectReports({ projectId }: ProjectReportsProps) {
           {reports.map((report) => (
             <div
               key={report._id}
-              className="flex items-start justify-between p-4 bg-white border border-gray-200 rounded-lg hover:border-gray-300 transition-colors"
+              className="flex items-start justify-between p-4 bg-surface border border-gray-200 rounded-lg hover:border-gray-300 transition-colors"
             >
               <div className="flex items-start gap-4 flex-1 min-w-0">
                 <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -172,7 +172,7 @@ export function ProjectReports({ projectId }: ProjectReportsProps) {
               <div className="flex items-center gap-2 ml-4">
                 <button
                   onClick={() => router.push(`/reports/${report._id}`)}
-                  className="p-2 text-gray-600 hover:text-[#5B94E5] hover:bg-gray-50 rounded-lg transition-colors"
+                  className="p-2 text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors"
                   title="View report"
                 >
                   <ExternalLink className="w-4 h-4" />

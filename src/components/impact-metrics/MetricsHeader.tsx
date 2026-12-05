@@ -39,7 +39,7 @@ export function MetricsHeader({ stats }: MetricsHeaderProps) {
       {statItems.map((item) => {
         
         return (
-          <div key={item.label} className="bg-white p-6 rounded-lg border border-gray-200">
+          <div key={item.label} className="bg-surface p-6 rounded-lg border border-gray-200">
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <p className="text-sm font-medium text-gray-600">{item.label}</p>

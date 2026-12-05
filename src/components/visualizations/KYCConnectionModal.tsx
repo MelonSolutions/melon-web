@@ -172,7 +172,7 @@ export function KYCConnectionModal({ isOpen, onClose, onConnect }: KYCConnection
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+      <div className="bg-surface rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <div className="flex items-center gap-3">
@@ -250,9 +250,9 @@ export function KYCConnectionModal({ isOpen, onClose, onConnect }: KYCConnection
                 value={connectionData.selectedOrgId}
                 onChange={(e) => setConnectionData(prev => ({ ...prev, selectedOrgId: e.target.value }))}
                 disabled={loadingOrgs}
-                className="w-full px-3 py-2 border border-purple-300 rounded-lg bg-white text-sm font-medium text-gray-800 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-purple-300 rounded-lg bg-surface text-sm font-medium text-gray-800 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
               >
-                <option value="">🌐 All Organizations (Cross-Partner Aggregate)</option>
+                <option value="">All organizations (cross-partner)</option>
                 {organizations.map((org) => (
                   <option key={org._id} value={org._id}>
                     {org.name} {org.domain ? `(${org.domain})` : ''}
@@ -283,7 +283,7 @@ export function KYCConnectionModal({ isOpen, onClose, onConnect }: KYCConnection
                   className={`py-2 px-3 text-xs font-medium rounded-lg border transition-all ${
                     connectionData.limit === preset.value
                       ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                      : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50 hover:border-gray-300'
+                      : 'bg-surface text-gray-700 border-gray-200 hover:bg-gray-50 hover:border-gray-300'
                   }`}
                 >
                   {preset.label}
@@ -303,7 +303,7 @@ export function KYCConnectionModal({ isOpen, onClose, onConnect }: KYCConnection
                 type="date"
                 value={connectionData.startDate}
                 onChange={(e) => setConnectionData(prev => ({ ...prev, startDate: e.target.value }))}
-                className="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs bg-surface focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
 
@@ -316,7 +316,7 @@ export function KYCConnectionModal({ isOpen, onClose, onConnect }: KYCConnection
                 type="date"
                 value={connectionData.endDate}
                 onChange={(e) => setConnectionData(prev => ({ ...prev, endDate: e.target.value }))}
-                className="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs bg-surface focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
 
@@ -328,7 +328,7 @@ export function KYCConnectionModal({ isOpen, onClose, onConnect }: KYCConnection
               <select
                 value={connectionData.status}
                 onChange={(e) => setConnectionData(prev => ({ ...prev, status: e.target.value }))}
-                className="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs bg-surface focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="VERIFIED">Verified</option>
@@ -417,7 +417,7 @@ export function KYCConnectionModal({ isOpen, onClose, onConnect }: KYCConnection
             type="button"
             onClick={onClose}
             disabled={isConnecting}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
           >
             Cancel
           </button>

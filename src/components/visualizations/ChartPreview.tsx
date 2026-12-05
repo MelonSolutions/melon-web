@@ -55,20 +55,20 @@ export function ChartPreview({ config, data, isEmpty, loading = false }: ChartPr
         return (
           <ResponsiveContainer width="100%" height={height}>
             <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-              {config.styling?.showGrid && <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />}
+              {config.styling?.showGrid && <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />}
               <XAxis 
                 dataKey={config.xAxis || 'name'} 
-                tick={{ fontSize: 12, fill: '#6B7280' }}
-                axisLine={{ stroke: '#E5E7EB' }}
+                tick={{ fontSize: 12, fill: 'var(--color-gray-500)' }}
+                axisLine={{ stroke: 'var(--color-gray-200)' }}
               />
               <YAxis 
-                tick={{ fontSize: 12, fill: '#6B7280' }}
-                axisLine={{ stroke: '#E5E7EB' }}
+                tick={{ fontSize: 12, fill: 'var(--color-gray-500)' }}
+                axisLine={{ stroke: 'var(--color-gray-200)' }}
               />
               <Tooltip 
                 contentStyle={{ 
-                  backgroundColor: 'white', 
-                  border: '1px solid #E5E7EB',
+                  backgroundColor: 'var(--chart-tooltip-bg)', 
+                  border: '1px solid var(--chart-tooltip-border)',
                   borderRadius: '8px',
                   boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                 }}
@@ -88,20 +88,20 @@ export function ChartPreview({ config, data, isEmpty, loading = false }: ChartPr
         return (
           <ResponsiveContainer width="100%" height={height}>
             <LineChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-              {config.styling?.showGrid && <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />}
+              {config.styling?.showGrid && <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />}
               <XAxis 
                 dataKey={config.xAxis || 'name'} 
-                tick={{ fontSize: 12, fill: '#6B7280' }}
-                axisLine={{ stroke: '#E5E7EB' }}
+                tick={{ fontSize: 12, fill: 'var(--color-gray-500)' }}
+                axisLine={{ stroke: 'var(--color-gray-200)' }}
               />
               <YAxis 
-                tick={{ fontSize: 12, fill: '#6B7280' }}
-                axisLine={{ stroke: '#E5E7EB' }}
+                tick={{ fontSize: 12, fill: 'var(--color-gray-500)' }}
+                axisLine={{ stroke: 'var(--color-gray-200)' }}
               />
               <Tooltip 
                 contentStyle={{ 
-                  backgroundColor: 'white', 
-                  border: '1px solid #E5E7EB',
+                  backgroundColor: 'var(--chart-tooltip-bg)', 
+                  border: '1px solid var(--chart-tooltip-border)',
                   borderRadius: '8px',
                   boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                 }}
@@ -124,20 +124,20 @@ export function ChartPreview({ config, data, isEmpty, loading = false }: ChartPr
         return (
           <ResponsiveContainer width="100%" height={height}>
             <AreaChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-              {config.styling?.showGrid && <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />}
+              {config.styling?.showGrid && <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />}
               <XAxis 
                 dataKey={config.xAxis || 'name'} 
-                tick={{ fontSize: 12, fill: '#6B7280' }}
-                axisLine={{ stroke: '#E5E7EB' }}
+                tick={{ fontSize: 12, fill: 'var(--color-gray-500)' }}
+                axisLine={{ stroke: 'var(--color-gray-200)' }}
               />
               <YAxis 
-                tick={{ fontSize: 12, fill: '#6B7280' }}
-                axisLine={{ stroke: '#E5E7EB' }}
+                tick={{ fontSize: 12, fill: 'var(--color-gray-500)' }}
+                axisLine={{ stroke: 'var(--color-gray-200)' }}
               />
               <Tooltip 
                 contentStyle={{ 
-                  backgroundColor: 'white', 
-                  border: '1px solid #E5E7EB',
+                  backgroundColor: 'var(--chart-tooltip-bg)', 
+                  border: '1px solid var(--chart-tooltip-border)',
                   borderRadius: '8px',
                   boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                 }}
@@ -178,8 +178,8 @@ export function ChartPreview({ config, data, isEmpty, loading = false }: ChartPr
               </Pie>
               <Tooltip 
                 contentStyle={{ 
-                  backgroundColor: 'white', 
-                  border: '1px solid #E5E7EB',
+                  backgroundColor: 'var(--chart-tooltip-bg)', 
+                  border: '1px solid var(--chart-tooltip-border)',
                   borderRadius: '8px',
                   boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                 }}
@@ -193,21 +193,21 @@ export function ChartPreview({ config, data, isEmpty, loading = false }: ChartPr
         return (
           <ResponsiveContainer width="100%" height={height}>
             <ScatterChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-              {config.styling?.showGrid && <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />}
+              {config.styling?.showGrid && <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />}
               <XAxis 
                 dataKey={config.xAxis || 'name'} 
-                tick={{ fontSize: 12, fill: '#6B7280' }}
-                axisLine={{ stroke: '#E5E7EB' }}
+                tick={{ fontSize: 12, fill: 'var(--color-gray-500)' }}
+                axisLine={{ stroke: 'var(--color-gray-200)' }}
               />
               <YAxis 
                 dataKey={config.yAxis || 'value'} 
-                tick={{ fontSize: 12, fill: '#6B7280' }}
-                axisLine={{ stroke: '#E5E7EB' }}
+                tick={{ fontSize: 12, fill: 'var(--color-gray-500)' }}
+                axisLine={{ stroke: 'var(--color-gray-200)' }}
               />
               <Tooltip 
                 contentStyle={{ 
-                  backgroundColor: 'white', 
-                  border: '1px solid #E5E7EB',
+                  backgroundColor: 'var(--chart-tooltip-bg)', 
+                  border: '1px solid var(--chart-tooltip-border)',
                   borderRadius: '8px',
                   boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                 }}

@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuthContext } from '@/context/AuthContext';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { 
   User, 
   Settings, 
@@ -25,8 +26,16 @@ export function ProfileDropdown() {
       }
     }
 
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsOpen(false);
+    }
+
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const menuItems = [
@@ -43,9 +52,9 @@ export function ProfileDropdown() {
         },
         {
           icon: Settings,
-          label: 'Preferences',
+          label: 'Settings',
           href: '/settings',
-          description: 'App settings and notifications'
+          description: 'Organization and app settings'
         },
         {
           icon: Bell,
@@ -71,7 +80,7 @@ export function ProfileDropdown() {
         ]
       : [
           {
-            section: 'Billing & Support',
+            section: 'Help & Security',
             items: [
               {
                 icon: HelpCircle,
@@ -94,31 +103,36 @@ export function ProfileDropdown() {
     <div className="relative" ref={dropdownRef}>
       <button 
         type="button" 
-        className="flex items-center space-x-3 focus:outline-none cursor-pointer"
+        className="flex items-center rounded-full cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        aria-label="Account menu"
       >
-        <div className="bg-[#5B94E5] text-white flex-shrink-0 rounded-full h-10 w-10 flex items-center justify-center hover:bg-blue-600 transition-colors">
+        <div className="bg-primary text-white flex-shrink-0 rounded-full h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center hover:bg-primary-hover transition-colors">
           <span className="text-sm font-medium">{getInitials()}</span>
         </div>
       </button>
 
       {isOpen && (
-        <div className="origin-top-right absolute right-0 mt-2 w-80 rounded-lg shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none z-50 flex flex-col max-h-[calc(100vh-100px)]">
+        <div className="origin-top-right absolute right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] rounded-lg shadow-lg bg-surface border border-gray-200 focus:outline-none z-50 flex flex-col max-h-[calc(100dvh-5rem)]">
           {/* User Info Header - Fixed at top */}
           <div className="flex-shrink-0 px-4 py-4 border-b border-gray-100">
             <div className="flex items-center space-x-3">
-              <div className="bg-[#5B94E5] text-white flex-shrink-0 rounded-full h-12 w-12 flex items-center justify-center">
+              <div className="bg-primary text-white flex-shrink-0 rounded-full h-12 w-12 flex items-center justify-center">
                 <span className="text-lg font-medium">{getInitials()}</span>
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-base font-medium text-gray-900 truncate">{getFullName()}</p>
                 <p className="text-sm text-gray-500 truncate">{isTrial ? trialUser?.email : user?.email}</p>
-                <div className="flex items-center mt-1">
-                  <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
-                  <span className="text-xs text-gray-500">Online</span>
-                </div>
               </div>
             </div>
+          </div>
+
+          {/* Theme */}
+          <div className="flex-shrink-0 px-4 py-3 border-b border-gray-100">
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Theme</p>
+            <ThemeToggle />
           </div>
 
           {/* Menu Items - ONLY THIS SECTION SCROLLS */}

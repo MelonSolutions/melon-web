@@ -18,7 +18,7 @@ export default function ProjectDetailsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-8 w-8 animate-spin text-[#5B94E5]" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -29,7 +29,7 @@ export default function ProjectDetailsPage() {
         <div className="text-center max-w-md">
           <h3 className="text-base font-medium text-gray-900 mb-2">Project not found</h3>
           <p className="text-sm text-gray-600 mb-4">{error || 'The project you are looking for does not exist.'}</p>
-          <Link href="/portfolio" className="text-sm font-medium text-[#5B94E5] hover:text-[#4A7BC8]">
+          <Link href="/portfolio" className="text-sm font-medium text-primary hover:text-primary-hover">
             Back to Portfolio
           </Link>
         </div>
@@ -65,7 +65,7 @@ export default function ProjectDetailsPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4">
+      <div className="bg-surface border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           <div className="flex items-center gap-4">
             <Link href="/portfolio" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
@@ -83,15 +83,15 @@ export default function ProjectDetailsPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+            <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
               <Download className="w-4 h-4" />
               Export
             </button>
-            <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+            <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
               <Share2 className="w-4 h-4" />
               Share
             </button>
-            <button className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors">
+            <button className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors">
               <Edit3 className="w-4 h-4" />
               Edit
             </button>
@@ -104,7 +104,7 @@ export default function ProjectDetailsPage() {
         <div className="space-y-6">
           {/* Key Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <div className="bg-surface rounded-lg border border-gray-200 p-6">
               <p className="text-sm font-medium text-gray-600 mb-2">Impact Score</p>
               <p className="text-2xl font-semibold text-gray-900 mb-3">{project.impactScore}%</p>
               <div className="w-full bg-gray-200 rounded-full h-1.5">
@@ -115,7 +115,7 @@ export default function ProjectDetailsPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <div className="bg-surface rounded-lg border border-gray-200 p-6">
               <p className="text-sm font-medium text-gray-600 mb-2">Households Reached</p>
               <p className="text-2xl font-semibold text-gray-900">{(project.actualHouseholds || 0).toLocaleString()}</p>
               {project.targetHouseholds && (
@@ -123,7 +123,7 @@ export default function ProjectDetailsPage() {
                   <p className="text-sm text-gray-500 mb-2">of {project.targetHouseholds.toLocaleString()}</p>
                   <div className="w-full bg-gray-200 rounded-full h-1.5">
                     <div 
-                      className="bg-[#5B94E5] h-1.5 rounded-full transition-all duration-300"
+                      className="bg-primary h-1.5 rounded-full transition-all duration-300"
                       style={{ width: `${Math.min(householdProgress, 100)}%` }}
                     />
                   </div>
@@ -131,7 +131,7 @@ export default function ProjectDetailsPage() {
               )}
             </div>
 
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <div className="bg-surface rounded-lg border border-gray-200 p-6">
               <p className="text-sm font-medium text-gray-600 mb-2">Budget Utilization</p>
               <p className="text-2xl font-semibold text-gray-900 mb-1">{budgetUtilization}%</p>
               <p className="text-sm text-gray-500 mb-2">{formatBudget(project.spentBudget)} of {formatBudget(project.totalBudget)}</p>
@@ -145,13 +145,13 @@ export default function ProjectDetailsPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <div className="bg-surface rounded-lg border border-gray-200 p-6">
               <p className="text-sm font-medium text-gray-600 mb-2">Progress</p>
               <p className="text-2xl font-semibold text-gray-900 mb-1">{project.progressPercentage}%</p>
               <p className="text-sm text-gray-500 mb-2">Overall completion</p>
               <div className="w-full bg-gray-200 rounded-full h-1.5">
                 <div 
-                  className="bg-[#5B94E5] h-1.5 rounded-full transition-all duration-300"
+                  className="bg-primary h-1.5 rounded-full transition-all duration-300"
                   style={{ width: `${project.progressPercentage}%` }}
                 />
               </div>
@@ -159,7 +159,7 @@ export default function ProjectDetailsPage() {
           </div>
 
           {/* Tabs */}
-          <div className="bg-white rounded-lg border border-gray-200">
+          <div className="bg-surface rounded-lg border border-gray-200">
             <div className="border-b border-gray-200 px-6">
               <nav className="-mb-px flex space-x-8">
                 {[
@@ -175,7 +175,7 @@ export default function ProjectDetailsPage() {
                     onClick={() => setActiveTab(tab.id as typeof activeTab)}
                     className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
                       activeTab === tab.id
-                        ? 'border-[#5B94E5] text-[#5B94E5]'
+                        ? 'border-primary text-primary'
                         : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
                     }`}
                   >
@@ -236,7 +236,7 @@ export default function ProjectDetailsPage() {
                         <ul className="space-y-2">
                           {project.objectives.map((objective, index) => (
                             <li key={index} className="flex items-start gap-2">
-                              <div className="w-1.5 h-1.5 bg-[#5B94E5] rounded-full mt-2 flex-shrink-0"></div>
+                              <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0"></div>
                               <span className="text-sm text-gray-700">{objective}</span>
                             </li>
                           ))}
@@ -317,7 +317,7 @@ export default function ProjectDetailsPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {project.teamMembers.map((member, index) => (
                         <div key={index} className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
-                          <div className="w-12 h-12 bg-[#5B94E5] rounded-full flex items-center justify-center flex-shrink-0">
+                          <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
                             <span className="text-white font-medium text-sm">
                               {member.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                             </span>

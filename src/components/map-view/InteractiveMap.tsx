@@ -277,7 +277,7 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
         <Popup className="kyc-popup" maxWidth={340} minWidth={280}>
           {isKYC ? (
             /* ── Rich KYC Popup ── */
-            <div className="p-0 min-w-[260px] bg-white rounded-lg overflow-hidden" style={{ margin: '-14px -20px -14px -20px' }}>
+            <div className="p-0 min-w-[260px] bg-surface rounded-lg overflow-hidden" style={{ margin: '-14px -20px -14px -20px' }}>
               {/* Header with status accent bar */}
               <div style={{ borderTop: `3px solid ${color}` }} className="px-4 pt-3 pb-2">
                 <div className="flex items-start justify-between gap-2">
@@ -304,12 +304,12 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
 
               {/* Landmark Callout */}
               {project.landmark && (
-                <div className="mx-4 mb-2 px-3 py-2 rounded-md" style={{ background: '#fefce8', border: '1px solid #fef08a' }}>
+                <div className="mx-4 mb-2 px-3 py-2 rounded-md bg-yellow-50 border border-yellow-200">
                   <div className="flex items-start gap-1.5">
                     <span className="text-sm flex-shrink-0">📍</span>
                     <div>
-                      <div className="text-[10px] uppercase tracking-wider font-bold" style={{ color: '#a16207' }}>Landmark</div>
-                      <p className="text-xs font-medium" style={{ color: '#854d0e' }}>{project.landmark}</p>
+                      <div className="text-[10px] uppercase tracking-wider font-bold text-yellow-700">Landmark</div>
+                      <p className="text-xs font-medium text-yellow-800">{project.landmark}</p>
                     </div>
                   </div>
                 </div>
@@ -317,8 +317,8 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
 
               {/* Verification Details (Verified) */}
               {project.kycStatus === 'VERIFIED' && (project.verifiedAddress || project.agentNotes) && (
-                <div className="px-4 py-2 border-t border-gray-100" style={{ background: '#f0fdf4' }}>
-                  <div className="text-[10px] uppercase tracking-wider font-semibold mb-1" style={{ color: '#15803d' }}>Verification Details</div>
+                <div className="px-4 py-2 border-t border-gray-100 bg-green-50">
+                  <div className="text-[10px] uppercase tracking-wider font-semibold mb-1 text-green-700">Verification Details</div>
                   {project.verifiedAddress && (
                     <p className="text-xs text-gray-700 mb-1">
                       <span className="font-medium text-gray-500">Verified Address:</span> {project.verifiedAddress}
@@ -332,8 +332,8 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
 
               {/* Rejection Details */}
               {project.kycStatus === 'REJECTED' && (project.rejectionReason || project.rejectionNote) && (
-                <div className="px-4 py-2 border-t border-gray-100" style={{ background: '#fef2f2' }}>
-                  <div className="text-[10px] uppercase tracking-wider font-semibold mb-1" style={{ color: '#b91c1c' }}>Rejection Details</div>
+                <div className="px-4 py-2 border-t border-gray-100 bg-red-50">
+                  <div className="text-[10px] uppercase tracking-wider font-semibold mb-1 text-red-700">Rejection Details</div>
                   {project.rejectionReason && (
                     <p className="text-xs text-gray-700 mb-1">
                       <span className="font-medium text-gray-500">Reason:</span> {project.rejectionReason.replace(/_/g, ' ')}
@@ -372,11 +372,10 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
               </div>
 
               {/* Quick Action Footer */}
-              <div className="px-4 py-2.5 border-t border-gray-100" style={{ background: '#f9fafb' }}>
+              <div className="px-4 py-2.5 border-t border-gray-100 bg-gray-50">
                 <a
                   href={`/kyc/${project.id}`}
-                  className="flex items-center justify-center gap-1.5 text-xs font-semibold rounded-md py-1.5 px-3 transition-colors"
-                  style={{ color: '#4f46e5', background: '#eef2ff', border: '1px solid #c7d2fe' }}
+                  className="flex items-center justify-center gap-1.5 text-xs font-semibold rounded-md py-1.5 px-3 transition-colors text-indigo-600 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100"
                 >
                   View Full Details →
                 </a>
@@ -384,7 +383,7 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
             </div>
           ) : (
             /* ── Original Popup for non-KYC points ── */
-            <div className="p-3 min-w-[220px] bg-white rounded-lg">
+            <div className="p-3 min-w-[220px] bg-surface rounded-lg">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="font-bold text-gray-900 pr-4">{project.title}</h3>
                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
@@ -516,7 +515,7 @@ function CustomZoomControls() {
   if (!map) return null;
 
   return (
-    <div className="absolute top-20 left-4 z-[1000] bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+    <div className="absolute top-20 left-4 z-[1000] bg-surface rounded-xl shadow-lg overflow-hidden border border-gray-200">
       <button className="cursor-pointer w-10 h-10 text-gray-700 hover:text-gray-900 hover:bg-blue-50 border-b border-gray-200 flex items-center justify-center text-lg font-bold transition-colors" onClick={handleZoomIn} title="Zoom in">+</button>
       <button className="cursor-pointer w-10 h-10 text-gray-700 hover:text-gray-900 hover:bg-blue-50 border-b border-gray-200 flex items-center justify-center text-lg font-bold transition-colors" onClick={handleZoomOut} title="Zoom out">−</button>
       <button className="cursor-pointer w-10 h-10 text-gray-700 hover:text-gray-900 hover:bg-blue-50 flex items-center justify-center text-xs font-medium transition-colors" onClick={handleZoomToFit} title="Reset view"><MapPin className="w-4 h-4" /></button>
@@ -607,13 +606,13 @@ export default function InteractiveMap({
       <TerrainSelector currentTerrain={currentTerrain} onTerrainChange={handleTerrainChange} />
       
       {validProjects.length === 0 && (
-        <div className="absolute inset-0 flex items-center justify-center z-[1000] bg-white bg-opacity-95">
+        <div className="absolute inset-0 flex items-center justify-center z-[1000] bg-surface bg-opacity-95">
           <div className="text-center max-w-sm">
             <h3 className="text-lg font-semibold text-gray-900 mb-2">{projects.length > 0 ? 'Invalid Data Points' : 'No Data Points'}</h3>
             <p className="text-sm text-gray-600 mb-6">{projects.length > 0 ? 'Invalid coordinates detected.' : 'Import CSV or load sample data.'}</p>
             <div className="flex gap-3 justify-center">
-              {onLoadSampleData && <button onClick={onLoadSampleData} className="cursor-pointer px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors">Load Sample Data</button>}
-              {onOpenImportModal && <button onClick={onOpenImportModal} className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors">Import CSV</button>}
+              {onLoadSampleData && <button onClick={onLoadSampleData} className="cursor-pointer px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors">Load Sample Data</button>}
+              {onOpenImportModal && <button onClick={onOpenImportModal} className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors">Import CSV</button>}
             </div>
           </div>
         </div>

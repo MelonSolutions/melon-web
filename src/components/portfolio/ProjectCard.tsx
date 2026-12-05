@@ -67,12 +67,12 @@ export function ProjectCard({ project, onRefetch }: ProjectCardProps) {
   };
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-all relative group">
+    <div className="bg-surface rounded-lg border border-gray-200 hover:border-gray-300 transition-all relative group">
       <Link href={`/portfolio/${project._id}`} className="block p-6">
         {/* Header */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1 min-w-0 pr-3">
-            <h3 className="text-base font-semibold text-gray-900 group-hover:text-[#5B94E5] transition-colors line-clamp-1 mb-1">
+            <h3 className="text-base font-semibold text-gray-900 group-hover:text-primary transition-colors line-clamp-1 mb-1">
               {project.title}
             </h3>
             <p className="text-sm text-gray-600 line-clamp-2">
@@ -115,7 +115,7 @@ export function ProjectCard({ project, onRefetch }: ProjectCardProps) {
           </div>
           <div className="w-full bg-gray-200 rounded-full h-1.5">
             <div 
-              className="bg-[#5B94E5] h-1.5 rounded-full transition-all duration-300"
+              className="bg-primary h-1.5 rounded-full transition-all duration-300"
               style={{ width: `${project.progressPercentage}%` }}
             />
           </div>
@@ -182,7 +182,7 @@ export function ProjectCard({ project, onRefetch }: ProjectCardProps) {
             className="fixed inset-0 z-10"
             onClick={() => setShowDropdown(false)}
           />
-          <div className="absolute right-6 top-16 w-48 bg-white rounded-lg border border-gray-200 shadow-lg z-20">
+          <div className="absolute right-6 top-16 w-48 bg-surface rounded-lg border border-gray-200 shadow-lg z-20">
             <div className="py-1">
               <Link
                 href={`/portfolio/${project._id}`}

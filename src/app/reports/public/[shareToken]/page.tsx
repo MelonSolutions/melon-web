@@ -51,10 +51,10 @@ const RESPONDENT_EMAIL = '__respondentEmail';
 /** Centered card for loading, error and thank-you states. */
 function StateCard({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
+    <div className="min-h-screen bg-slate-50 flex flex-col">
       <BrandBar />
       <div className="flex-1 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 sm:p-10 max-w-md w-full text-center">
+        <div className="bg-surface rounded-2xl border border-gray-200 shadow-sm p-8 sm:p-10 max-w-md w-full text-center">
           {children}
         </div>
       </div>
@@ -339,20 +339,20 @@ export default function PublicFormPage() {
   const errorCount = Object.keys(errors).length;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen bg-slate-50">
       <header className="bg-[#12182B] relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#5B94E5]/25 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/25 via-transparent to-transparent" />
         <div className="relative">
           <BrandBar dark />
           <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-20">
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
               <h1 className="text-2xl sm:text-4xl font-bold text-white leading-tight text-balance">{report.title}</h1>
               <div className="flex flex-wrap items-center gap-2 mt-4 text-sm text-blue-100/90">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/10 px-3 py-1">
                   <Clock className="h-3.5 w-3.5" />
                   About {minutes} min
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/10 px-3 py-1">
                   <ListChecks className="h-3.5 w-3.5" />
                   {report.questions.length} questions
                 </span>
@@ -365,7 +365,7 @@ export default function PublicFormPage() {
       <main className="max-w-3xl mx-auto px-4 sm:px-6 -mt-12 pb-28 md:pb-16 relative">
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           {/* About + progress */}
-          <section className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
+          <section className="bg-surface rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
             {report.description && (
               <p className="text-gray-700 text-[15px] sm:text-base leading-relaxed whitespace-pre-wrap mb-6">
                 {report.description}
@@ -399,7 +399,7 @@ export default function PublicFormPage() {
           {/* Respondent */}
           <section
             id={`question-${RESPONDENT_EMAIL}`}
-            className={`bg-white rounded-2xl border shadow-sm p-6 sm:p-8 ${errors[RESPONDENT_EMAIL] ? 'border-red-300' : 'border-gray-200'}`}
+            className={`bg-surface rounded-2xl border shadow-sm p-6 sm:p-8 ${errors[RESPONDENT_EMAIL] ? 'border-red-300' : 'border-gray-200'}`}
           >
             <h2 className="text-base font-semibold text-gray-900 mb-4">About you</h2>
             <div className={`grid grid-cols-1 gap-4 ${report.collectEmail ? 'sm:grid-cols-2' : ''}`}>
@@ -412,7 +412,7 @@ export default function PublicFormPage() {
                   autoComplete="name"
                   value={respondentName}
                   onChange={(e) => setRespondentName(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-base sm:text-[15px] text-gray-900 placeholder-gray-400 outline-none transition hover:border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full rounded-xl border border-gray-200 bg-surface px-4 py-3 text-base sm:text-[15px] text-gray-900 placeholder-gray-400 outline-none transition hover:border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                   placeholder="e.g. Amaka Okafor"
                 />
               </label>
@@ -434,7 +434,7 @@ export default function PublicFormPage() {
                         return next;
                       });
                     }}
-                    className={`w-full rounded-xl border bg-white px-4 py-3 text-base sm:text-[15px] text-gray-900 placeholder-gray-400 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 ${errors[RESPONDENT_EMAIL] ? 'border-red-300' : 'border-gray-200 hover:border-gray-300'}`}
+                    className={`w-full rounded-xl border bg-surface px-4 py-3 text-base sm:text-[15px] text-gray-900 placeholder-gray-400 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 ${errors[RESPONDENT_EMAIL] ? 'border-red-300' : 'border-gray-200 hover:border-gray-300'}`}
                     placeholder="name@example.com"
                   />
                 </label>
@@ -454,7 +454,7 @@ export default function PublicFormPage() {
               <section
                 key={question.id}
                 id={`question-${question.id}`}
-                className={`bg-white rounded-2xl border shadow-sm p-6 sm:p-8 scroll-mt-6 transition-colors ${message ? 'border-red-300 ring-1 ring-red-100' : 'border-gray-200'}`}
+                className={`bg-surface rounded-2xl border shadow-sm p-6 sm:p-8 scroll-mt-6 transition-colors ${message ? 'border-red-300 ring-1 ring-red-100' : 'border-gray-200'}`}
               >
                 <div className="flex items-start gap-3 sm:gap-4 mb-5">
                   <span className="mt-0.5 flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg bg-primary-light px-1.5 text-xs font-bold text-primary tabular-nums">
@@ -493,7 +493,7 @@ export default function PublicFormPage() {
           })}
 
           {/* Submit */}
-          <section className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
+          <section className="bg-surface rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
             {submitError && (
               <div className="mb-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4" role="alert">
                 <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-500" />
@@ -530,7 +530,7 @@ export default function PublicFormPage() {
       </main>
 
       {/* Phones: progress stays visible while scrolling */}
-      <div className="fixed bottom-0 inset-x-0 md:hidden bg-white/90 backdrop-blur border-t border-gray-200 px-4 py-3 z-40">
+      <div className="fixed bottom-0 inset-x-0 md:hidden bg-surface/90 backdrop-blur border-t border-gray-200 px-4 py-3 z-40">
         <div className="flex items-center justify-between mb-1.5 text-xs">
           <span className="font-medium text-gray-500">
             {answeredCount} of {report.questions.length} answered

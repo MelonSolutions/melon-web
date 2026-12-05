@@ -110,7 +110,7 @@ export function IssueThread({
       <CardHeader
         className={cn(
           'p-4 sm:p-5 border-b border-gray-200',
-          isOpen ? 'bg-red-50/40' : 'bg-white'
+          isOpen ? 'bg-red-50/40' : 'bg-surface'
         )}
       >
         <div className="flex items-center justify-between gap-4">

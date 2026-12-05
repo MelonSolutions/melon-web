@@ -154,7 +154,7 @@ export default function RequestLogsSection() {
   }, [envFilter, methodFilter, statusFilter, debouncedSearch, selectedOrgId]);
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
+    <div className="bg-surface rounded-lg border border-gray-200 p-6">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
@@ -220,7 +220,7 @@ export default function RequestLogsSection() {
               onChange={(e) => setSelectedOrgId(e.target.value)}
               className="px-3 py-1.5 text-sm border border-purple-200 bg-purple-50/50 font-medium text-purple-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500/20"
             >
-              <option value="">🌐 All Partner Organizations</option>
+              <option value="">All partner organizations</option>
               {organizations.map((org) => (
                 <option key={org._id} value={org._id}>
                   {org.name} {org.domain ? `(${org.domain})` : ''}
@@ -234,18 +234,18 @@ export default function RequestLogsSection() {
         <select
           value={envFilter}
           onChange={(e) => setEnvFilter(e.target.value)}
-          className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
+          className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-surface focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
         >
           <option value="">All Environments</option>
-          <option value="live">🟢 Live</option>
-          <option value="sandbox">🟡 Sandbox</option>
+          <option value="live">Live</option>
+          <option value="sandbox">Sandbox</option>
         </select>
 
         {/* Method Filter */}
         <select
           value={methodFilter}
           onChange={(e) => setMethodFilter(e.target.value)}
-          className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
+          className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-surface focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
         >
           <option value="">All Methods</option>
           <option value="GET">GET</option>
@@ -259,7 +259,7 @@ export default function RequestLogsSection() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
+          className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-surface focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
         >
           <option value="">All Status Codes</option>
           <option value="200">2xx Success</option>
@@ -275,7 +275,7 @@ export default function RequestLogsSection() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by path or request ID..."
-            className="w-full pl-8 pr-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
+            className="w-full pl-8 pr-3 py-1.5 text-sm border border-gray-200 rounded-lg bg-surface focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
           />
         </div>
       </div>

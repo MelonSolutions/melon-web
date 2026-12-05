@@ -539,7 +539,7 @@ export default function AddKYCUserPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="bg-white border-b border-gray-200 px-6 py-4">
+      <div className="bg-surface border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link href="/kyc" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
@@ -862,7 +862,7 @@ export default function AddKYCUserPage() {
                     <textarea
                       required
                       rows={3}
-                      className="w-full px-4 py-2 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm resize-none"
+                      className="w-full px-4 py-2 bg-surface border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm resize-none"
                       placeholder="e.g. Call before coming, The building has a blue gate..."
                       value={address.notes}
                       onChange={(e) => handleAddressFieldUpdate(address.id, 'notes', e.target.value)}
@@ -889,7 +889,7 @@ export default function AddKYCUserPage() {
               {formData.documents.length > 0 && (
                 <ul className="space-y-2 mb-4">
                   {formData.documents.map((doc, i) => (
-                    <li key={i} className="flex items-center justify-between p-2 bg-white border rounded">
+                    <li key={i} className="flex items-center justify-between p-2 bg-surface border rounded">
                       <span className="text-sm truncate">{doc.fileName}</span>
                       <Button
                         variant="ghost"
@@ -960,7 +960,7 @@ export default function AddKYCUserPage() {
                     </>
                   ) : (
                     <>
-                      <div className="p-3 bg-white rounded-full shadow-sm group-hover:scale-105 transition-transform">
+                      <div className="p-3 bg-surface rounded-full shadow-sm group-hover:scale-105 transition-transform">
                         <UploadCloud className="w-8 h-8 text-primary" />
                       </div>
                       <div className="space-y-1">

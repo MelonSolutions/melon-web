@@ -1,6 +1,18 @@
 import type { Config } from 'tailwindcss';
 
+// Keep in sync with scripts/gen-theme-tokens.js
+const HUES = [
+  'blue', 'red', 'green', 'amber', 'yellow', 'emerald', 'purple', 'orange',
+  'indigo', 'slate', 'rose', 'teal', 'violet', 'cyan', 'sky', 'pink', 'lime',
+];
+const SHADES = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+const ramp = (hue: string) =>
+  Object.fromEntries(SHADES.map((shade) => [shade, token(`${hue}-${shade}`)]));
+
 const config: Config = {
+  darkMode: 'class',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -9,38 +21,36 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Every colour reads a CSS variable from src/app/theme-tokens.css, so
+        // the .dark class re-themes existing classes (text-gray-900, bg-blue-50)
+        // without touching each page.
+        background: token('background'),
+        surface: {
+          DEFAULT: token('surface'),
+          secondary: token('surface-secondary'),
+        },
         primary: {
-          DEFAULT: '#5B94E5',
-          hover: '#4A7EC9',
-          light: '#EBF4FF',
+          DEFAULT: token('primary'),
+          hover: token('primary-hover'),
+          light: token('primary-light'),
         },
-        gray: {
-          50: '#F9FAFB',
-          100: '#F3F4F6',
-          200: '#E5E7EB',
-          300: '#D1D5DB',
-          400: '#9CA3AF',
-          500: '#6B7280',
-          600: '#4B5563',
-          700: '#374151',
-          800: '#1F2937',
-          900: '#111827',
-        },
+        gray: ramp('gray'),
+        ...Object.fromEntries(HUES.map((hue) => [hue, ramp(hue)])),
         success: {
-          DEFAULT: '#10B981',
-          light: '#D1FAE5',
+          DEFAULT: token('emerald-500'),
+          light: token('emerald-100'),
         },
         warning: {
-          DEFAULT: '#F59E0B',
-          light: '#FEF3C7',
+          DEFAULT: token('amber-500'),
+          light: token('amber-100'),
         },
         error: {
-          DEFAULT: '#EF4444',
-          light: '#FEE2E2',
+          DEFAULT: token('red-500'),
+          light: token('red-100'),
         },
         info: {
-          DEFAULT: '#3B82F6',
-          light: '#DBEAFE',
+          DEFAULT: token('blue-500'),
+          light: token('blue-100'),
         },
       },
       fontFamily: {
@@ -76,11 +86,11 @@ const config: Config = {
         '2xl': '16px',
       },
       boxShadow: {
-        sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-        DEFAULT: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-        md: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-        lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
-        xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+        sm: 'var(--shadow-sm)',
+        DEFAULT: 'var(--shadow-md)',
+        md: 'var(--shadow-md)',
+        lg: 'var(--shadow-lg)',
+        xl: 'var(--shadow-xl)',
       },
       transitionDuration: {
         fast: '150ms',
