@@ -18,8 +18,19 @@ export interface UsageHistory {
 }
 
 /** Live usage per month, oldest first. Melon admins may pass an organization. */
-export async function getUsageHistory(months = 12, organizationId?: string): Promise<UsageHistory> {
-  const params = new URLSearchParams({ months: String(months) });
-  if (organizationId) params.set('organizationId', organizationId);
+export async function getUsageHistory(opts: {
+  from?: string;
+  to?: string;
+  months?: number;
+  organizationId?: string;
+}): Promise<UsageHistory> {
+  const params = new URLSearchParams();
+  if (opts.from && opts.to) {
+    params.set('from', opts.from);
+    params.set('to', opts.to);
+  } else {
+    params.set('months', String(opts.months ?? 12));
+  }
+  if (opts.organizationId) params.set('organizationId', opts.organizationId);
   return fetchWithAuth(`${API_BASE_URL}/kyc/usage?${params}`);
 }
