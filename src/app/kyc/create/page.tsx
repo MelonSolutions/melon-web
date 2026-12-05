@@ -17,6 +17,8 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { CustomSelect } from '@/components/ui/CustomSelect';
 import { SearchableSelect } from '@/components/ui/SearchableSelect';
 import { useNigeriaLocations } from '@/lib/nigeria-locations';
+import { AddressSearch } from '@/components/kyc/AddressSearch';
+import type { ResolvedAddress } from '@/lib/api/places';
 import { CUSTOMER_TYPE_OPTIONS, isSycamoreOrganization } from '@/types/kyc';
 
 interface AddressData {
@@ -30,7 +32,15 @@ interface AddressData {
   state: string;
   country: string;
   notes: string;
+  /** From a picked suggestion; sent so core skips geocoding */
+  latitude?: number;
+  longitude?: number;
 }
+
+// Changing any of these after picking a suggestion makes its pin stale.
+// Street number and landmark don't move the pin (Google rarely has house
+// numbers in Nigeria; the pick is street-level either way).
+const PIN_FIELDS: (keyof AddressData)[] = ['streetName', 'city', 'lga', 'state', 'country'];
 
 interface UploadedDocument {
   fileName: string;
@@ -252,7 +262,7 @@ export default function AddKYCUserPage() {
       ...prev,
       addresses: prev.addresses.map(addr =>
         addr.id === addressId
-          ? { ...addr, state: newState, lga: '' }
+          ? { ...addr, state: newState, lga: '', latitude: undefined, longitude: undefined }
           : addr
       ),
     }));
@@ -287,9 +297,37 @@ export default function AddKYCUserPage() {
     setFormData(prev => ({
       ...prev,
       addresses: prev.addresses.map(addr =>
-        addr.id === addressId ? { ...addr, [field]: value } : addr
+        addr.id === addressId
+          ? {
+              ...addr,
+              [field]: value,
+              ...(PIN_FIELDS.includes(field) && { latitude: undefined, longitude: undefined }),
+            }
+          : addr
       ),
     }));
+  };
+
+  const handleAddressPicked = (addressId: string, picked: ResolvedAddress) => {
+    setFormData(prev => ({
+      ...prev,
+      addresses: prev.addresses.map(addr =>
+        addr.id === addressId
+          ? {
+              ...addr,
+              streetNumber: picked.streetNumber ?? '',
+              streetName: picked.streetName ?? '',
+              city: picked.city ?? '',
+              lga: picked.lga ?? '',
+              state: picked.state ?? addr.state,
+              country: picked.country ?? addr.country,
+              latitude: picked.latitude,
+              longitude: picked.longitude,
+            }
+          : addr
+      ),
+    }));
+    setCityStateWarnings(prev => ({ ...prev, [addressId]: undefined }));
   };
 
   // A reason only applies to the duplicate it was written for; once the box is
@@ -424,6 +462,8 @@ export default function AddKYCUserPage() {
           ...(addr.state && { state: addr.state }),
           ...(addr.country && { country: addr.country }),
           ...(addr.notes && { notes: addr.notes }),
+          ...(typeof addr.latitude === 'number' &&
+            typeof addr.longitude === 'number' && { latitude: addr.latitude, longitude: addr.longitude }),
         })),
         documents: formData.documents,
       };
@@ -776,6 +816,8 @@ export default function AddKYCUserPage() {
                     </p>
                   </div>
                 )}
+
+                <AddressSearch onSelect={(picked) => handleAddressPicked(address.id, picked)} />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="md:col-span-2">

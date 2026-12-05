@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
+import { GpsDistance } from '@/components/kyc/GpsDistance';
 import { use, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -482,18 +483,6 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
     return parts.length > 0 ? parts.join(', ') : null;
   };
 
-  const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number) => {
-    const R = 6371;
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a =
-      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-      Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return R * c;
-  };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50">
@@ -957,6 +946,13 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                             <p className="text-sm text-blue-700">
                               Agent has submitted verification results. Review the information below.
                             </p>
+                            <GpsDistance
+                              variant="compact"
+                              addressLat={address.latitude}
+                              addressLng={address.longitude}
+                              agentLat={address.verificationData.verifiedLatitude}
+                              agentLng={address.verificationData.verifiedLongitude}
+                            />
                           </div>
                         </div>
                         <div className="flex flex-col sm:flex-row items-center gap-2 shrink-0 w-full sm:w-auto">
@@ -1085,19 +1081,12 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                                   </div>
                                 </div>
 
-                                {address.latitude && address.longitude && (
-                                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                                    <div className="text-xs font-medium text-blue-700 uppercase tracking-wider mb-1">Distance from Original</div>
-                                    <div className="text-sm font-semibold text-blue-900">
-                                      {(calculateDistance(
-                                        address.latitude,
-                                        address.longitude,
-                                        address.verificationData.verifiedLatitude,
-                                        address.verificationData.verifiedLongitude
-                                      ) * 1000).toFixed(0)} meters
-                                    </div>
-                                  </div>
-                                )}
+                                <GpsDistance
+                                  addressLat={address.latitude}
+                                  addressLng={address.longitude}
+                                  agentLat={address.verificationData.verifiedLatitude}
+                                  agentLng={address.verificationData.verifiedLongitude}
+                                />
                               </>
                             )}
 

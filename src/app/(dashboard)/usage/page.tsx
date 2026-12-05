@@ -32,6 +32,8 @@ export default function UsagePage() {
   const isMelon = isMelonPlatformUser(user, organization);
 
   const [orgs, setOrgs] = useState<{ id: string; name: string }[]>([]);
+  const ownOrgId = user?.organizationId ?? '';
+  // '' = the signed-in user's own organization (what core defaults to)
   const [orgId, setOrgId] = useState('');
   const [months, setMonths] = useState<UsageMonth[] | null>(null);
   const [error, setError] = useState('');
@@ -64,9 +66,13 @@ export default function UsagePage() {
     };
   }, [orgId, reload]);
 
-  const orgName = isMelon
-    ? orgs.find((o) => o.id === orgId)?.name ?? organization?.name ?? 'Your organization'
-    : organization?.name ?? 'Your organization';
+  const ownName = organization?.name ?? user?.organizationName ?? 'your organization';
+  const orgName = (orgId && orgs.find((o) => o.id === orgId)?.name) || ownName;
+  // Own organization first, then the rest alphabetically; each listed once
+  const orgOptions = useMemo(() => {
+    const others = orgs.filter((o) => o.id !== ownOrgId).sort((a, b) => a.name.localeCompare(b.name));
+    return [{ id: '', name: ownName }, ...others];
+  }, [orgs, ownOrgId, ownName]);
   const current = months?.[months.length - 1];
   const previous = months?.[months.length - 2];
   const newestFirst = useMemo(() => (months ? [...months].reverse() : []), [months]);
@@ -96,18 +102,18 @@ export default function UsagePage() {
             {isMelon && (
               <select
                 value={orgId}
-                onChange={(e) => setOrgId(e.target.value)}
+                onChange={(e) => {
+                  setMonths(null);
+                  setOrgId(e.target.value);
+                }}
                 aria-label="Organization"
-                className="px-3 py-2 text-sm border border-gray-300 rounded-lg bg-surface max-w-[16rem]"
+                className="h-9 px-3 pr-8 text-sm border border-gray-300 rounded-lg bg-surface text-gray-900 w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
               >
-                <option value="">{organization?.name ?? 'Your organization'}</option>
-                {orgs
-                  .filter((o) => o.id !== organization?.id)
-                  .map((o) => (
-                    <option key={o.id} value={o.id}>
-                      {o.name}
-                    </option>
-                  ))}
+                {orgOptions.map((o) => (
+                  <option key={o.id || 'own'} value={o.id}>
+                    {o.name}
+                  </option>
+                ))}
               </select>
             )}
             <Button variant="secondary" size="sm" onClick={downloadCsv} disabled={!months}>
