@@ -285,6 +285,18 @@ a:hover {
   stroke: var(--chart-grid);
 }
 
+/* Pin hover labels: Leaflet hard-codes a white box, so theme it like popups */
+.leaflet-tooltip {
+  background: rgb(var(--surface));
+  color: rgb(var(--gray-900));
+  border: 1px solid rgb(var(--gray-200));
+  box-shadow: var(--shadow-md, 0 2px 8px rgb(0 0 0 / 0.2));
+}
+.leaflet-tooltip-top::before { border-top-color: rgb(var(--surface)); }
+.leaflet-tooltip-bottom::before { border-bottom-color: rgb(var(--surface)); }
+.leaflet-tooltip-left::before { border-left-color: rgb(var(--surface)); }
+.leaflet-tooltip-right::before { border-right-color: rgb(var(--surface)); }
+
 /* Map tiles stay as the provider draws them; only our chrome themes. */
 .dark .leaflet-container {
   background: var(--color-surface-secondary);
