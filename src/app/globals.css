@@ -315,6 +315,14 @@ a:hover {
   overflow: hidden;
 }
 
+/* Horizontal chip/tab strips scroll by swipe; no visible bar */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;

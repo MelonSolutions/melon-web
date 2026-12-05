@@ -353,7 +353,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
 
         {/* Tabs */}
         <div className="border-b border-gray-200">
-          <nav className="flex space-x-8">
+          <nav className="flex gap-6 sm:gap-8 overflow-x-auto scrollbar-none whitespace-nowrap">
             {tabs.map((tab) => (
               <button
                 key={tab.id}

@@ -103,9 +103,9 @@ export function SavedCharts({ charts, onEdit, onDuplicate, onDelete, onShare }: 
             const isLoading = actionLoading?.includes(chart.id || '');
             
             return (
-              <div key={chart.id || `chart-${index}`} className="px-6 py-4 hover:bg-gray-50">
+              <div key={chart.id || `chart-${index}`} className="px-4 sm:px-6 py-4 hover:bg-gray-50">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4 flex-1">
+                  <div className="flex items-start sm:items-center gap-3 sm:gap-4 flex-1 min-w-0">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-2">
                         <h4 className="text-base font-medium text-gray-900 truncate">
@@ -116,7 +116,7 @@ export function SavedCharts({ charts, onEdit, onDuplicate, onDelete, onShare }: 
                         </span>
                       </div>
                       
-                      <div className="flex items-center gap-6 text-sm text-gray-500">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
                         <span>{chart.xAxis} {chart.yAxis ? `× ${chart.yAxis}` : ''}</span>
                         <span className="capitalize">{chart.aggregation || 'count'}</span>
                         <span>
@@ -132,7 +132,7 @@ export function SavedCharts({ charts, onEdit, onDuplicate, onDelete, onShare }: 
                     </div>
                   </div>
 
-                  <div className="relative ml-4">
+                  <div className="relative ml-2 flex-shrink-0">
                     <button
                       onClick={() => setShowActions(showActions === chart.id ? null : chart.id)}
                       disabled={isLoading}

@@ -193,9 +193,9 @@ export default function MetricHistoryPage() {
             <ArrowLeft className="w-4 h-4" />
             Back to Metric Details
           </Link>
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-semibold text-gray-900">{metric?.label} - History</h1>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">{metric?.label} - History</h1>
               <p className="text-gray-600 mt-1">
                 Track changes and progress over time for this metric
               </p>

@@ -161,7 +161,7 @@ export default function ProjectDetailsPage() {
           {/* Tabs */}
           <div className="bg-surface rounded-lg border border-gray-200">
             <div className="border-b border-gray-200 px-6">
-              <nav className="-mb-px flex space-x-8">
+              <nav className="-mb-px flex gap-6 sm:gap-8 overflow-x-auto scrollbar-none whitespace-nowrap">
                 {[
                   { id: 'overview', label: 'Overview' },
                   { id: 'metrics', label: 'Metrics' },

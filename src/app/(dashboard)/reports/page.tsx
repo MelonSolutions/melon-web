@@ -70,9 +70,9 @@ function ReportsContent() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Reports</h1>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">Reports</h1>
           <p className="text-sm text-gray-500 mt-1">
             Manage and analyze your data collection forms
           </p>
@@ -88,45 +88,48 @@ function ReportsContent() {
 
       {/* Stats Overview */}
       {hasReports && (
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="bg-surface rounded-lg border border-gray-200 p-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-4 sm:p-6">
             <div className="text-2xl font-semibold text-gray-900">{dashboardStats.totalReports}</div>
             <div className="text-sm text-gray-500">Total Reports</div>
           </div>
-          <div className="bg-surface rounded-lg border border-gray-200 p-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-4 sm:p-6">
             <div className="text-2xl font-semibold text-gray-900">{dashboardStats.activeReports}</div>
             <div className="text-sm text-gray-500">Active Reports</div>
           </div>
-          <div className="bg-surface rounded-lg border border-gray-200 p-6">
+          <div className="bg-surface rounded-lg border border-gray-200 p-4 sm:p-6">
             <div className="text-2xl font-semibold text-gray-900">{dashboardStats.totalResponses}</div>
             <div className="text-sm text-gray-500">Total Responses</div>
           </div>
-          <div className="bg-surface rounded-lg border border-gray-200 p-6">
-            <div className="text-2xl font-semibold text-gray-900">{dashboardStats.avgResponseRate}</div>
-            <div className="text-sm text-gray-500">Response Rate</div>
+          <div className="bg-surface rounded-lg border border-gray-200 p-4 sm:p-6">
+            <div className="text-2xl font-semibold text-gray-900">
+              {/* No invite count exists, so a "response rate" can't be computed; show the average instead */}
+              {(dashboardStats.avgResponsesPerReport ?? 0).toLocaleString()}
+            </div>
+            <div className="text-sm text-gray-500">Avg. responses per report</div>
           </div>
         </div>
       )}
 
       {/* Filters and Controls */}
       {hasReports && (
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="relative">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div className="relative w-full sm:w-auto">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
               <input
                 type="text"
                 placeholder="Search reports..."
                 value={filters.search}
                 onChange={(e) => handleFilterChange('search', e.target.value)}
-                className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors w-64"
+                className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors w-full sm:w-64"
               />
             </div>
             
             <select
               value={filters.status}
               onChange={(e) => handleFilterChange('status', e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+              className="flex-1 sm:flex-none min-w-0 px-3 py-2 border border-gray-300 rounded-lg text-sm bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
             >
               <option value="">All Status</option>
               <option value="DRAFT">Draft</option>
@@ -138,7 +141,7 @@ function ReportsContent() {
             <select
               value={filters.category}
               onChange={(e) => handleFilterChange('category', e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+              className="flex-1 sm:flex-none min-w-0 px-3 py-2 border border-gray-300 rounded-lg text-sm bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
             >
               <option value="">All Categories</option>
               <option value="Impact Assessment">Impact Assessment</option>
@@ -150,15 +153,17 @@ function ReportsContent() {
             </select>
           </div>
 
-          <div className="flex items-center gap-1 border border-gray-300 rounded-lg p-1">
+          <div className="flex items-center gap-1 border border-gray-300 rounded-lg p-1 self-end sm:self-auto">
             <button
               onClick={() => setView('grid')}
+              aria-label="Grid view"
               className={`p-1.5 rounded ${view === 'grid' ? 'bg-gray-100 text-gray-900' : 'text-gray-500 hover:text-gray-700'} transition-colors`}
             >
               <Grid3X3 className="w-4 h-4" />
             </button>
             <button
               onClick={() => setView('list')}
+              aria-label="List view"
               className={`p-1.5 rounded ${view === 'list' ? 'bg-gray-100 text-gray-900' : 'text-gray-500 hover:text-gray-700'} transition-colors`}
             >
               <List className="w-4 h-4" />

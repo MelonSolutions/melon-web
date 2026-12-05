@@ -104,8 +104,8 @@ export function DataSourceManager({
   return (
     <>
       <div className="bg-surface rounded-lg border border-gray-200">
-        <div className="px-6 py-4 border-b border-gray-200">
-          <div className="flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-4 border-b border-gray-200">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-lg font-medium text-gray-900">Data Sources</h3>
             <div className="flex items-center gap-2">
               <button
@@ -132,15 +132,15 @@ export function DataSourceManager({
             const isLoading = actionLoading?.includes(dataSourceId);
             
             return (
-              <div key={dataSourceId || `datasource-${index}`} className="px-6 py-4 hover:bg-gray-50">
+              <div key={dataSourceId || `datasource-${index}`} className="px-4 sm:px-6 py-4 hover:bg-gray-50">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4 flex-1">
-                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                  <div className="flex items-start sm:items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
                       <Database className="w-5 h-5 text-blue-600" />
                     </div>
                     
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-3 mb-1">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
                         <h4 className="text-base font-medium text-gray-900 truncate">
                           {dataSource.name || 'Untitled Data Source'}
                         </h4>
@@ -156,7 +156,7 @@ export function DataSourceManager({
                         </span>
                       </div>
                       
-                      <div className="flex items-center gap-6 text-sm text-gray-500">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
                         <span>{(dataSource.rowCount || 0).toLocaleString()} rows</span>
                         <span>{dataSource.columns?.length || 0} columns</span>
                         <span>Updated {formatUploadDate(dataSource.uploadedAt)}</span>
@@ -170,7 +170,7 @@ export function DataSourceManager({
                     </div>
                   </div>
 
-                  <div className="relative ml-4">
+                  <div className="relative ml-2 flex-shrink-0">
                     <button
                       onClick={() => setShowActions(showActions === dataSourceId ? null : dataSourceId)}
                       disabled={isLoading}

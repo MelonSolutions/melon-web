@@ -284,6 +284,21 @@ private async request<T>(
     });
   }
 
+  // Emails a reset link to the address; the response is the same whether or not the account exists
+  async requestPasswordReset(email: string): Promise<{ message: string }> {
+    return this.request('/auth/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  }
+
+  async resetPassword(token: string, newPassword: string): Promise<{ message: string }> {
+    return this.request('/auth/reset-password', {
+      method: 'POST',
+      body: JSON.stringify({ token, newPassword }),
+    });
+  }
+
   async requestDemo(data: { email: string; organizationName: string; message?: string }): Promise<{ message: string }> {
     return this.request('/auth/request-demo', {
       method: 'POST',

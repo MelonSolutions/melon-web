@@ -108,9 +108,9 @@ export default function BillingDashboardPage() {
   return (
     <div className="max-w-6xl mx-auto space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Billing & Subscription</h1>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">Billing & Subscription</h1>
           <p className="text-gray-600 mt-1">Manage your subscription, payment methods, and billing history</p>
         </div>
         <Link

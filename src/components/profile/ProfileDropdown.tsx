@@ -59,7 +59,7 @@ export function ProfileDropdown() {
         {
           icon: Bell,
           label: 'Notifications',
-          href: '/settings/notifications',
+          href: '/settings?tab=notifications',
           description: 'Manage notification settings'
         }
       ]
@@ -91,7 +91,7 @@ export function ProfileDropdown() {
               {
                 icon: Shield,
                 label: 'Privacy & Security',
-                href: '/settings/privacy',
+                href: '/settings?tab=privacy',
                 description: 'Security and privacy settings'
               }
             ]

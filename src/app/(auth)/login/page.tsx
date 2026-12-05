@@ -4,6 +4,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { Eye, EyeOff, Mail, Lock } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { useAuthContext } from '@/context/AuthContext';
 import { useModal } from '@/components/ui/Modal';
 import DemoRequestModal from '@/components/auth/DemoRequestModal';
@@ -114,9 +115,17 @@ function LoginContent() {
         </div>
 
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1.5">
-            Password
-          </label>
+          <div className="flex items-center justify-between mb-1.5">
+            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+              Password
+            </label>
+            <Link
+              href={formData.email ? `/auth/forgot-password?email=${encodeURIComponent(formData.email)}` : '/auth/forgot-password'}
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input

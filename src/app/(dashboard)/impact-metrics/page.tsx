@@ -3,7 +3,7 @@
 
 import { useState, Suspense, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Plus, Filter, Download } from 'lucide-react';
+import { Plus, Download } from 'lucide-react';
 import Link from 'next/link';
 import { useAuthContext } from '@/context/AuthContext';
 import { MetricsHeader } from '@/components/impact-metrics/MetricsHeader';
@@ -69,22 +69,14 @@ function ImpactMetricsContent() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Impact Metrics</h1>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">Impact Metrics</h1>
           <p className="text-sm text-gray-500 mt-1">
             Track and monitor key performance indicators with auto-scoring
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
-            <Filter className="w-4 h-4" />
-            Filter
-          </button>
-          <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
-            <Download className="w-4 h-4" />
-            Export
-          </button>
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <Link
             href="/impact-metrics/create"
             className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
@@ -100,7 +92,7 @@ function ImpactMetricsContent() {
 
       {/* Tabs */}
       <div className="border-b border-gray-200">
-        <nav className="-mb-px flex space-x-8">
+        <nav className="-mb-px flex gap-6 sm:gap-8 overflow-x-auto scrollbar-none whitespace-nowrap">
           {[
             { id: 'overview', label: 'Overview' },
             { id: 'all-metrics', label: 'All Metrics' },

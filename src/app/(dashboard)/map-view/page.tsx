@@ -339,10 +339,10 @@ export default function MapViewPage() {
 
   return (
     <div className="h-full flex flex-col bg-surface overflow-hidden">
-      <div className="bg-surface border-b border-gray-200 px-8 py-4 flex-shrink-0 shadow-sm">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">
+      <div className="bg-surface border-b border-gray-200 px-3 sm:px-8 py-3 sm:py-4 flex-shrink-0 shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">
               Geospatial Intelligence
             </h1>
             <p className="text-sm text-gray-500 mt-1">
@@ -350,7 +350,7 @@ export default function MapViewPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none -mx-1 px-1 whitespace-nowrap">
             <div className="flex items-center gap-2 border-r border-gray-300 pr-3">
               <button
                 onClick={() => setShowImportModal(true)}
