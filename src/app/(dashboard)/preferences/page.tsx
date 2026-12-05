@@ -136,7 +136,7 @@ export default function PreferencesPage() {
             </div>
 
             <button
-              onClick={() => window.location.href = 'mailto:admin@melon.ng'}
+              onClick={() => window.location.href = 'mailto:dev@melon.ng'}
               className="shrink-0 bg-primary hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 cursor-pointer"
             >
               <CreditCard className="w-4 h-4" />

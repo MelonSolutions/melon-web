@@ -126,7 +126,7 @@ export default function SettingsPage() {
           : description}
       </p>
       <button 
-        onClick={() => window.location.href = 'mailto:admin@melon.ng'}
+        onClick={() => window.location.href = 'mailto:dev@melon.ng'}
         className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
       >
         Contact Support to Upgrade

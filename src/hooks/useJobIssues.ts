@@ -79,6 +79,9 @@ export function useIssueCounts(options?: { skip?: boolean }) {
   return {
     unread: counts.unread,
     open: counts.open,
+    // Older core builds only return unread/open; treat all unread as needing a look
+    unreadOpen: counts.unreadOpen ?? counts.unread,
+    unreadClosed: counts.unreadClosed ?? 0,
     refetch: fetchCounts,
   };
 }

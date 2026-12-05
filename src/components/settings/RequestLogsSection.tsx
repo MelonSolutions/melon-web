@@ -222,7 +222,7 @@ export default function RequestLogsSection() {
             >
               <option value="">All partner organizations</option>
               {organizations.map((org) => (
-                <option key={org._id} value={org._id}>
+                <option key={org.id ?? org._id} value={org.id ?? org._id}>
                   {org.name} {org.domain ? `(${org.domain})` : ''}
                 </option>
               ))}

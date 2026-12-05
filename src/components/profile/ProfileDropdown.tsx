@@ -11,6 +11,7 @@ import {
   LogOut, 
   HelpCircle, 
   Shield,
+  BarChart3,
   ChevronRight
 } from 'lucide-react';
 
@@ -61,6 +62,12 @@ export function ProfileDropdown() {
           label: 'Notifications',
           href: '/settings?tab=notifications',
           description: 'Manage notification settings'
+        },
+        {
+          icon: BarChart3,
+          label: 'Usage',
+          href: '/usage',
+          description: 'Monthly usage history'
         }
       ]
     }]),

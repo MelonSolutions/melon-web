@@ -49,7 +49,7 @@ const PAGE_TITLES: Array<[string, string]> = [
   ['/map-view', 'Map View'],
   ['/profile', 'Profile'],
   ['/settings', 'Settings'],
-  ['/billing', 'Billing'],
+  ['/usage', 'Usage'],
   ['/help', 'Help & Support'],
   ['/upgrade', 'Upgrade'],
   ['/preferences', 'Trial Preferences'],
@@ -65,7 +65,7 @@ interface NavItem {
   disabled?: boolean;
   comingSoon?: boolean;
   requiresUpgrade?: boolean;
-  badge?: number;
+  badge?: { count: number; tone: 'action' | 'info'; label: string };
 }
 
 export default function DashboardLayout({
@@ -89,7 +89,16 @@ export default function DashboardLayout({
   useEffect(() => {
     if (redirectTo) router.replace(redirectTo);
   }, [redirectTo, router]);
-  const { unread } = useIssueCounts({ skip: isTrial });
+  // Red = open issues waiting on the user; grey = unread updates on issues
+  // that are already fixed or closed (worth a look, nothing to do).
+  const { open: openIssues, unreadClosed } = useIssueCounts({ skip: isTrial });
+  const issueBadge =
+    openIssues > 0
+      ? { count: openIssues, tone: 'action' as const, label: `${openIssues} waiting on you` }
+      : unreadClosed > 0
+        ? { count: unreadClosed, tone: 'info' as const, label: `${unreadClosed} updates on closed issues` }
+        : undefined;
+  const messagesHref = issueBadge?.tone === 'info' ? '/messages?status=all' : '/messages';
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Close the phone menu whenever the page changes (incl. back/forward)
@@ -141,9 +150,9 @@ export default function DashboardLayout({
     },
     {
       name: 'Messages',
-      href: '/messages',
+      href: messagesHref,
       icon: <MessageSquare className="h-5 w-5" />,
-      badge: unread,
+      badge: issueBadge,
     },
     {
       name: 'Impact Metrics',
@@ -251,7 +260,7 @@ export default function DashboardLayout({
   };
 
   const NavigationItem = ({ item, isMobile = false }: { item: NavItem; isMobile?: boolean }) => {
-    const isActive = isWithin(pathname, item.href);
+    const isActive = isWithin(pathname, item.href.split('?')[0]);
     const baseClasses = cn(
       'group flex items-center px-4 py-3 rounded-lg transition-colors relative',
       isMobile ? 'text-base font-medium' : 'text-sm font-medium'
@@ -328,12 +337,16 @@ export default function DashboardLayout({
           {item.icon}
         </span>
         <span>{item.name}</span>
-        {typeof item.badge === 'number' && item.badge > 0 && (
+        {item.badge && (
           <span
-            className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-red-500 text-white text-[11px] font-semibold flex items-center justify-center"
-            aria-label={`${item.badge} unread`}
+            className={cn(
+              'ml-auto min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-semibold flex items-center justify-center',
+              item.badge.tone === 'action' ? 'bg-red-500 text-white' : 'bg-gray-200 text-gray-700'
+            )}
+            aria-label={item.badge.label}
+            title={item.badge.label}
           >
-            {item.badge > 99 ? '99+' : item.badge}
+            {item.badge.count > 99 ? '99+' : item.badge.count}
           </span>
         )}
       </Link>
@@ -451,15 +464,19 @@ export default function DashboardLayout({
               <SearchModal />
 
               <Link
-                href="/messages"
+                href={messagesHref}
+                title={issueBadge?.label ?? 'Messages'}
                 className="relative h-11 w-11 inline-flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900"
               >
-                <span className="sr-only">
-                  {unread === 0 ? 'Messages' : `${unread} unread messages`}
-                </span>
+                <span className="sr-only">{issueBadge ? `Messages: ${issueBadge.label}` : 'Messages'}</span>
                 <Bell className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
-                {unread > 0 && (
-                  <span className="absolute top-2 right-2 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-surface"></span>
+                {issueBadge && (
+                  <span
+                    className={cn(
+                      'absolute top-2 right-2 block h-2 w-2 rounded-full ring-2 ring-surface',
+                      issueBadge.tone === 'action' ? 'bg-red-500' : 'bg-gray-400'
+                    )}
+                  ></span>
                 )}
               </Link>
 

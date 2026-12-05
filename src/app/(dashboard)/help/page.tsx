@@ -38,7 +38,8 @@ const FAQS: Faq[] = [
     answer: (
       <>
         Open <Link href="/messages" className={linkClass}>Messages</Link>. Fix the request, reply to the agent,
-        then mark the issue as fixed. A red dot on the bell means something new is waiting.
+        then mark the issue as fixed. A red dot on the bell means an issue is waiting on you; a grey dot means
+        there are updates on issues that are already fixed or closed, with nothing left to do.
       </>
     ),
   },

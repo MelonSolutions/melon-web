@@ -143,13 +143,13 @@ const SEARCH_ITEMS: SearchItem[] = [
     keywords: ['privacy', 'security', 'password'],
   },
   {
-    id: 'billing',
-    name: 'Billing',
-    description: 'Subscription and billing',
-    href: '/billing',
+    id: 'usage',
+    name: 'Usage',
+    description: 'Monthly usage history',
+    href: '/usage',
     icon: <FileText className="w-4 h-4" />,
     category: 'Settings',
-    keywords: ['billing', 'subscription', 'payment', 'plan', 'pricing'],
+    keywords: ['usage', 'billing', 'subscription', 'invoice', 'requests', 'api calls'],
   },
 
   // Quick Actions

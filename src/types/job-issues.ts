@@ -53,6 +53,10 @@ export interface JobIssueList {
 export interface JobIssueCounts {
   unread: number;
   open: number;
+  /** Unread and still open: needs a fix or a reply */
+  unreadOpen?: number;
+  /** Unread updates on fixed or closed issues: nothing left to do */
+  unreadClosed?: number;
 }
 
 export interface JobIssueStats {

@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import {
-  ArrowLeft, Plus, Key, Eye, EyeOff, CheckCircle, Zap, Globe, Bell, FileText, Trash2, ExternalLink, Play, RefreshCw, ChevronDown, ChevronUp, Send, Copy, Search, Filter, Clock, Activity
+  ArrowLeft, Plus, Key, Eye, EyeOff, CheckCircle, Zap, Globe, Trash2, ExternalLink, Play, RefreshCw, ChevronDown, ChevronUp, Send, Copy, Search, Filter, Clock, Activity
 } from 'lucide-react';
 import { listApiKeys, createApiKey, revokeApiKey, rotateApiKey, ApiKey, getApiLogs, ApiLog, ApiLogsResponse } from '@/lib/api/api-keys';
 import { getEndpoints, createEndpoint, deleteEndpoint, rotateEndpointSecret, getEndpointHistory, testEndpoint, replayEvent, WebhookEndpoint, WebhookEventLog } from '@/lib/api/webhooks';
@@ -112,35 +112,6 @@ export default function IntegrationsSettingsPage() {
     return 'An unexpected error occurred';
   };
 
-  const integrations = [
-    {
-      id: 'google-sheets',
-      name: 'Google Sheets',
-      description: 'Export data automatically to Google Sheets',
-      icon: FileText,
-      status: 'connected',
-      lastSync: '2024-01-20 10:30 AM',
-      features: ['Auto-export reports', 'Real-time sync', 'Custom templates']
-    },
-    {
-      id: 'slack',
-      name: 'Slack',
-      description: 'Get notifications in your Slack workspace',
-      icon: Bell,
-      status: 'disconnected',
-      lastSync: null,
-      features: ['Metric alerts', 'Report notifications', 'Team updates']
-    },
-    {
-      id: 'zapier',
-      name: 'Zapier',
-      description: 'Automate workflows with 5000+ apps',
-      icon: Zap,
-      status: 'connected',
-      lastSync: '2024-01-19 3:45 PM',
-      features: ['Trigger actions', 'Data sync', 'Custom workflows']
-    }
-  ];
 
   useEffect(() => {
     fetchApiKeys();
@@ -1002,41 +973,6 @@ export default function IntegrationsSettingsPage() {
       {/* Request Logs Section */}
       <RequestLogsSection />
 
-      {/* Other Integrations */}
-      <div>
-        <h2 className="text-lg font-medium text-gray-900 mb-4">No-Code Integrations</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {integrations.map((integration) => (
-            <div key={integration.id} className="bg-surface p-4 rounded-lg border border-gray-200 shadow-sm">
-              <div className="flex items-center gap-3 mb-4">
-                <integration.icon className="w-6 h-6 text-blue-600" />
-                <div>
-                  <h3 className="text-sm font-medium text-gray-900">{integration.name}</h3>
-                  <p className="text-xs text-gray-500">{integration.description}</p>
-                </div>
-              </div>
-              <div className="flex items-center justify-between mb-4">
-                <span className={`px-2 py-1 text-xs rounded-full ${getStatusBadge(integration.status)}`}>
-                  {integration.status}
-                </span>
-              </div>
-              <ul className="text-xs text-gray-600 space-y-1 mb-4">
-                {integration.features.map((feature, index) => (
-                  <li key={index} className="flex items-center gap-1">
-                    <CheckCircle className="w-4 h-4 text-green-500" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <button
-                className="w-full px-4 py-2 bg-surface border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
-              >
-                {integration.status === 'connected' ? 'Configure' : 'Connect'}
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

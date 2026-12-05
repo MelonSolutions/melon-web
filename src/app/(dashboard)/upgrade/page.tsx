@@ -43,7 +43,7 @@ export default function UpgradePage() {
             Contact our sales team to discuss converting your Pay-Per-Use account into a Full Organization account.
           </p>
           <Button
-            onClick={() => window.location.href = 'mailto:admin@melon.ng'}
+            onClick={() => window.location.href = 'mailto:dev@melon.ng'}
             variant="primary"
             className="w-full h-12 text-lg"
           >

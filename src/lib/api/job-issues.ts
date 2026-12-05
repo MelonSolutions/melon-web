@@ -61,6 +61,10 @@ export async function replyToIssue(issueId: string, text: string): Promise<JobIs
   });
 }
 
+export async function markClosedIssuesRead(): Promise<{ ok: boolean; updated: number }> {
+  return fetchWithAuth(`${API_BASE_URL}/kyc/issues/read-closed`, { method: 'PATCH' });
+}
+
 export async function markIssueRead(issueId: string): Promise<{ ok: boolean }> {
   const url = `${API_BASE_URL}/kyc/issues/${issueId}/read`;
   return fetchWithAuth(url, {

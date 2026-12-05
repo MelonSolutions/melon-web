@@ -19,7 +19,7 @@ const ACCOUNT_EMAILS = [
 
 export function NotificationsPanel() {
   const { user, isTrial } = useAuthContext();
-  const { unread } = useIssueCounts({ skip: isTrial });
+  const { open, unreadClosed } = useIssueCounts({ skip: isTrial });
 
   return (
     <div className="space-y-8">
@@ -30,7 +30,7 @@ export function NotificationsPanel() {
             When a field agent can&apos;t complete a verification, their report comes to you in Messages.
           </p>
           <Link
-            href="/messages"
+            href={open === 0 && unreadClosed > 0 ? '/messages?status=all' : '/messages'}
             className="mt-4 flex items-center gap-3 rounded-lg border border-gray-200 p-4 hover:bg-gray-50 transition-colors"
           >
             <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-600">
@@ -39,21 +39,31 @@ export function NotificationsPanel() {
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium text-gray-900">Agent issues</span>
               <span className="block text-sm text-gray-500">
-                {unread > 0
-                  ? `${unread} waiting for you`
-                  : 'Nothing waiting for you right now'}
+                {open > 0
+                  ? `${open} waiting on you`
+                  : unreadClosed > 0
+                    ? `Nothing waiting on you · ${unreadClosed} unread update${unreadClosed === 1 ? '' : 's'} on closed issues`
+                    : 'Nothing waiting on you right now'}
               </span>
             </span>
-            {unread > 0 && (
-              <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-red-500 text-white text-[11px] font-semibold flex items-center justify-center">
-                {unread > 99 ? '99+' : unread}
+            {(open > 0 || unreadClosed > 0) && (
+              <span
+                className={`min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-semibold flex items-center justify-center ${
+                  open > 0 ? 'bg-red-500 text-white' : 'bg-gray-200 text-gray-700'
+                }`}
+              >
+                {(open > 0 ? open : unreadClosed) > 99 ? '99+' : open > 0 ? open : unreadClosed}
               </span>
             )}
             <ChevronRight className="h-4 w-4 text-gray-400" aria-hidden="true" />
           </Link>
           <p className="mt-3 flex items-start gap-2 text-sm text-gray-500">
             <Bell className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
-            A red dot on the bell at the top of every page means there&apos;s something new in Messages.
+            <span>
+              The bell at the top of every page shows a <strong className="font-medium text-gray-700">red dot</strong> when
+              an issue is waiting on you, and a <strong className="font-medium text-gray-700">grey dot</strong> when the
+              only news is on issues that are already fixed or closed.
+            </span>
           </p>
         </section>
       )}

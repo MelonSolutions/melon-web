@@ -2,11 +2,12 @@ import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Key } from 'lucide-react';
 import { SUPPORT_EMAIL } from '@/lib/contact';
 
-// Mirrors melon-core's partner API (src/modules/external-api/v1). The full,
-// always-current reference is the Swagger page linked below.
+// Mirrors melon-core's partner API (src/modules/external-api/v1). The full
+// field-by-field reference lives on the public docs site.
 const API_HOST = 'https://api.melon.ng';
 const BASE_URL = `${API_HOST}/api/v1`;
-const SWAGGER_URL = `${API_HOST}/api/docs`;
+const REFERENCE_URL = 'https://docs.melon.ng/api-reference';
+const WEBHOOKS_URL = 'https://docs.melon.ng/webhooks';
 
 const ENDPOINT_GROUPS = [
   {
@@ -57,7 +58,7 @@ export default function ApiDocsPage() {
           </p>
         </div>
         <a
-          href={SWAGGER_URL}
+          href={REFERENCE_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-surface px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 sm:flex-shrink-0"
@@ -130,10 +131,17 @@ export default function ApiDocsPage() {
         ))}
         <p className="text-sm text-gray-500">
           Request and response fields for every endpoint are in the{' '}
-          <a href={SWAGGER_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
+          <a href={REFERENCE_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
             full API reference
           </a>
-          . Questions? Email{' '}
+          . To be told when a verification changes instead of polling, add a webhook in{' '}
+          <Link href="/settings?tab=integrations" className="font-medium text-primary hover:underline">
+            Integrations
+          </Link>{' '}
+          (<a href={WEBHOOKS_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
+            webhook events
+          </a>
+          ). Questions? Email{' '}
           <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('API question')}`} className="font-medium text-primary hover:underline">
             {SUPPORT_EMAIL}
           </a>

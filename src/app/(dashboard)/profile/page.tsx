@@ -317,7 +317,7 @@ export default function ProfilePage() {
         {isTrial && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center">
             <button
-              onClick={() => window.location.href = 'mailto:admin@melon.ng'}
+              onClick={() => window.location.href = 'mailto:dev@melon.ng'}
               className="px-4 py-2 bg-surface border border-gray-300 shadow-sm text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors"
             >
               Upgrade to Add Contact Details
@@ -422,7 +422,7 @@ export default function ProfilePage() {
         {isTrial && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center">
             <button
-              onClick={() => window.location.href = 'mailto:admin@melon.ng'}
+              onClick={() => window.location.href = 'mailto:dev@melon.ng'}
               className="px-4 py-2 bg-surface border border-gray-300 shadow-sm text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors"
             >
               Upgrade to Build Profile

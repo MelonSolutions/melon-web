@@ -8,6 +8,7 @@ import 'leaflet/dist/leaflet.css';
 import { ProjectLocation } from '@/types/geospatial';
 import { MapPin } from 'lucide-react';
 import { TerrainSelector } from './TerrainSelector';
+import { markerIconFor, iconSvg, escapeHtml } from './marker-icons';
 import { MAP_TILE_LAYERS } from '@/types/map';
 
 // Fix for default markers in Next.js
@@ -191,6 +192,10 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
   const size = isSelected ? 34 : (isKYC ? 22 : 26);
   const iconSize: [number, number] = [size, size];
   const iconAnchor: [number, number] = [size / 2, size / 2];
+  const glyph = iconSvg(
+    markerIconFor({ isKYC, kycStatus: project.kycStatus, sector: project.sector }),
+    Math.round(size * 0.58)
+  );
 
   // Build address string
   const addressParts = [
@@ -229,7 +234,7 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
           transition: all 0.2s ease;
           position: relative;
           z-index: ${isSelected ? '1000' : '500'};
-        "></div>
+        ">${glyph}</div>
         ${isPending ? `
           <div style="
             position: absolute;
@@ -306,7 +311,7 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
               {project.landmark && (
                 <div className="mx-4 mb-2 px-3 py-2 rounded-md bg-yellow-50 border border-yellow-200">
                   <div className="flex items-start gap-1.5">
-                    <span className="text-sm flex-shrink-0">📍</span>
+                    <MapPin className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-yellow-700" aria-hidden="true" />
                     <div>
                       <div className="text-[10px] uppercase tracking-wider font-bold text-yellow-700">Landmark</div>
                       <p className="text-xs font-medium text-yellow-800">{project.landmark}</p>
@@ -438,8 +443,8 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
                 align-items: center;
                 gap: 4px;
               ">
-                <span style="font-size: 15px;">📍</span> 
-                <span>${project.landmark}</span>
+                ${iconSvg(MapPin, 14, '#a16207')}
+                <span>${escapeHtml(project.landmark)}</span>
               </div>
             `,
             className: 'landmark-marker-label',

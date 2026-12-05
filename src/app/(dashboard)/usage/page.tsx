@@ -1,0 +1,222 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import { Download } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { PageHeader } from '@/components/layouts/PageHeader';
+import { Button } from '@/components/ui/Button';
+import { useAuthContext } from '@/context/AuthContext';
+import { isMelonPlatformUser } from '@/lib/melon-admin';
+import { getOrganizations } from '@/lib/api/kyc';
+import { getUsageHistory, UsageMonth } from '@/lib/api/usage';
+import { SUPPORT_EMAIL } from '@/lib/contact';
+
+const METRICS: { key: keyof Omit<UsageMonth, 'month'>; label: string; hint: string }[] = [
+  { key: 'requests', label: 'Verification requests', hint: 'Requests created' },
+  { key: 'addresses', label: 'Addresses', hint: 'Addresses on those requests' },
+  { key: 'completed', label: 'Completed', hint: 'Verifications finished' },
+  { key: 'apiCalls', label: 'API calls', hint: 'Live API requests' },
+];
+
+const monthLabel = (month: string, style: 'short' | 'long' = 'short') =>
+  new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-GB', {
+    month: style,
+    year: style === 'long' ? 'numeric' : '2-digit',
+    timeZone: 'UTC',
+  });
+
+const fmt = (n: number) => n.toLocaleString('en-GB');
+
+export default function UsagePage() {
+  const { user, organization } = useAuthContext();
+  const isMelon = isMelonPlatformUser(user, organization);
+
+  const [orgs, setOrgs] = useState<{ id: string; name: string }[]>([]);
+  const [orgId, setOrgId] = useState('');
+  const [months, setMonths] = useState<UsageMonth[] | null>(null);
+  const [error, setError] = useState('');
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+    if (!isMelon) return;
+    getOrganizations(true)
+      .then((list) =>
+        setOrgs((list || []).map((o: { id?: string; _id?: string; name: string }) => ({ id: String(o.id ?? o._id), name: o.name })))
+      )
+      .catch(() => setOrgs([]));
+  }, [isMelon]);
+
+  useEffect(() => {
+    let cancelled = false;
+    getUsageHistory(12, orgId || undefined)
+      .then((res) => {
+        if (cancelled) return;
+        setMonths(res.months);
+        setError('');
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setMonths(null);
+        setError(err instanceof Error ? err.message : 'Could not load usage.');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [orgId, reload]);
+
+  const orgName = isMelon
+    ? orgs.find((o) => o.id === orgId)?.name ?? organization?.name ?? 'Your organization'
+    : organization?.name ?? 'Your organization';
+  const current = months?.[months.length - 1];
+  const previous = months?.[months.length - 2];
+  const newestFirst = useMemo(() => (months ? [...months].reverse() : []), [months]);
+
+  const downloadCsv = () => {
+    if (!months) return;
+    const rows = [
+      ['Month', ...METRICS.map((m) => m.label)],
+      ...months.map((m) => [m.month, ...METRICS.map((metric) => String(m[metric.key]))]),
+    ];
+    const blob = new Blob([rows.map((r) => r.join(',')).join('\n')], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `melon-usage-${orgName.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Usage"
+        description={`What ${orgName} has used each month. Live data only; sandbox requests aren't counted.`}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            {isMelon && (
+              <select
+                value={orgId}
+                onChange={(e) => setOrgId(e.target.value)}
+                aria-label="Organization"
+                className="px-3 py-2 text-sm border border-gray-300 rounded-lg bg-surface max-w-[16rem]"
+              >
+                <option value="">{organization?.name ?? 'Your organization'}</option>
+                {orgs
+                  .filter((o) => o.id !== organization?.id)
+                  .map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.name}
+                    </option>
+                  ))}
+              </select>
+            )}
+            <Button variant="secondary" size="sm" onClick={downloadCsv} disabled={!months}>
+              <Download className="w-4 h-4 mr-1.5" aria-hidden="true" />
+              Download CSV
+            </Button>
+          </div>
+        }
+      />
+
+      {error ? (
+        <div className="rounded-xl border border-gray-200 bg-surface p-8 text-center">
+          <p className="text-sm text-gray-700 mb-4">Couldn&apos;t load usage. {error}</p>
+          <Button variant="secondary" size="sm" onClick={() => setReload((n) => n + 1)}>
+            Try again
+          </Button>
+        </div>
+      ) : (
+        <>
+          <section aria-label="This month">
+            <h2 className="text-sm font-medium text-gray-500 mb-3">
+              {current ? `${monthLabel(current.month, 'long')} so far` : 'This month'}
+            </h2>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {METRICS.map((metric) => (
+                <div key={metric.key} className="rounded-xl border border-gray-200 bg-surface p-4">
+                  <p className="text-xs font-medium text-gray-500">{metric.label}</p>
+                  <p className="mt-1 text-2xl font-semibold text-gray-900 tabular-nums">
+                    {current ? fmt(current[metric.key]) : <span className="inline-block h-7 w-12 rounded bg-gray-100 animate-pulse" />}
+                  </p>
+                  <p className="mt-0.5 text-xs text-gray-500">
+                    {previous ? `${fmt(previous[metric.key])} last month` : metric.hint}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-gray-200 bg-surface p-4 sm:p-6">
+            <h2 className="text-base font-semibold text-gray-900">Verification requests per month</h2>
+            <div className="mt-4 h-56">
+              {months ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={months} margin={{ top: 4, right: 4, left: -16, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid)" />
+                    <XAxis dataKey="month" tickFormatter={(m) => monthLabel(m)} tickLine={false} axisLine={false} fontSize={12} />
+                    <YAxis allowDecimals={false} tickLine={false} axisLine={false} fontSize={12} />
+                    <Tooltip
+                      labelFormatter={(m) => monthLabel(String(m), 'long')}
+                      formatter={(v, name) => [fmt(Number(v)), name === 'requests' ? 'Requests' : 'Completed']}
+                      cursor={{ fill: 'var(--chart-grid)' }}
+                    />
+                    <Bar dataKey="requests" fill="rgb(var(--primary))" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="completed" fill="rgb(var(--green-500))" radius={[3, 3, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="h-full rounded-lg bg-gray-100 animate-pulse" />
+              )}
+            </div>
+            <div className="mt-3 flex gap-4 text-xs text-gray-600">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-sm bg-primary" aria-hidden="true" /> Requests
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-sm bg-green-500" aria-hidden="true" /> Completed
+              </span>
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-gray-200 bg-surface overflow-hidden">
+            <h2 className="px-4 sm:px-6 py-4 text-base font-semibold text-gray-900 border-b border-gray-200">History</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-xs font-medium uppercase tracking-wider text-gray-500">
+                    <th className="px-4 sm:px-6 py-3">Month</th>
+                    {METRICS.map((m) => (
+                      <th key={m.key} className="px-4 py-3 text-right whitespace-nowrap">
+                        {m.label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {newestFirst.map((m) => (
+                    <tr key={m.month}>
+                      <td className="px-4 sm:px-6 py-3 text-gray-900 whitespace-nowrap">{monthLabel(m.month, 'long')}</td>
+                      {METRICS.map((metric) => (
+                        <td key={metric.key} className="px-4 py-3 text-right tabular-nums text-gray-700">
+                          {fmt(m[metric.key])}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <p className="text-sm text-gray-500">
+            Your platform subscription is billed monthly by the Melon team. Questions about an invoice? Email{' '}
+            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Billing question')}`} className="font-medium text-primary hover:underline">
+              {SUPPORT_EMAIL}
+            </a>
+            .
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
