@@ -4,9 +4,10 @@ import * as React from 'react';
 import { usePathname } from 'next/navigation';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
 
-// Public, branded pages stay light whatever the visitor picked in the dashboard:
-// landing, sign-in/trial auth, public survey forms, shared reports, payments.
-const ALWAYS_LIGHT_PREFIXES = ['/login', '/auth', '/forms', '/reports/public', '/payments'];
+// Public pages people outside the organization see stay light whatever this
+// browser picked: landing, public survey forms, shared reports, payments.
+// Sign-in and account pages (/login, /auth/*) follow the chosen theme.
+const ALWAYS_LIGHT_PREFIXES = ['/forms', '/reports/public', '/payments'];
 
 const isAlwaysLight = (path: string) =>
   path === '/' ||

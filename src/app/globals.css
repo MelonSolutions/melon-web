@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Form fields without their own bg-* class follow the theme instead of the
+   browser's default dark grey (base layer, so utilities still win). */
+@layer base {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']),
+  select,
+  textarea {
+    background-color: rgb(var(--surface));
+    color: rgb(var(--gray-900));
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(var(--gray-400));
+  }
+}
+
 :root {
   /* Colour values live in theme-tokens.css (light + dark). These aliases keep
      older var(--color-*) references working in both themes. */

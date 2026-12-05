@@ -50,8 +50,9 @@ export default function AuthLayout({
             <DynamicTestimonials />
           </div>
 
-          <div className="bg-surface/95 backdrop-blur-sm rounded-2xl p-6 mt-12 shadow-xl border border-white/20 w-full max-w-lg overflow-hidden">
-            <p className="text-gray-500 text-xs uppercase tracking-[0.2em] mb-4 font-bold">
+          {/* Stays white in dark mode: the client logos are images with white backgrounds */}
+          <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-6 mt-12 shadow-xl border border-white/20 w-full max-w-lg overflow-hidden">
+            <p className="text-[#6b7280] text-xs uppercase tracking-[0.2em] mb-4 font-bold">
               LEADING CLIENTS
             </p>
             <ClientMarquee />
