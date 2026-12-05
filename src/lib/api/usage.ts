@@ -7,7 +7,8 @@ export interface UsageMonth {
   month: string;
   requests: number;
   addresses: number;
-  completed: number;
+  /** Addresses a field agent reported on, by submission month */
+  visited: number;
   apiCalls: number;
 }
 

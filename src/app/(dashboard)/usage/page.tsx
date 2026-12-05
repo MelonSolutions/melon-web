@@ -14,7 +14,7 @@ import { SUPPORT_EMAIL } from '@/lib/contact';
 const METRICS: { key: keyof Omit<UsageMonth, 'month'>; label: string; hint: string }[] = [
   { key: 'requests', label: 'Verification requests', hint: 'Requests created' },
   { key: 'addresses', label: 'Addresses', hint: 'Addresses on those requests' },
-  { key: 'completed', label: 'Completed', hint: 'Verifications finished' },
+  { key: 'visited', label: 'Addresses visited', hint: 'Field agent reports submitted' },
   { key: 'apiCalls', label: 'API calls', hint: 'Live API requests' },
 ];
 
@@ -147,7 +147,7 @@ export default function UsagePage() {
           </section>
 
           <section className="rounded-xl border border-gray-200 bg-surface p-4 sm:p-6">
-            <h2 className="text-base font-semibold text-gray-900">Verification requests per month</h2>
+            <h2 className="text-base font-semibold text-gray-900">Requests and visits per month</h2>
             <div className="mt-4 h-56">
               {months ? (
                 <ResponsiveContainer width="100%" height="100%">
@@ -157,11 +157,11 @@ export default function UsagePage() {
                     <YAxis allowDecimals={false} tickLine={false} axisLine={false} fontSize={12} />
                     <Tooltip
                       labelFormatter={(m) => monthLabel(String(m), 'long')}
-                      formatter={(v, name) => [fmt(Number(v)), name === 'requests' ? 'Requests' : 'Completed']}
+                      formatter={(v, name) => [fmt(Number(v)), name === 'requests' ? 'Requests' : 'Addresses visited']}
                       cursor={{ fill: 'var(--chart-grid)' }}
                     />
                     <Bar dataKey="requests" fill="rgb(var(--primary))" radius={[3, 3, 0, 0]} />
-                    <Bar dataKey="completed" fill="rgb(var(--green-500))" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="visited" fill="rgb(var(--green-500))" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
@@ -173,7 +173,7 @@ export default function UsagePage() {
                 <span className="h-2.5 w-2.5 rounded-sm bg-primary" aria-hidden="true" /> Requests
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-green-500" aria-hidden="true" /> Completed
+                <span className="h-2.5 w-2.5 rounded-sm bg-green-500" aria-hidden="true" /> Addresses visited
               </span>
             </div>
           </section>
