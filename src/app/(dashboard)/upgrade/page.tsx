@@ -37,13 +37,13 @@ export default function UpgradePage() {
         <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
           You are currently on the <strong>Pay-Per-Use</strong> plan. While this gives you unlimited survey creation and responses, the rest of the platform (Portfolio, KYC, Impact Metrics, API Integrations, and Team Management) remains locked.
         </p>
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 max-w-lg mx-auto">
+        <div className="bg-surface rounded-xl shadow-sm border border-gray-200 p-8 max-w-lg mx-auto">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Ready to scale your impact?</h3>
           <p className="text-gray-500 mb-6">
             Contact our sales team to discuss converting your Pay-Per-Use account into a Full Organization account.
           </p>
           <Button
-            onClick={() => window.location.href = 'mailto:admin@melon.ng'}
+            onClick={() => window.location.href = 'mailto:dev@melon.ng'}
             variant="primary"
             className="w-full h-12 text-lg"
           >
@@ -101,7 +101,7 @@ export default function UpgradePage() {
         </p>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col lg:flex-row">
+      <div className="bg-surface rounded-2xl shadow-xl overflow-hidden flex flex-col lg:flex-row">
         <div className="px-6 py-8 sm:p-10 lg:w-1/2 bg-blue-50">
           <h3 className="text-2xl font-semibold text-gray-900 mb-4">What you get</h3>
           <ul className="space-y-4">

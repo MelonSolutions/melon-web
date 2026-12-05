@@ -81,7 +81,7 @@ export function AnalyticsSidebar({ filters, layers, onRegionClick }: AnalyticsSi
   );
 
   return (
-    <div className="h-full flex flex-col bg-white">
+    <div className="h-full flex flex-col bg-surface">
       {/* Header */}
       <div className="p-6 border-b border-gray-200 bg-gray-50">
         <h2 className="text-lg font-semibold text-gray-900">Geographic Analytics</h2>
@@ -98,25 +98,25 @@ export function AnalyticsSidebar({ filters, layers, onRegionClick }: AnalyticsSi
           {expandedSections.has('overview') && (
             <div className="p-4 bg-gray-50">
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-white p-4 rounded-lg shadow-sm">
+                <div className="bg-surface p-4 rounded-lg shadow-sm">
                   <div className="text-sm font-semibold text-gray-700">
                     {analytics.countries}
                   </div>
                   <div className="text-sm text-gray-900 font-medium">Countries</div>
                 </div>
-                <div className="bg-white p-4 rounded-lg shadow-sm">
+                <div className="bg-surface p-4 rounded-lg shadow-sm">
                   <div className="text-sm font-semibold text-gray-700">
                     {analytics.regionCount}
                   </div>
                   <div className="text-sm text-gray-900 font-medium">Regions</div>
                 </div>
-                <div className="bg-white p-4 rounded-lg shadow-sm">
+                <div className="bg-surface p-4 rounded-lg shadow-sm">
                   <div className="text-sm font-semibold text-gray-700">
                     {(analytics.coverage / 1000).toFixed(1)}K
                   </div>
                   <div className="text-sm text-gray-900 font-medium">km² Coverage</div>
                 </div>
-                <div className="bg-white p-4 rounded-lg shadow-sm">
+                <div className="bg-surface p-4 rounded-lg shadow-sm">
                   <div className="text-sm font-semibold text-gray-700">
                     {analytics.dataQuality}%
                   </div>

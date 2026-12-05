@@ -168,7 +168,7 @@ export default function AuditLogTab() {
     return (
       <div className="flex items-center justify-center py-12">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[#5B94E5] border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="text-gray-600 mt-4">Loading audit logs...</p>
         </div>
       </div>
@@ -205,14 +205,14 @@ export default function AuditLogTab() {
             onClick={() => setShowFilters(!showFilters)}
             className={`inline-flex items-center gap-2 px-4 py-2 border rounded-lg transition-colors ${
               showFilters || hasActiveFilters
-                ? 'border-[#5B94E5] bg-blue-50 text-[#5B94E5]'
+                ? 'border-primary bg-blue-50 text-primary'
                 : 'border-gray-300 hover:bg-gray-50'
             }`}
           >
             <Filter className="w-4 h-4" />
             Filters
             {hasActiveFilters && (
-              <span className="inline-flex items-center justify-center w-5 h-5 bg-[#5B94E5] text-white text-xs font-medium rounded-full">
+              <span className="inline-flex items-center justify-center w-5 h-5 bg-primary text-white text-xs font-medium rounded-full">
                 {Object.values(filters).filter((v) => v !== '').length}
               </span>
             )}
@@ -246,7 +246,7 @@ export default function AuditLogTab() {
           <button
             onClick={handleExport}
             disabled={exporting || logs.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50"
           >
             {exporting ? (
               <>
@@ -277,7 +277,7 @@ export default function AuditLogTab() {
               <select
                 value={filters.feature}
                 onChange={(e) => handleFilterChange('feature', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
               >
                 <option value="">All Features</option>
                 {featureOptions.map((option) => (
@@ -294,7 +294,7 @@ export default function AuditLogTab() {
                 type="date"
                 value={filters.startDate}
                 onChange={(e) => handleFilterChange('startDate', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
               />
             </div>
 
@@ -304,7 +304,7 @@ export default function AuditLogTab() {
                 type="date"
                 value={filters.endDate}
                 onChange={(e) => handleFilterChange('endDate', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
               />
             </div>
 
@@ -315,7 +315,7 @@ export default function AuditLogTab() {
                 value={filters.organizationId}
                 onChange={(e) => handleFilterChange('organizationId', e.target.value)}
                 placeholder="Filter by org ID..."
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
               />
             </div>
           </div>
@@ -336,7 +336,7 @@ export default function AuditLogTab() {
       ) : (
         <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200 bg-white">
+            <table className="min-w-full divide-y divide-gray-200 bg-surface">
               <thead className="bg-gray-50/50">
                 <tr>
                   <th className="px-5 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-500">
@@ -394,7 +394,7 @@ export default function AuditLogTab() {
                     </td>
                     <td className="px-5 py-4 whitespace-nowrap text-right">
                       <button 
-                        className="p-2 hover:bg-white rounded-lg transition-all hover:shadow-md active:scale-95 text-gray-400 group-hover:text-primary"
+                        className="p-2 hover:bg-surface rounded-lg transition-all hover:shadow-md active:scale-95 text-gray-400 group-hover:text-primary"
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedLog(log);
@@ -413,7 +413,7 @@ export default function AuditLogTab() {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between bg-white p-4 border border-gray-200 rounded-xl">
+        <div className="flex items-center justify-between bg-surface p-4 border border-gray-200 rounded-xl">
           <div className="text-xs font-bold text-gray-500 uppercase tracking-widest">
             Page {currentPage} of {totalPages}
           </div>
@@ -429,7 +429,7 @@ export default function AuditLogTab() {
             <button
               onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
               disabled={currentPage === totalPages || loading}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-black uppercase tracking-widest bg-gray-900 text-white rounded-lg hover:bg-primary transition-all disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-black uppercase tracking-widest bg-gray-900 text-gray-50 rounded-lg hover:bg-primary transition-all disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 shadow-md"
             >
               Next
               <ChevronRight className="w-3.5 h-3.5" />

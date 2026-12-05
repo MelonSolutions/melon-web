@@ -64,7 +64,7 @@ export function Pagination({
   };
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 border-t border-gray-200 gap-4 sm:gap-0">
+    <div className="flex flex-col sm:flex-row items-center justify-between px-4 sm:px-6 py-4 border-t border-gray-200 gap-3 sm:gap-0">
       {/* Results Count */}
       <div className="text-sm text-gray-500 order-2 sm:order-1">
         Showing <span className="font-medium text-gray-900">{startItem}</span> to{' '}
@@ -79,7 +79,7 @@ export function Pagination({
           onClick={() => onPageChange(1)}
           disabled={currentPage === 1}
           title="First Page"
-          className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+          className="p-2.5 sm:p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
         >
           <ChevronsLeft className="w-4 h-4" />
         </button>
@@ -89,7 +89,7 @@ export function Pagination({
           onClick={() => onPageChange(currentPage - 1)}
           disabled={!hasPreviousPage}
           title="Previous Page"
-          className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+          className="p-2.5 sm:p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -122,7 +122,7 @@ export function Pagination({
           onClick={() => onPageChange(currentPage + 1)}
           disabled={!hasNextPage}
           title="Next Page"
-          className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+          className="p-2.5 sm:p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -132,7 +132,7 @@ export function Pagination({
           onClick={() => onPageChange(totalPages)}
           disabled={currentPage === totalPages}
           title="Last Page"
-          className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+          className="p-2.5 sm:p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
         >
           <ChevronsRight className="w-4 h-4" />
         </button>
@@ -144,7 +144,7 @@ export function Pagination({
               <select
                 value={currentPage}
                 onChange={(e) => onPageChange(Number(e.target.value))}
-                className="h-8 px-2 text-xs font-semibold border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+                className="h-8 px-2 text-xs font-semibold border border-gray-200 rounded-lg bg-surface text-gray-700 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
                 title="Jump directly to any page"
               >
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
@@ -163,7 +163,7 @@ export function Pagination({
                   value={jumpInput}
                   onChange={(e) => setJumpInput(e.target.value)}
                   onBlur={() => handleJumpSubmit()}
-                  className="w-12 h-8 px-1 text-center text-xs font-semibold border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-12 h-8 px-1 text-center text-xs font-semibold border border-gray-200 rounded-lg bg-surface focus:outline-none focus:ring-1 focus:ring-primary"
                 />
                 <span className="text-xs text-gray-400">/ {totalPages}</span>
               </form>

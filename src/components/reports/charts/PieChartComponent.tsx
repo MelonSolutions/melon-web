@@ -37,7 +37,7 @@ export default function PieChartComponent({
 }: PieChartComponentProps) {
   if (loading) {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         {title && <div className="h-6 w-48 bg-gray-200 rounded animate-pulse mb-4"></div>}
         <div className={`w-full bg-gray-200 rounded animate-pulse mx-auto`} style={{ height, maxWidth: height }}></div>
       </div>
@@ -46,7 +46,7 @@ export default function PieChartComponent({
 
   if (!data || data.length === 0) {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         {title && <h3 className="text-lg font-semibold text-gray-900 mb-4">{title}</h3>}
         <div
           className="flex items-center justify-center text-gray-400 text-sm"
@@ -59,7 +59,7 @@ export default function PieChartComponent({
   }
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
+    <div className="bg-surface rounded-lg border border-gray-200 p-6">
       {title && <h3 className="text-lg font-semibold text-gray-900 mb-4">{title}</h3>}
       <ResponsiveContainer width="100%" height={height}>
         <PieChart>
@@ -79,8 +79,8 @@ export default function PieChartComponent({
           </Pie>
           <Tooltip
             contentStyle={{
-              backgroundColor: '#fff',
-              border: '1px solid #e5e7eb',
+              backgroundColor: 'var(--chart-tooltip-bg)',
+              border: '1px solid var(--chart-tooltip-border)',
               borderRadius: '8px',
               padding: '8px 12px',
             }}

@@ -290,7 +290,7 @@ export function CSVUploader({ isMapDataSource = false, onSuccess, onCancel }: CS
 
                 {activeTab === 'example' && (
                   <div>
-                    <div className="bg-white rounded-lg p-4 border border-blue-200">
+                    <div className="bg-surface rounded-lg p-4 border border-blue-200">
                       <pre className="text-sm font-mono text-gray-800 overflow-x-auto whitespace-pre-wrap">
                         {formatExample.example}
                       </pre>
@@ -308,7 +308,7 @@ export function CSVUploader({ isMapDataSource = false, onSuccess, onCancel }: CS
                 )}
 
                 {activeTab === 'notes' && (
-                  <ul className="space-y-2 text-sm text-blue-800 bg-white/50 p-4 rounded-lg border border-blue-100">
+                  <ul className="space-y-2 text-sm text-blue-800 bg-surface/50 p-4 rounded-lg border border-blue-100">
                     {formatExample.notes.map((note, index) => (
                       <li key={index} className="flex items-start gap-2">
                         <span className="text-blue-600 mt-0.5 font-bold">•</span>

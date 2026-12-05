@@ -61,13 +61,13 @@ export default function VerifyEmailPage() {
         <div className="text-center">
           <div className="flex justify-center mb-6">
             {status === 'loading' && (
-              <Loader2 className="w-16 h-16 text-[#5B94E5] animate-spin" />
+              <Loader2 className="w-16 h-16 text-primary animate-spin" />
             )}
             {status === 'success' && (
-              <CheckCircle className="w-16 h-16 text-[#10B981]" />
+              <CheckCircle className="w-16 h-16 text-emerald-500" />
             )}
             {status === 'error' && (
-              <XCircle className="w-16 h-16 text-[#EF4444]" />
+              <XCircle className="w-16 h-16 text-red-500" />
             )}
           </div>
 
@@ -86,7 +86,7 @@ export default function VerifyEmailPage() {
           <div className="space-y-3 pt-4">
             <button
               onClick={() => window.location.href = '/login'}
-              className="w-full bg-[#5B94E5] hover:bg-[#4A7EC9] text-white py-2.5 px-4 rounded-lg font-medium text-sm transition-colors"
+              className="w-full bg-primary hover:bg-primary-hover text-white py-2.5 px-4 rounded-lg font-medium text-sm transition-colors"
             >
               Go to Login
             </button>

@@ -65,13 +65,13 @@ export default function FileUploadField({
           }}
           className={`flex flex-col items-center justify-center gap-3 p-8 border-2 border-dashed rounded-xl cursor-pointer transition-all ${
             uploading
-              ? 'border-[#5B94E5] bg-blue-50'
-              : 'border-gray-300 hover:border-[#5B94E5] hover:bg-gray-50'
+              ? 'border-primary bg-blue-50'
+              : 'border-gray-300 hover:border-primary hover:bg-gray-50'
           }`}
         >
           {uploading ? (
             <>
-              <div className="w-8 h-8 border-3 border-gray-200 border-t-[#5B94E5] rounded-full animate-spin" />
+              <div className="w-8 h-8 border-3 border-gray-200 border-t-primary rounded-full animate-spin" />
               <p className="text-sm text-gray-500">Uploading...</p>
             </>
           ) : (

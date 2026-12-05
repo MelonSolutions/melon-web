@@ -57,7 +57,7 @@ export default function QuestionBreakdown({ reportId }: QuestionBreakdownProps) 
 
   if (analytics.length === 0) {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 p-12 text-center">
+      <div className="bg-surface rounded-lg border border-gray-200 p-12 text-center">
         <p className="text-gray-500">No questions found in this report</p>
       </div>
     );

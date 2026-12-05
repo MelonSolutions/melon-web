@@ -41,7 +41,7 @@ export const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ 
           data={data}
           margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
         >
-          <CartesianGrid strokeDasharray="3 3" horizontal={true} stroke="#F3F4F6" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" horizontal={true} stroke="var(--chart-grid)" vertical={false} />
           <XAxis type="number" hide />
           <YAxis 
             dataKey="state" 
@@ -49,12 +49,12 @@ export const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ 
             width={70}
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 10, fill: '#374151', fontWeight: 500 }}
+            tick={{ fontSize: 10, fill: 'var(--color-gray-700)', fontWeight: 500 }}
           />
           <Tooltip 
-            cursor={{ fill: '#F9FAFB' }}
+            cursor={{ fill: 'var(--color-gray-50)' }}
             contentStyle={{ 
-              backgroundColor: '#FFF', 
+              backgroundColor: 'var(--chart-tooltip-bg)', 
               border: 'none', 
               borderRadius: '8px',
               boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'

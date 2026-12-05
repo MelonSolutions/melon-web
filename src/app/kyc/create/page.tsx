@@ -17,6 +17,8 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { CustomSelect } from '@/components/ui/CustomSelect';
 import { SearchableSelect } from '@/components/ui/SearchableSelect';
 import { useNigeriaLocations } from '@/lib/nigeria-locations';
+import { AddressSearch } from '@/components/kyc/AddressSearch';
+import type { ResolvedAddress } from '@/lib/api/places';
 import { CUSTOMER_TYPE_OPTIONS, isSycamoreOrganization } from '@/types/kyc';
 
 interface AddressData {
@@ -30,7 +32,15 @@ interface AddressData {
   state: string;
   country: string;
   notes: string;
+  /** From a picked suggestion; sent so core skips geocoding */
+  latitude?: number;
+  longitude?: number;
 }
+
+// Changing any of these after picking a suggestion makes its pin stale.
+// Street number and landmark don't move the pin (Google rarely has house
+// numbers in Nigeria; the pick is street-level either way).
+const PIN_FIELDS: (keyof AddressData)[] = ['streetName', 'city', 'lga', 'state', 'country'];
 
 interface UploadedDocument {
   fileName: string;
@@ -252,7 +262,7 @@ export default function AddKYCUserPage() {
       ...prev,
       addresses: prev.addresses.map(addr =>
         addr.id === addressId
-          ? { ...addr, state: newState, lga: '' }
+          ? { ...addr, state: newState, lga: '', latitude: undefined, longitude: undefined }
           : addr
       ),
     }));
@@ -287,9 +297,37 @@ export default function AddKYCUserPage() {
     setFormData(prev => ({
       ...prev,
       addresses: prev.addresses.map(addr =>
-        addr.id === addressId ? { ...addr, [field]: value } : addr
+        addr.id === addressId
+          ? {
+              ...addr,
+              [field]: value,
+              ...(PIN_FIELDS.includes(field) && { latitude: undefined, longitude: undefined }),
+            }
+          : addr
       ),
     }));
+  };
+
+  const handleAddressPicked = (addressId: string, picked: ResolvedAddress) => {
+    setFormData(prev => ({
+      ...prev,
+      addresses: prev.addresses.map(addr =>
+        addr.id === addressId
+          ? {
+              ...addr,
+              streetNumber: picked.streetNumber ?? '',
+              streetName: picked.streetName ?? '',
+              city: picked.city ?? '',
+              lga: picked.lga ?? '',
+              state: picked.state ?? addr.state,
+              country: picked.country ?? addr.country,
+              latitude: picked.latitude,
+              longitude: picked.longitude,
+            }
+          : addr
+      ),
+    }));
+    setCityStateWarnings(prev => ({ ...prev, [addressId]: undefined }));
   };
 
   // A reason only applies to the duplicate it was written for; once the box is
@@ -424,6 +462,8 @@ export default function AddKYCUserPage() {
           ...(addr.state && { state: addr.state }),
           ...(addr.country && { country: addr.country }),
           ...(addr.notes && { notes: addr.notes }),
+          ...(typeof addr.latitude === 'number' &&
+            typeof addr.longitude === 'number' && { latitude: addr.latitude, longitude: addr.longitude }),
         })),
         documents: formData.documents,
       };
@@ -539,7 +579,7 @@ export default function AddKYCUserPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="bg-white border-b border-gray-200 px-6 py-4">
+      <div className="bg-surface border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link href="/kyc" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
@@ -777,6 +817,8 @@ export default function AddKYCUserPage() {
                   </div>
                 )}
 
+                <AddressSearch onSelect={(picked) => handleAddressPicked(address.id, picked)} />
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="md:col-span-2">
                     <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -862,7 +904,7 @@ export default function AddKYCUserPage() {
                     <textarea
                       required
                       rows={3}
-                      className="w-full px-4 py-2 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm resize-none"
+                      className="w-full px-4 py-2 bg-surface border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm resize-none"
                       placeholder="e.g. Call before coming, The building has a blue gate..."
                       value={address.notes}
                       onChange={(e) => handleAddressFieldUpdate(address.id, 'notes', e.target.value)}
@@ -889,7 +931,7 @@ export default function AddKYCUserPage() {
               {formData.documents.length > 0 && (
                 <ul className="space-y-2 mb-4">
                   {formData.documents.map((doc, i) => (
-                    <li key={i} className="flex items-center justify-between p-2 bg-white border rounded">
+                    <li key={i} className="flex items-center justify-between p-2 bg-surface border rounded">
                       <span className="text-sm truncate">{doc.fileName}</span>
                       <Button
                         variant="ghost"
@@ -960,7 +1002,7 @@ export default function AddKYCUserPage() {
                     </>
                   ) : (
                     <>
-                      <div className="p-3 bg-white rounded-full shadow-sm group-hover:scale-105 transition-transform">
+                      <div className="p-3 bg-surface rounded-full shadow-sm group-hover:scale-105 transition-transform">
                         <UploadCloud className="w-8 h-8 text-primary" />
                       </div>
                       <div className="space-y-1">

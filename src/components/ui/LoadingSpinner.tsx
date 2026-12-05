@@ -14,7 +14,7 @@ export function LoadingSpinner({ size = 'md', text }: LoadingSpinnerProps) {
 
   return (
     <div className="flex items-center justify-center gap-3">
-      <div className={`animate-spin rounded-full border-2 border-gray-300 border-t-[#5B94E5] ${sizeClasses[size]}`} />
+      <div className={`animate-spin rounded-full border-2 border-gray-300 border-t-primary ${sizeClasses[size]}`} />
       {text && <span className="text-sm text-gray-600">{text}</span>}
     </div>
   );

@@ -20,7 +20,7 @@ export function ReportsEmpty() {
       
       <Link
         href="/reports/create"
-        className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors"
       >
         <Plus className="w-4 h-4" />
         Create Your First Report

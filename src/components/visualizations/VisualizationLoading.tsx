@@ -16,7 +16,7 @@ export function VisualizationLoading() {
       {/* Stats Skeleton */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         {[...Array(4)].map((_, i) => (
-          <div key={i} className="bg-white rounded-lg border border-gray-200 p-6">
+          <div key={i} className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="h-4 w-20 bg-gray-200 rounded animate-pulse"></div>
               <div className="w-6 h-6 bg-gray-200 rounded animate-pulse"></div>
@@ -36,7 +36,7 @@ export function VisualizationLoading() {
       {/* Main Content Skeleton */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Configuration Panel Skeleton */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <div className="h-6 w-32 bg-gray-200 rounded animate-pulse mb-6"></div>
           <div className="space-y-6">
             {[...Array(4)].map((_, i) => (
@@ -49,7 +49,7 @@ export function VisualizationLoading() {
         </div>
 
         {/* Chart Preview Skeleton */}
-        <div className="lg:col-span-2 bg-white rounded-lg border border-gray-200 p-6">
+        <div className="lg:col-span-2 bg-surface rounded-lg border border-gray-200 p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="h-6 w-32 bg-gray-200 rounded animate-pulse"></div>
             <div className="flex gap-2">

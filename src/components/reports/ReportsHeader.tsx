@@ -13,7 +13,7 @@ interface StatsCardProps {
 
 function StatsCard({ icon: Icon, title, value, change, color }: StatsCardProps) {
   return (
-    <div className="bg-white p-6 rounded-lg border border-gray-200">
+    <div className="bg-surface p-4 sm:p-6 rounded-lg border border-gray-200">
       <div className="flex items-center">
         <div className={`p-2 rounded-lg ${color}`}>
           <Icon className="w-5 h-5 text-white" />
@@ -41,7 +41,7 @@ interface ReportsHeaderProps {
 
 export function ReportsHeader({ stats }: ReportsHeaderProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
       <StatsCard
         icon={FileText}
         title="Total Reports"

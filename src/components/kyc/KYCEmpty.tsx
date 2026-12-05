@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button';
 
 export function KYCEmpty() {
   return (
-    <div className="bg-white rounded-lg border border-gray-200 py-16 px-6">
+    <div className="bg-surface rounded-lg border border-gray-200 py-16 px-6">
       <div className="text-center max-w-md mx-auto">
         <div className="w-16 h-16 mx-auto bg-gray-50 rounded-lg flex items-center justify-center mb-4">
           <ShieldCheck className="w-8 h-8 text-gray-400" />

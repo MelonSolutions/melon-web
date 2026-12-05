@@ -13,7 +13,7 @@ interface ProjectsListProps {
 export function ProjectsList({ projects, view, onRefetch }: ProjectsListProps) {
   if (view === 'list') {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="bg-surface rounded-lg border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
@@ -44,7 +44,7 @@ export function ProjectsList({ projects, view, onRefetch }: ProjectsListProps) {
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-surface divide-y divide-gray-200">
               {projects.map((project) => (
                 <ProjectListItem
                   key={project._id}

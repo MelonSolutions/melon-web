@@ -24,12 +24,12 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       'inline-flex items-center gap-1.5 font-medium rounded-md whitespace-nowrap';
 
     const variants = {
-      success: 'bg-success-light text-[#047857] border border-[#A7F3D0]',
-      warning: 'bg-warning-light text-[#92400E] border border-[#FCD34D]',
-      error: 'bg-error-light text-[#991B1B] border border-[#FCA5A5]',
-      info: 'bg-info-light text-[#1E40AF] border border-[#93C5FD]',
+      success: 'bg-success-light text-emerald-700 border border-emerald-200',
+      warning: 'bg-warning-light text-amber-800 border border-amber-300',
+      error: 'bg-error-light text-red-800 border border-red-300',
+      info: 'bg-info-light text-blue-800 border border-blue-300',
       neutral: 'bg-gray-100 text-gray-700 border border-gray-200',
-      primary: 'bg-primary-light text-[#1E40AF] border border-[#93C5FD]',
+      primary: 'bg-primary-light text-blue-800 border border-blue-300',
     };
 
     const sizes = {

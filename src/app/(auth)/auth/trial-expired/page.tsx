@@ -58,7 +58,7 @@ export default function TrialExpiredPage() {
 
         <button
           onClick={handleContactSales}
-          className="w-full bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 py-2.5 px-4 rounded-lg font-medium text-sm transition-colors"
+          className="w-full bg-surface border border-gray-300 hover:bg-gray-50 text-gray-700 py-2.5 px-4 rounded-lg font-medium text-sm transition-colors"
         >
           Contact Sales
         </button>

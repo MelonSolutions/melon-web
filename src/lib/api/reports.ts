@@ -54,6 +54,7 @@ export interface DashboardStats {
   activeReports: number;
   totalResponses: number;
   avgResponseRate: string;
+  avgResponsesPerReport?: number;
 }
 
 export interface ShareReportEmailRequest {

@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { MessageSquare } from 'lucide-react';
 import { formatDistanceToNow, format } from 'date-fns';
@@ -10,7 +11,8 @@ import { Pagination } from '@/components/ui/Pagination';
 import { Button } from '@/components/ui/Button';
 import { useAuthContext } from '@/context/AuthContext';
 import { isMelonPlatformUser } from '@/lib/melon-admin';
-import { useJobIssueList, useIssueCounts } from '@/hooks/useJobIssues';
+import { useJobIssueList, useIssueCounts, notifyIssuesChanged } from '@/hooks/useJobIssues';
+import { markClosedIssuesRead } from '@/lib/api/job-issues';
 import {
   JobIssue,
   JobIssueStatus,
@@ -107,20 +109,22 @@ function formatRightSide(issue: JobIssue) {
 export default function MessagesPage() {
   const { user, organization, isTrial } = useAuthContext();
   const isMelon = isMelonPlatformUser(user, organization);
-  const { open } = useIssueCounts({ skip: isTrial });
+  const { open, unreadClosed } = useIssueCounts({ skip: isTrial });
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const [statusFilter, setStatusFilter] = useState<TabStatus>('OPEN');
+  // The tab lives in the URL (?status=RESOLVED, ?status=all) so the bell and
+  // the issue metrics can deep-link to it, even when already on this page.
+  const param = searchParams.get('status');
+  const statusFilter: TabStatus =
+    param === 'all' ? '' : param && TABS.some((tab) => tab.id === param) ? (param as TabStatus) : 'OPEN';
   const [page, setPage] = useState(1);
-
-  // Deep links from the issue metrics: /messages?status=RESOLVED, ?status=all
-  useEffect(() => {
-    const param = new URLSearchParams(window.location.search).get('status');
-    if (param === 'all') {
-      setStatusFilter('');
-    } else if (param && TABS.some((tab) => tab.id === param)) {
-      setStatusFilter(param as TabStatus);
-    }
-  }, []);
+  const [pageFor, setPageFor] = useState(statusFilter);
+  if (pageFor !== statusFilter) {
+    setPageFor(statusFilter);
+    setPage(1);
+  }
+  const [markingRead, setMarkingRead] = useState(false);
 
   const { data, loading, error, refetch } = useJobIssueList({
     status: statusFilter || undefined,
@@ -129,8 +133,18 @@ export default function MessagesPage() {
   });
 
   const handleTabChange = (newStatus: TabStatus) => {
-    setStatusFilter(newStatus);
-    setPage(1);
+    router.replace(newStatus === 'OPEN' ? '/messages' : `/messages?status=${newStatus || 'all'}`, { scroll: false });
+  };
+
+  const markClosedRead = async () => {
+    setMarkingRead(true);
+    try {
+      await markClosedIssuesRead();
+      notifyIssuesChanged();
+      await refetch();
+    } finally {
+      setMarkingRead(false);
+    }
   };
 
   const totalPages = data ? Math.ceil(data.total / 20) : 0;
@@ -140,6 +154,13 @@ export default function MessagesPage() {
       <PageHeader
         title="Messages"
         description="Problems field agents reported on your verification requests. Fix the request, reply to the agent, then mark it as fixed."
+        actions={
+          unreadClosed > 0 ? (
+            <Button variant="secondary" size="sm" onClick={markClosedRead} disabled={markingRead}>
+              {markingRead ? 'Marking…' : `Mark ${unreadClosed} closed update${unreadClosed === 1 ? '' : 's'} as read`}
+            </Button>
+          ) : undefined
+        }
       />
 
       <div className="flex flex-wrap items-center gap-1.5">
@@ -153,8 +174,8 @@ export default function MessagesPage() {
               className={cn(
                 'inline-flex items-center px-3.5 py-1.5 text-xs font-semibold rounded-full border transition-all cursor-pointer',
                 isActive
-                  ? 'bg-gray-900 border-gray-900 text-white shadow-xs'
-                  : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
+                  ? 'bg-gray-900 border-gray-900 text-gray-50 shadow-xs'
+                  : 'bg-surface border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
               )}
             >
               <span>{tab.label}</span>
@@ -174,7 +195,7 @@ export default function MessagesPage() {
       </div>
 
       {loading ? (
-        <div className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100 shadow-sm">
+        <div className="bg-surface rounded-xl border border-gray-200 divide-y divide-gray-100 shadow-sm">
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="animate-pulse p-4 sm:p-5 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 flex-1">
@@ -189,19 +210,30 @@ export default function MessagesPage() {
           ))}
         </div>
       ) : error ? (
-        <div className="text-center py-12 bg-white rounded-xl border border-gray-200 p-8">
-          <p className="text-sm text-gray-700 mb-4">Couldn't load messages.</p>
+        <div className="text-center py-12 bg-surface rounded-xl border border-gray-200 p-8">
+          <p className="text-sm text-gray-700 mb-4">Couldn&apos;t load messages.</p>
           <Button variant="secondary" size="sm" onClick={() => refetch()}>
             Try again
           </Button>
         </div>
       ) : !data || data.items.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
+        <div className="bg-surface rounded-xl border border-gray-200 p-8 shadow-sm">
           {statusFilter === 'OPEN' ? (
             <EmptyState
               icon={<MessageSquare className="w-8 h-8 text-gray-400" />}
               title="Nothing needs your attention"
-              description="When a field agent can't complete a verification, their report shows up here."
+              description={
+                unreadClosed > 0
+                  ? `You have ${unreadClosed} unread update${unreadClosed === 1 ? '' : 's'} on issues that are already fixed or closed. Nothing to do; they're there if you want to look.`
+                  : "When a field agent can't complete a verification, their report shows up here."
+              }
+              action={
+                unreadClosed > 0 ? (
+                  <Button variant="secondary" size="sm" onClick={() => handleTabChange('')}>
+                    View updates
+                  </Button>
+                ) : undefined
+              }
             />
           ) : (
             <EmptyState
@@ -213,7 +245,7 @@ export default function MessagesPage() {
         </div>
       ) : (
         <>
-          <div className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100 shadow-sm overflow-hidden">
+          <div className="bg-surface rounded-xl border border-gray-200 divide-y divide-gray-100 shadow-sm overflow-hidden">
             {data.items.map((issue) => (
               <Link
                 key={issue.id}
@@ -224,7 +256,13 @@ export default function MessagesPage() {
                   <div className="flex items-start gap-3 min-w-0 flex-1">
                     <div className="pt-1.5 shrink-0">
                       {issue.unread ? (
-                        <span className="block w-2 h-2 rounded-full bg-red-500" />
+                        <span
+                          className={cn(
+                            'block w-2 h-2 rounded-full',
+                            issue.status === 'OPEN' ? 'bg-red-500' : 'bg-gray-400'
+                          )}
+                          title={issue.status === 'OPEN' ? 'Unread, needs action' : 'Unread update'}
+                        />
                       ) : (
                         <span className="block w-2 h-2" />
                       )}

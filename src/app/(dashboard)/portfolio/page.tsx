@@ -55,7 +55,7 @@ function PortfolioContent() {
   if (loading && !projects.length) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-8 w-8 animate-spin text-[#5B94E5]" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -68,7 +68,7 @@ function PortfolioContent() {
           <p className="text-sm text-gray-600 mb-4">{error}</p>
           <button 
             onClick={refetch}
-            className="px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+            className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
           >
             Try Again
           </button>
@@ -82,21 +82,17 @@ function PortfolioContent() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Portfolio</h1>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">Portfolio</h1>
           <p className="text-sm text-gray-600 mt-1">
             Manage and analyze your project portfolio
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
-            <Download className="w-4 h-4" />
-            Export
-          </button>
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <Link
             href="/portfolio/create"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
           >
             <Plus className="w-4 h-4" />
             New Project
@@ -121,7 +117,7 @@ function PortfolioContent() {
           
           {loading ? (
             <div className="flex items-center justify-center min-h-[200px]">
-              <Loader2 className="h-6 w-6 animate-spin text-[#5B94E5]" />
+              <Loader2 className="h-6 w-6 animate-spin text-primary" />
             </div>
           ) : projects.length > 0 ? (
             <ProjectsList 
@@ -130,7 +126,7 @@ function PortfolioContent() {
               onRefetch={refetch}
             />
           ) : (
-            <div className="bg-white rounded-lg border border-gray-200 p-12">
+            <div className="bg-surface rounded-lg border border-gray-200 p-12">
               <div className="text-center">
                 <h3 className="text-base font-medium text-gray-900 mb-2">
                   No projects found
@@ -140,7 +136,7 @@ function PortfolioContent() {
                 </p>
                 <button
                   onClick={() => setFilters({ search: '', status: '', sector: '', region: '' })}
-                  className="text-sm font-medium text-[#5B94E5] hover:text-[#4A7BC8] transition-colors"
+                  className="text-sm font-medium text-primary hover:text-primary-hover transition-colors"
                 >
                   Clear filters
                 </button>
@@ -171,7 +167,7 @@ function PortfolioLoading() {
       {/* Stats Cards Skeleton */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="bg-white rounded-lg border border-gray-200 p-6">
+          <div key={i} className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="flex items-start justify-between mb-4">
               <div className="h-4 w-24 bg-gray-200 rounded animate-pulse"></div>
               <div className="w-5 h-5 bg-gray-200 rounded animate-pulse"></div>
@@ -183,7 +179,7 @@ function PortfolioLoading() {
       </div>
 
       <div className="flex items-center justify-center min-h-[200px]">
-        <Loader2 className="h-8 w-8 animate-spin text-[#5B94E5]" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     </div>
   );

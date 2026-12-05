@@ -20,7 +20,7 @@ const EMPTY = {
 };
 
 const inputClass =
-  'w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#5B94E5] focus:border-transparent outline-none';
+  'w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none';
 
 /**
  * Onboards an organization onto the full Melon platform. This replaces public
@@ -140,7 +140,7 @@ export default function OnboardOrganizationTab() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white rounded-lg text-sm font-medium hover:bg-[#4A83D4] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {isSubmitting ? 'Onboarding…' : 'Onboard and send invitation'}

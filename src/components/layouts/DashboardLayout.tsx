@@ -20,7 +20,7 @@ import {
   Search,
   Bell,
   Menu,
-  Bot,
+  X,
   Shield,
   MessageSquare
 } from "lucide-react";
@@ -33,6 +33,31 @@ const TRIAL_ALLOWED_PREFIXES = ['/reports', '/upgrade', '/preferences'];
 const isTrialAllowedPath = (path: string) =>
   TRIAL_ALLOWED_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 
+const isWithin = (path: string, prefix: string) =>
+  path === prefix || path.startsWith(`${prefix}/`);
+
+// Header title per section; nested pages (e.g. /kyc/123) keep their section's name
+const PAGE_TITLES: Array<[string, string]> = [
+  ['/overview', 'Program Impact Dashboard'],
+  ['/portfolio', 'Portfolio'],
+  ['/kyc', 'KYC Management'],
+  ['/messages', 'Messages'],
+  ['/impact-metrics', 'Impact Metrics'],
+  ['/reports', 'Reports (Surveys)'],
+  ['/visualizations', 'Visualizations'],
+  ['/dashboards', 'Dashboards'],
+  ['/map-view', 'Map View'],
+  ['/profile', 'Profile'],
+  ['/settings', 'Settings'],
+  ['/usage', 'Usage'],
+  ['/help', 'Help & Support'],
+  ['/upgrade', 'Upgrade'],
+  ['/preferences', 'Trial Preferences'],
+];
+
+const titleFor = (path: string) =>
+  PAGE_TITLES.find(([prefix]) => isWithin(path, prefix))?.[1] ?? '';
+
 interface NavItem {
   name: string;
   href: string;
@@ -40,7 +65,7 @@ interface NavItem {
   disabled?: boolean;
   comingSoon?: boolean;
   requiresUpgrade?: boolean;
-  badge?: number;
+  badge?: { count: number; tone: 'action' | 'info'; label: string };
 }
 
 export default function DashboardLayout({
@@ -64,8 +89,37 @@ export default function DashboardLayout({
   useEffect(() => {
     if (redirectTo) router.replace(redirectTo);
   }, [redirectTo, router]);
-  const { unread } = useIssueCounts({ skip: isTrial });
+  // Red = open issues waiting on the user; grey = unread updates on issues
+  // that are already fixed or closed (worth a look, nothing to do).
+  const { open: openIssues, unreadClosed } = useIssueCounts({ skip: isTrial });
+  const issueBadge =
+    openIssues > 0
+      ? { count: openIssues, tone: 'action' as const, label: `${openIssues} waiting on you` }
+      : unreadClosed > 0
+        ? { count: unreadClosed, tone: 'info' as const, label: `${unreadClosed} updates on closed issues` }
+        : undefined;
+  const messagesHref = issueBadge?.tone === 'info' ? '/messages?status=all' : '/messages';
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // Close the phone menu whenever the page changes (incl. back/forward)
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setSidebarOpen(false);
+  }
+
+  // While the phone menu is open: Escape closes it and the page behind can't scroll
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSidebarOpen(false);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [sidebarOpen]);
 
   const isMapView = pathname === '/map-view';
 
@@ -96,9 +150,9 @@ export default function DashboardLayout({
     },
     {
       name: 'Messages',
-      href: '/messages',
+      href: messagesHref,
       icon: <MessageSquare className="h-5 w-5" />,
-      badge: unread,
+      badge: issueBadge,
     },
     {
       name: 'Impact Metrics',
@@ -119,13 +173,6 @@ export default function DashboardLayout({
       name: 'Map View',
       href: '/map-view',
       icon: <MapIcon className="h-5 w-5" />,
-    },
-    {
-      name: 'AI Reporting',
-      href: '/ai-reporting',
-      icon: <Bot className="h-5 w-5" />,
-      disabled: true,
-      comingSoon: true,
     },
   ];
 
@@ -213,7 +260,7 @@ export default function DashboardLayout({
   };
 
   const NavigationItem = ({ item, isMobile = false }: { item: NavItem; isMobile?: boolean }) => {
-    const isActive = pathname === item.href;
+    const isActive = isWithin(pathname, item.href.split('?')[0]);
     const baseClasses = cn(
       'group flex items-center px-4 py-3 rounded-lg transition-colors relative',
       isMobile ? 'text-base font-medium' : 'text-sm font-medium'
@@ -276,6 +323,7 @@ export default function DashboardLayout({
             ? 'bg-[var(--color-primary-light)] text-[var(--color-primary)] font-bold'
             : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
         )}
+        aria-current={isActive ? 'page' : undefined}
         onClick={() => isMobile && setSidebarOpen(false)}
       >
         <span
@@ -289,84 +337,83 @@ export default function DashboardLayout({
           {item.icon}
         </span>
         <span>{item.name}</span>
-        {typeof item.badge === 'number' && item.badge > 0 && (
+        {item.badge && (
           <span
-            className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-red-500 text-white text-[11px] font-semibold flex items-center justify-center"
-            aria-label={`${item.badge} unread`}
+            className={cn(
+              'ml-auto min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-semibold flex items-center justify-center',
+              item.badge.tone === 'action' ? 'bg-red-500 text-white' : 'bg-gray-200 text-gray-700'
+            )}
+            aria-label={item.badge.label}
+            title={item.badge.label}
           >
-            {item.badge > 99 ? '99+' : item.badge}
+            {item.badge.count > 99 ? '99+' : item.badge.count}
           </span>
         )}
       </Link>
     );
   };
   
+  const openSearch = () =>
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
+
   return (
-    <div className="h-screen flex overflow-hidden bg-gray-50">
+    <div className="h-dvh flex overflow-hidden bg-gray-50 dark:bg-background">
+      {/* Phone / tablet menu */}
       {sidebarOpen && (
-        <div 
-          className="fixed inset-0 z-40 flex md:hidden"
-          onClick={() => setSidebarOpen(false)}
+        <div
+          className="fixed inset-0 z-40 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Main menu"
         >
-          <div className="fixed inset-0 bg-gray-600 bg-opacity-75" />
-          
-          <div className="relative flex-1 flex flex-col max-w-xs w-full bg-white">
-            <div className="absolute top-0 right-0 -mr-12 pt-2">
+          <div
+            className="fixed inset-0 bg-gray-900/60 dark:bg-black/70"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+
+          <div className="relative flex-1 flex flex-col max-w-[18rem] w-full bg-surface shadow-xl">
+            <div className="flex items-center justify-between h-16 px-4 border-b border-gray-200 flex-shrink-0">
+              <SidebarLogo />
               <button
                 type="button"
-                className="ml-1 flex items-center justify-center h-10 w-10 rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+                className="h-10 w-10 inline-flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900"
                 onClick={() => setSidebarOpen(false)}
               >
-                <span className="sr-only">Close sidebar</span>
-                <svg 
-                  className="h-6 w-6 text-white" 
-                  xmlns="http://www.w3.org/2000/svg" 
-                  fill="none" 
-                  viewBox="0 0 24 24" 
-                  stroke="currentColor" 
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <span className="sr-only">Close menu</span>
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            
-            <div className="flex-1 h-0 pt-6 pb-4 overflow-y-auto">
-              <div className="flex-shrink-0 flex items-center px-6">
-                <SidebarLogo />
-              </div>
-              <nav className="mt-8 px-6 space-y-2">
-                {navigation.map((item) => (
-                  <NavigationItem key={item.name} item={item} isMobile={true} />
-                ))}
-              </nav>
-            </div>
-            
-            <div className="flex-shrink-0 flex border-t border-gray-200 p-4">
+
+            <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+              {navigation.map((item) => (
+                <NavigationItem key={item.name} item={item} isMobile={true} />
+              ))}
+            </nav>
+
+            <div className="flex-shrink-0 flex border-t border-gray-200 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <UserProfile isMobile={true} />
             </div>
-          </div>
-          
-          <div className="flex-shrink-0 w-14" aria-hidden="true">
           </div>
         </div>
       )}
 
-      <div className="hidden md:flex md:flex-shrink-0">
+      {/* Desktop sidebar */}
+      <div className="hidden lg:flex lg:flex-shrink-0">
         <div className="flex flex-col w-64">
-          <div className="flex flex-col h-0 flex-1 border-r border-gray-200 bg-white">
+          <div className="flex flex-col h-0 flex-1 border-r border-gray-200 bg-surface">
             <div className="flex-1 flex flex-col pt-6 pb-4 overflow-y-auto">
               <div className="flex items-center flex-shrink-0 px-6 mb-4">
                 <SidebarLogo />
               </div>
-              <nav className="mt-4 flex-1 px-4 bg-white space-y-2">
+              <nav className="mt-4 flex-1 px-4 space-y-1">
                 {navigation.map((item) => (
                   <NavigationItem key={item.name} item={item} />
                 ))}
               </nav>
             </div>
             <div className="flex-shrink-0 flex border-t border-gray-200 p-4">
-              <div className="flex-shrink-0 w-full">
+              <div className="flex-shrink-0 w-full min-w-0">
                 <UserProfile />
               </div>
             </div>
@@ -376,98 +423,94 @@ export default function DashboardLayout({
 
       {/* Main content */}
       <div className="flex flex-col w-0 flex-1 overflow-hidden">
-        <header className="bg-white border-b border-gray-200">
-          <div className="px-4 sm:px-6 md:px-8 flex items-center justify-between h-16">
-            <div className="flex-1 flex">
-              <div className="md:hidden">
-                <button
-                  type="button"
-                  className="h-12 w-12 inline-flex items-center justify-center text-gray-500 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
-                  onClick={() => setSidebarOpen(true)}
-                >
-                  <span className="sr-only">Open sidebar</span>
-                  <Menu className="h-6 w-6" />
-                </button>
-              </div>
-              <h1 className="text-[20px] font-medium text-gray-900">
-                {pathname === '/overview' && 'Program Impact Dashboard'}
-                {pathname === '/reports' && 'Reports (Surveys)'}
-                {pathname === '/visualizations' && 'Visualizations'}
-                {pathname === '/dashboards' && 'Dashboards'}
-                {pathname === '/impact-metrics' && 'Impact Metrics'}
-                {pathname === '/portfolio' && 'Portfolio'}
-                {pathname === '/map-view' && 'Map View'}
-                {pathname === '/profile' && 'Profile'}
-                {pathname === '/settings' && 'Settings'}
-                {pathname === '/kyc' && 'KYC Management'}
-                {pathname === '/messages' && 'Messages'}
+        <header className="bg-surface border-b border-gray-200 flex-shrink-0">
+          <div className="px-2 sm:px-6 lg:px-8 flex items-center justify-between gap-2 h-14 sm:h-16">
+            <div className="flex-1 flex items-center min-w-0">
+              <button
+                type="button"
+                className="lg:hidden h-11 w-11 -ml-1 mr-1 flex-shrink-0 inline-flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                onClick={() => setSidebarOpen(true)}
+                aria-expanded={sidebarOpen}
+              >
+                <span className="sr-only">Open menu</span>
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              </button>
+              <h1 className="text-base sm:text-[20px] font-medium text-gray-900 truncate">
+                {titleFor(pathname)}
               </h1>
             </div>
 
-            <div className="flex items-center space-x-4">
-              <div className="relative w-64">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Search className="h-5 w-5 text-gray-400" />
-                </div>
-                <button
-                  type="button"
-                  onClick={() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
-                  className="block w-full pl-10 pr-16 py-2 border text-gray-400 border-gray-300 rounded-lg leading-5 bg-white text-left text-sm cursor-pointer hover:border-gray-400 transition-colors"
-                >
-                  Search...
-                </button>
-                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                  <kbd className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium text-gray-400 bg-gray-100 border border-gray-200 rounded">
-                    ⌘K
-                  </kbd>
-                </div>
-              </div>
+            <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
+              {/* Full search field from tablet up; icon button on phones */}
+              <button
+                type="button"
+                onClick={openSearch}
+                className="hidden md:flex relative w-56 lg:w-64 items-center pl-10 pr-14 py-2 border text-gray-400 border-gray-300 rounded-lg bg-surface text-left text-sm cursor-pointer hover:border-gray-400 transition-colors"
+              >
+                <Search className="absolute left-3 h-5 w-5 text-gray-400" aria-hidden="true" />
+                Search...
+                <kbd className="absolute right-3 inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium text-gray-400 bg-gray-100 border border-gray-200 rounded">
+                  ⌘K
+                </kbd>
+              </button>
+              <button
+                type="button"
+                onClick={openSearch}
+                className="md:hidden h-11 w-11 inline-flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+              >
+                <span className="sr-only">Search</span>
+                <Search className="h-5 w-5" aria-hidden="true" />
+              </button>
               <SearchModal />
 
-              <div className="relative">
-                <Link
-                  href="/messages"
-                  className="cursor-pointer p-1 rounded-full text-gray-500 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 block"
-                >
-                  <span className="sr-only">
-                    {unread === 0 ? 'Messages' : `${unread} unread messages`}
-                  </span>
-                  <Bell className="h-6 w-6" />
-                  {unread > 0 && (
-                    <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
-                  )}
-                </Link>
-              </div>
+              <Link
+                href={messagesHref}
+                title={issueBadge?.label ?? 'Messages'}
+                className="relative h-11 w-11 inline-flex items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+              >
+                <span className="sr-only">{issueBadge ? `Messages: ${issueBadge.label}` : 'Messages'}</span>
+                <Bell className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                {issueBadge && (
+                  <span
+                    className={cn(
+                      'absolute top-2 right-2 block h-2 w-2 rounded-full ring-2 ring-surface',
+                      issueBadge.tone === 'action' ? 'bg-red-500' : 'bg-gray-400'
+                    )}
+                  ></span>
+                )}
+              </Link>
 
-              <ProfileDropdown />
+              <div className="pl-1">
+                <ProfileDropdown />
+              </div>
             </div>
           </div>
-        </header>  
-        
+        </header>
+
         {isTrial && (
-          <div className="bg-blue-50 border-b border-blue-200 px-4 py-3 shrink-0">
-            <div className="flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+          <div className="bg-blue-50 border-b border-blue-200 px-4 py-2.5 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 max-w-7xl mx-auto sm:px-2 lg:px-4">
               <p className="text-sm text-blue-800">
                 <strong>Trial Account:</strong> Upgrade to unlock Portfolio, KYC, Impact Metrics, and more.
               </p>
-              <Link href="/upgrade" className="text-sm font-medium text-blue-600 hover:text-blue-800 underline">
+              <Link href="/upgrade" className="text-sm font-medium text-blue-600 hover:text-blue-800 underline whitespace-nowrap">
                 Upgrade Now &rarr;
               </Link>
             </div>
           </div>
         )}
-        
+
         <main className={cn(
           "flex-1 relative z-0 focus:outline-none",
-          isMapView ? "overflow-hidden" : "overflow-y-auto"
+          isMapView ? "overflow-hidden" : "overflow-y-auto overscroll-contain"
         )}>
           {isMapView ? (
             <div className="h-full overflow-hidden">
               {children}
             </div>
           ) : (
-            <div className="py-6">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+            <div className="py-4 sm:py-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
                 {/* Temporarily disabled - focus on melon-landing trials for now */}
                 {/* {organization?.paymentStatus === PaymentStatus.SETUP_REQUIRED && (
                   <PaymentSetupBanner />

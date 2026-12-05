@@ -59,25 +59,25 @@ export const VerificationTrends: React.FC<VerificationTrendsProps> = ({ data }) 
               <stop offset="95%" stopColor="#EF4444" stopOpacity={0}/>
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid)" />
           <XAxis 
             dataKey="date" 
             tickFormatter={formatDate}
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 12, fill: '#6B7280' }}
+            tick={{ fontSize: 12, fill: 'var(--color-gray-500)' }}
             minTickGap={30}
           />
           <YAxis 
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 10, fill: '#6B7280' }}
+            tick={{ fontSize: 10, fill: 'var(--color-gray-500)' }}
             width={30}
           />
           <Tooltip 
             labelFormatter={formatDate}
             contentStyle={{ 
-              backgroundColor: '#FFF', 
+              backgroundColor: 'var(--chart-tooltip-bg)', 
               border: 'none', 
               borderRadius: '8px',
               boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'

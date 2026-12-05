@@ -87,7 +87,7 @@ export default function EditMetricPage() {
             <div className="h-8 bg-gray-200 rounded w-48 mb-2"></div>
             <div className="h-4 bg-gray-200 rounded w-64 mb-8"></div>
             
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <div className="bg-surface rounded-lg border border-gray-200 p-6">
               <div className="space-y-6">
                 {[...Array(8)].map((_, i) => (
                   <div key={i}>
@@ -125,7 +125,7 @@ export default function EditMetricPage() {
         </div>
 
         {/* Form */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Metric Label & Unit */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -138,7 +138,7 @@ export default function EditMetricPage() {
                   placeholder="e.g., Households Reached"
                   value={formData.label}
                   onChange={(e) => handleInputChange('label', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-text"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-text"
                   required
                 />
               </div>
@@ -151,7 +151,7 @@ export default function EditMetricPage() {
                   placeholder="e.g., households, students"
                   value={formData.unit}
                   onChange={(e) => handleInputChange('unit', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-text"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-text"
                   required
                 />
               </div>
@@ -167,7 +167,7 @@ export default function EditMetricPage() {
                 value={formData.description}
                 onChange={(e) => handleInputChange('description', e.target.value)}
                 rows={3}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors resize-none cursor-text"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors resize-none cursor-text"
               />
             </div>
 
@@ -182,7 +182,7 @@ export default function EditMetricPage() {
                   placeholder="1000"
                   value={formData.targetValue}
                   onChange={(e) => handleInputChange('targetValue', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-text"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-text"
                   required
                 />
               </div>
@@ -197,7 +197,7 @@ export default function EditMetricPage() {
                   max="100"
                   value={formData.weight}
                   onChange={(e) => handleInputChange('weight', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-text"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-text"
                   required
                 />
               </div>
@@ -209,7 +209,7 @@ export default function EditMetricPage() {
                   <select
                     value={formData.sector}
                     onChange={(e) => handleInputChange('sector', e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] bg-white appearance-none transition-colors cursor-pointer"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-surface appearance-none transition-colors cursor-pointer"
                     required
                   >
                     <option value="">Select sector</option>
@@ -235,7 +235,7 @@ export default function EditMetricPage() {
                     type="date"
                     value={formData.startDate}
                     onChange={(e) => handleInputChange('startDate', e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-pointer"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-pointer"
                     required
                   />
                   <Calendar className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
@@ -250,7 +250,7 @@ export default function EditMetricPage() {
                     type="date"
                     value={formData.endDate}
                     onChange={(e) => handleInputChange('endDate', e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors cursor-pointer"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors cursor-pointer"
                     required
                   />
                   <Calendar className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
@@ -267,7 +267,7 @@ export default function EditMetricPage() {
                 <select
                   value={formData.reportQuestion}
                   onChange={(e) => handleInputChange('reportQuestion', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] bg-white appearance-none transition-colors cursor-pointer"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-surface appearance-none transition-colors cursor-pointer"
                 >
                   <option value="">Select a report question to auto-populate data</option>
                   {reportQuestions.map(question => (
@@ -287,14 +287,14 @@ export default function EditMetricPage() {
             <div className="flex items-center justify-end gap-3 pt-6 border-t border-gray-200">
               <Link
                 href={`/impact-metrics/${params.id}`}
-                className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
+                className="px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
               >
                 Cancel
               </Link>
               <button
                 type="submit"
                 disabled={!isFormValid || isSubmitting}
-                className="px-6 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="px-6 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 {isSubmitting ? 'Updating...' : 'Update Metric'}
               </button>

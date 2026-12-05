@@ -11,7 +11,6 @@ import {
   FileText,
   BarChart3,
   MapIcon,
-  Bot,
   User,
   Settings,
   Bell,
@@ -120,7 +119,7 @@ const SEARCH_ITEMS: SearchItem[] = [
     id: 'notifications',
     name: 'Notifications',
     description: 'Notification preferences',
-    href: '/settings/notifications',
+    href: '/settings?tab=notifications',
     icon: <Bell className="w-4 h-4" />,
     category: 'Settings',
     keywords: ['notifications', 'alerts', 'emails'],
@@ -138,19 +137,19 @@ const SEARCH_ITEMS: SearchItem[] = [
     id: 'privacy',
     name: 'Privacy & Security',
     description: 'Security settings',
-    href: '/settings/privacy',
+    href: '/settings?tab=privacy',
     icon: <Lock className="w-4 h-4" />,
     category: 'Settings',
     keywords: ['privacy', 'security', 'password'],
   },
   {
-    id: 'billing',
-    name: 'Billing',
-    description: 'Subscription and billing',
-    href: '/billing',
+    id: 'usage',
+    name: 'Usage',
+    description: 'Monthly usage history',
+    href: '/usage',
     icon: <FileText className="w-4 h-4" />,
     category: 'Settings',
-    keywords: ['billing', 'subscription', 'payment', 'plan', 'pricing'],
+    keywords: ['usage', 'billing', 'subscription', 'invoice', 'requests', 'api calls'],
   },
 
   // Quick Actions
@@ -291,7 +290,7 @@ export function SearchModal() {
     <div className="fixed inset-0 z-50 overflow-y-auto">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-gray-900/40 dark:bg-black/60 transition-opacity"
         onClick={() => setIsOpen(false)}
       />
 
@@ -301,7 +300,7 @@ export function SearchModal() {
         onClick={() => setIsOpen(false)}
       >
         <div 
-          className="relative w-full max-w-lg bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden"
+          className="relative w-full max-w-lg bg-surface rounded-xl shadow-2xl border border-gray-200 overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Search Input */}

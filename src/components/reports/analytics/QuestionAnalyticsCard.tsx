@@ -23,7 +23,7 @@ export default function QuestionAnalyticsCard({
 }: QuestionAnalyticsCardProps) {
   if (loading) {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="h-6 w-64 bg-gray-200 rounded animate-pulse mb-2"></div>
         <div className="h-4 w-32 bg-gray-200 rounded animate-pulse mb-6"></div>
         <div className="h-64 bg-gray-200 rounded animate-pulse"></div>
@@ -73,7 +73,7 @@ export default function QuestionAnalyticsCard({
                 </span>
                 <div className="flex items-center gap-4 flex-shrink-0">
                   <span className="text-sm text-gray-600 font-medium">{option.count} {option.count === 1 ? 'response' : 'responses'}</span>
-                  <span className="text-sm font-bold text-[#5B94E5] min-w-[50px] text-right">
+                  <span className="text-sm font-bold text-primary min-w-[50px] text-right">
                     {option.percentage.toFixed(1)}%
                   </span>
                 </div>
@@ -144,7 +144,7 @@ export default function QuestionAnalyticsCard({
                 {stats.commonKeywords.slice(0, 10).map((keyword, index) => (
                   <div
                     key={index}
-                    className="px-3 py-1 bg-[#5B94E5] text-white rounded-full text-sm"
+                    className="px-3 py-1 bg-primary text-white rounded-full text-sm"
                   >
                     {keyword.word} ({keyword.count})
                   </div>
@@ -207,7 +207,7 @@ export default function QuestionAnalyticsCard({
   };
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
+    <div className="bg-surface rounded-lg border border-gray-200 p-6">
       <div className="mb-6">
         <h3 className="text-lg font-semibold text-gray-900 mb-1">
           {analytics.questionTitle}

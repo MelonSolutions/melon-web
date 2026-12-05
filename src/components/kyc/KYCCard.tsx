@@ -203,7 +203,7 @@ export function KYCCard({ user, view, onRefetch, selectable, isSelected, onToggl
           </div>
         )}
         <Link href={`/kyc/${userId}`}>
-          <div className={`bg-white rounded-lg border ${isSelected ? 'border-primary ring-1 ring-primary bg-primary/5 shadow-md' : 'border-gray-200'} p-6 hover:shadow-md hover:border-gray-300 transition-all cursor-pointer group relative`}>
+          <div className={`bg-surface rounded-lg border ${isSelected ? 'border-primary ring-1 ring-primary bg-primary/5 shadow-md' : 'border-gray-200'} p-6 hover:shadow-md hover:border-gray-300 transition-all cursor-pointer group relative`}>
             <div className="flex items-start justify-between mb-4">
               <div className="flex-1 min-w-0 pr-12">
                 <h3 className="text-base font-semibold text-gray-900 truncate group-hover:text-primary transition-colors">
@@ -251,7 +251,7 @@ export function KYCCard({ user, view, onRefetch, selectable, isSelected, onToggl
                     setShowDropdown(false);
                   }}
                 />
-                <div className="absolute right-6 top-12 w-48 bg-white rounded-lg border border-gray-200 shadow-lg z-20">
+                <div className="absolute right-6 top-12 w-48 bg-surface rounded-lg border border-gray-200 shadow-lg z-20">
                   <div className="py-1">
                     <button
                       onClick={(e) => {
@@ -559,7 +559,7 @@ export function KYCCard({ user, view, onRefetch, selectable, isSelected, onToggl
               {showDropdown && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setShowDropdown(false)} />
-                  <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-lg border border-gray-200 shadow-lg z-20">
+                  <div className="absolute right-0 top-full mt-1 w-48 bg-surface rounded-lg border border-gray-200 shadow-lg z-20">
                     <div className="py-1">
                       <button
                         onClick={() => {
@@ -725,7 +725,7 @@ export function KYCCard({ user, view, onRefetch, selectable, isSelected, onToggl
             {showDropdown && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setShowDropdown(false)} />
-                <div className={`absolute right-0 w-48 bg-white rounded-lg border border-gray-200 shadow-lg z-50 ${openUpward ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
+                <div className={`absolute right-0 w-48 bg-surface rounded-lg border border-gray-200 shadow-lg z-50 ${openUpward ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
                   <div className="py-1">
                     <button
                       onClick={() => {

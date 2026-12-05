@@ -121,12 +121,12 @@ export function ReportConnectionModal({ isOpen, onClose, onConnect }: ReportConn
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div 
-        className="fixed inset-0 bg-black/20 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-gray-900/40 dark:bg-black/60 transition-opacity"
         onClick={handleClose}
       />
       
       <div className="flex min-h-full items-center justify-center p-4">
-        <div className="relative bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-auto">
+        <div className="relative bg-surface rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-auto">
           <div className="flex items-center justify-between p-6 border-b border-gray-200">
             <div>
               <h3 className="text-lg font-medium text-gray-900">Connect Survey Data</h3>
@@ -292,7 +292,7 @@ export function ReportConnectionModal({ isOpen, onClose, onConnect }: ReportConn
                         {reportFields.fields.map((field: any, index: number) => (
                           <label 
                             key={field.name || `field-${index}`} 
-                            className="flex items-center gap-3 p-3 bg-white rounded border hover:border-blue-300 cursor-pointer"
+                            className="flex items-center gap-3 p-3 bg-surface rounded border hover:border-blue-300 cursor-pointer"
                           >
                             <input
                               type="checkbox"
@@ -341,7 +341,7 @@ export function ReportConnectionModal({ isOpen, onClose, onConnect }: ReportConn
                 <button
                   onClick={() => setStep('select')}
                   disabled={isConnecting}
-                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
                 >
                   Back
                 </button>
@@ -350,7 +350,7 @@ export function ReportConnectionModal({ isOpen, onClose, onConnect }: ReportConn
               <button
                 onClick={handleClose}
                 disabled={isConnecting}
-                className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+                className="px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
               >
                 Cancel
               </button>

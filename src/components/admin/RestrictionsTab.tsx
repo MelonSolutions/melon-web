@@ -140,7 +140,7 @@ export default function RestrictionsTab() {
     return (
       <div className="flex items-center justify-center py-12">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[#5B94E5] border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="text-gray-600 mt-4">Loading organizations...</p>
         </div>
       </div>
@@ -179,7 +179,7 @@ export default function RestrictionsTab() {
             placeholder="Search organizations by name..."
             value={searchTerm}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-transparent"
+            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
           />
         </div>
         <button
@@ -202,7 +202,7 @@ export default function RestrictionsTab() {
           </p>
         </div>
       ) : (
-        <div className="border border-gray-200 rounded-lg overflow-hidden">
+        <div className="border border-gray-200 rounded-lg overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
@@ -229,7 +229,7 @@ export default function RestrictionsTab() {
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-surface divide-y divide-gray-200">
               {organizations.map((org) => {
                 const restrictedCount = getRestrictedFeaturesCount(org.id);
 
@@ -272,12 +272,12 @@ export default function RestrictionsTab() {
                     <td className="px-6 py-4">
                       <button
                         onClick={() => handleToggleWhiteLabel(org.id, !!org.isWhiteLabel)}
-                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#5B94E5] focus:ring-offset-2 ${
+                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
                           org.isWhiteLabel ? 'bg-green-500' : 'bg-gray-200'
                         }`}
                       >
                         <span
-                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                          className={`inline-block h-4 w-4 transform rounded-full bg-surface transition-transform ${
                             org.isWhiteLabel ? 'translate-x-6' : 'translate-x-1'
                           }`}
                         />
@@ -286,7 +286,7 @@ export default function RestrictionsTab() {
                     <td className="px-6 py-4 text-right">
                       <button
                         onClick={() => handleEditRestrictions(org.id)}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-[#5B94E5] hover:bg-blue-50 rounded-lg transition-colors"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-primary hover:bg-blue-50 rounded-lg transition-colors"
                       >
                         <Settings className="w-4 h-4" />
                         Manage

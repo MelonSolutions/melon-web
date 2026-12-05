@@ -163,13 +163,13 @@ const handleShare = async () => {
   // Grid View
   if (view === 'grid') {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 hover:shadow-md transition-shadow relative flex flex-col h-full cursor-pointer group">
+      <div className="bg-surface rounded-lg border border-gray-200 hover:shadow-md transition-shadow relative flex flex-col h-full cursor-pointer group">
         <Link href={`/reports/${reportId}`} className="flex flex-col h-full">
           {/* Header */}
           <div className="p-6 pb-4 flex-1">
             <div className="flex items-start justify-between mb-3">
               <div className="flex-1 min-w-0">
-                <h3 className="text-lg font-medium text-gray-900 truncate group-hover:text-[#5B94E5] transition-colors">
+                <h3 className="text-lg font-medium text-gray-900 truncate group-hover:text-primary transition-colors">
                   {report.title}
                 </h3>
                 {report.description && (
@@ -197,7 +197,7 @@ const handleShare = async () => {
                 </button>
 
                 {showDropdown && (
-                  <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-lg border border-gray-200 shadow-lg z-20">
+                  <div className="absolute right-0 top-full mt-1 w-48 bg-surface rounded-lg border border-gray-200 shadow-lg z-20">
                     <div className="py-1">
                       <button
                         onClick={(e) => handleNavigate(`/reports/${reportId}`, e)}
@@ -339,14 +339,14 @@ const handleShare = async () => {
 
   return (
     <div className="hover:bg-gray-50 transition-colors">
-      <div className="grid grid-cols-12 gap-4 px-6 py-4 items-center">
+      <div className="grid grid-cols-12 gap-x-4 gap-y-2 px-4 md:px-6 py-4 items-center">
         {/* Name */}
-        <div className="col-span-4">
+        <div className="col-span-10 md:col-span-4 min-w-0">
           <Link 
             href={`/reports/${reportId}`}
             className="block"
           >
-            <div className="font-medium text-gray-900 hover:text-[#5B94E5] transition-colors truncate">
+            <div className="font-medium text-gray-900 hover:text-primary transition-colors truncate">
               {report.title}
             </div>
             {report.description && (
@@ -358,7 +358,7 @@ const handleShare = async () => {
         </div>
 
         {/* Status */}
-        <div className="col-span-2">
+        <div className="col-span-4 md:col-span-2">
           <span className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full border ${getStatusColor(report.status)}`}>
             {report.status === 'PUBLISHED' && report.isPublic && <Globe className="w-3 h-3" />}
             {report.status === 'PUBLISHED' && !report.isPublic && <Lock className="w-3 h-3" />}
@@ -367,30 +367,32 @@ const handleShare = async () => {
         </div>
 
         {/* Category */}
-        <div className="col-span-2">
+        <div className="col-span-4 md:col-span-2 min-w-0">
           <span className={`px-2 py-1 text-xs font-medium rounded-full ${getCategoryColor(report.category)}`}>
             {report.category}
           </span>
         </div>
 
         {/* Responses */}
-        <div className="col-span-2">
+        <div className="col-span-4 md:col-span-2 text-right md:text-left">
           <span className="text-sm text-gray-900 font-medium">{report.responseCount}</span>
+          <span className="md:hidden text-sm text-gray-500"> responses</span>
         </div>
 
         {/* Updated */}
-        <div className="col-span-1">
+        <div className="hidden md:block md:col-span-1">
           <span className="text-sm text-gray-500">
             {formatDistanceToNow(new Date(report.updatedAt), { addSuffix: true })}
           </span>
         </div>
 
-        {/* Actions */}
-        <div className="col-span-1 flex justify-end">
+        {/* Actions (beside the name on phones, last column on desktop) */}
+        <div className="col-span-2 md:col-span-1 row-start-1 col-start-11 md:row-start-auto md:col-start-auto flex justify-end">
           <div className="relative">
             <button
               onClick={() => setShowDropdown(!showDropdown)}
-              className="p-1 hover:bg-gray-100 rounded transition-colors"
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              aria-label="Report actions"
               disabled={loading}
             >
               {loading ? (
@@ -401,7 +403,7 @@ const handleShare = async () => {
             </button>
 
             {showDropdown && (
-              <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-lg border border-gray-200 shadow-lg z-10">
+              <div className="absolute right-0 top-full mt-1 w-48 bg-surface rounded-lg border border-gray-200 shadow-lg z-10">
                 <div className="py-1">
                   <button
                     onClick={() => handleNavigate(`/reports/${reportId}`)}

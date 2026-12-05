@@ -91,7 +91,7 @@ export function DataSourceManager({
           </button>
           <button
             onClick={onConnectReport}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
           >
             <Database className="w-4 h-4" />
             Connect Survey
@@ -103,21 +103,21 @@ export function DataSourceManager({
 
   return (
     <>
-      <div className="bg-white rounded-lg border border-gray-200">
-        <div className="px-6 py-4 border-b border-gray-200">
-          <div className="flex items-center justify-between">
+      <div className="bg-surface rounded-lg border border-gray-200">
+        <div className="px-4 sm:px-6 py-4 border-b border-gray-200">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-lg font-medium text-gray-900">Data Sources</h3>
             <div className="flex items-center gap-2">
               <button
                 onClick={onImport}
-                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <Upload className="w-4 h-4" />
                 Import CSV
               </button>
               <button
                 onClick={onConnectReport}
-                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <Database className="w-4 h-4" />
                 Connect Survey
@@ -132,15 +132,15 @@ export function DataSourceManager({
             const isLoading = actionLoading?.includes(dataSourceId);
             
             return (
-              <div key={dataSourceId || `datasource-${index}`} className="px-6 py-4 hover:bg-gray-50">
+              <div key={dataSourceId || `datasource-${index}`} className="px-4 sm:px-6 py-4 hover:bg-gray-50">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4 flex-1">
-                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                  <div className="flex items-start sm:items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
                       <Database className="w-5 h-5 text-blue-600" />
                     </div>
                     
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-3 mb-1">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
                         <h4 className="text-base font-medium text-gray-900 truncate">
                           {dataSource.name || 'Untitled Data Source'}
                         </h4>
@@ -156,7 +156,7 @@ export function DataSourceManager({
                         </span>
                       </div>
                       
-                      <div className="flex items-center gap-6 text-sm text-gray-500">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
                         <span>{(dataSource.rowCount || 0).toLocaleString()} rows</span>
                         <span>{dataSource.columns?.length || 0} columns</span>
                         <span>Updated {formatUploadDate(dataSource.uploadedAt)}</span>
@@ -170,7 +170,7 @@ export function DataSourceManager({
                     </div>
                   </div>
 
-                  <div className="relative ml-4">
+                  <div className="relative ml-2 flex-shrink-0">
                     <button
                       onClick={() => setShowActions(showActions === dataSourceId ? null : dataSourceId)}
                       disabled={isLoading}
@@ -185,7 +185,7 @@ export function DataSourceManager({
                           className="fixed inset-0 z-10" 
                           onClick={() => setShowActions(null)}
                         />
-                        <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-20">
+                        <div className="absolute right-0 top-full mt-1 w-48 bg-surface rounded-lg shadow-lg border border-gray-200 py-1 z-20">
                           <button
                             onClick={() => handleAction('preview', dataSource)}
                             className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 w-full text-left"
@@ -234,8 +234,8 @@ export function DataSourceManager({
       </div>
 
       {previewData && (
-        <div className="fixed inset-0 bg-black/20 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-lg max-w-6xl w-full max-h-[90vh] overflow-auto">
+        <div className="fixed inset-0 bg-gray-900/40 dark:bg-black/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-surface rounded-lg max-w-6xl w-full max-h-[90vh] overflow-auto">
             <div className="flex items-center justify-between p-6 border-b border-gray-200">
               <h3 className="text-lg font-medium text-gray-900">Data Preview</h3>
               <button
@@ -258,7 +258,7 @@ export function DataSourceManager({
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
+                  <tbody className="bg-surface divide-y divide-gray-200">
                     {previewData && previewData.slice(0, 10).map((row: any, rowIndex: number) => (
                       <tr key={`row-${rowIndex}`}>
                         {Object.values(row).map((value: any, cellIndex: number) => (
@@ -280,7 +280,7 @@ export function DataSourceManager({
               
               <button
                 onClick={() => setPreviewData(null)}
-                className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                className="px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 Close
               </button>

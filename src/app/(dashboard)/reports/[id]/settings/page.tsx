@@ -17,7 +17,10 @@ import {
   FileSpreadsheet,
   Link2,
   X,
-  EyeOff
+  EyeOff,
+  Settings,
+  MessageSquare,
+  AlertTriangle
 } from 'lucide-react';
 import Link from 'next/link';
 import { useReport } from '@/hooks/useReports';
@@ -69,10 +72,10 @@ export default function ReportSettingsPage() {
   ];
 
   const sections = [
-    { id: 'general', label: 'General', icon: '⚙️' },
-    { id: 'responses', label: 'Responses', icon: '📝' },
-    { id: 'sharing', label: 'Sharing', icon: '🔗' },
-    { id: 'danger', label: 'Advanced', icon: '⚠️' },
+    { id: 'general', label: 'General', icon: Settings },
+    { id: 'responses', label: 'Responses', icon: MessageSquare },
+    { id: 'sharing', label: 'Sharing', icon: Link2 },
+    { id: 'danger', label: 'Advanced', icon: AlertTriangle },
   ];
 
   useEffect(() => {
@@ -347,14 +350,14 @@ const handleEmailLink = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            <div className="bg-white rounded-lg border border-gray-200 p-4">
+            <div className="bg-surface rounded-lg border border-gray-200 p-4">
               <div className="space-y-3">
                 {[...Array(4)].map((_, i) => (
                   <div key={i} className="h-8 bg-gray-200 rounded animate-pulse"></div>
                 ))}
               </div>
             </div>
-            <div className="lg:col-span-3 bg-white rounded-lg border border-gray-200 p-6">
+            <div className="lg:col-span-3 bg-surface rounded-lg border border-gray-200 p-6">
               <div className="space-y-6">
                 <div className="h-6 w-32 bg-gray-200 rounded animate-pulse"></div>
                 <div className="space-y-4">
@@ -380,7 +383,7 @@ const handleEmailLink = () => {
         <div className="p-6">
           <div className="text-center py-12">
             <div className="text-gray-400 text-sm mb-2">Report not found</div>
-            <Link href="/reports" className="text-sm text-[#5B94E5] hover:text-blue-700 font-medium">
+            <Link href="/reports" className="text-sm text-primary hover:text-blue-700 font-medium">
               Back to Reports
             </Link>
           </div>
@@ -403,7 +406,7 @@ const handleEmailLink = () => {
           <button 
             onClick={handleSave}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             {loading ? 'Saving...' : 'Save Changes'}
@@ -412,7 +415,7 @@ const handleEmailLink = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Sidebar Navigation */}
-          <div className="bg-white rounded-lg border border-gray-200 p-4">
+          <div className="bg-surface rounded-lg border border-gray-200 p-4">
             <nav className="space-y-1">
               {sections.map((section) => (
                 <button
@@ -420,11 +423,11 @@ const handleEmailLink = () => {
                   onClick={() => setActiveSection(section.id)}
                   className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     activeSection === section.id
-                      ? 'bg-blue-50 text-[#5B94E5]'
+                      ? 'bg-blue-50 text-primary'
                       : 'text-gray-700 hover:bg-gray-50'
                   }`}
                 >
-                  <span>{section.icon}</span>
+                  <section.icon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                   {section.label}
                 </button>
               ))}
@@ -435,7 +438,7 @@ const handleEmailLink = () => {
           <div className="lg:col-span-3">
             {/* General Settings */}
             {activeSection === 'general' && (
-              <div className="bg-white rounded-lg border border-gray-200 p-6">
+              <div className="bg-surface rounded-lg border border-gray-200 p-6">
                 <h2 className="text-lg font-medium text-gray-900 mb-6">General Settings</h2>
                 
                 <div className="space-y-6">
@@ -447,7 +450,7 @@ const handleEmailLink = () => {
                       type="text"
                       value={formData.title}
                       onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                       placeholder="Enter report title"
                     />
                   </div>
@@ -460,7 +463,7 @@ const handleEmailLink = () => {
                       value={formData.description}
                       onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
                       rows={3}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                       placeholder="Enter report description"
                     />
                   </div>
@@ -472,7 +475,7 @@ const handleEmailLink = () => {
                     <select
                       value={formData.category}
                       onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value as ReportCategory }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                     >
                       {categories.map(category => (
                         <option key={category} value={category}>
@@ -487,7 +490,7 @@ const handleEmailLink = () => {
 
             {/* Response Settings */}
             {activeSection === 'responses' && (
-              <div className="bg-white rounded-lg border border-gray-200 p-6">
+              <div className="bg-surface rounded-lg border border-gray-200 p-6">
                 <h2 className="text-lg font-medium text-gray-900 mb-6">Response Settings</h2>
                 
                 <div className="space-y-6">
@@ -506,7 +509,7 @@ const handleEmailLink = () => {
                         onChange={(e) => setFormData(prev => ({ ...prev, allowMultipleResponses: e.target.checked }))}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5B94E5]"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
                     </label>
                   </div>
 
@@ -522,7 +525,7 @@ const handleEmailLink = () => {
                         onChange={(e) => setFormData(prev => ({ ...prev, collectEmail: e.target.checked }))}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5B94E5]"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
                     </label>
                   </div>
 
@@ -538,7 +541,7 @@ const handleEmailLink = () => {
                         onChange={(e) => setFormData(prev => ({ ...prev, isPublic: e.target.checked }))}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5B94E5]"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
                     </label>
                   </div>
                 </div>
@@ -549,7 +552,7 @@ const handleEmailLink = () => {
             {activeSection === 'sharing' && (
               <div className="space-y-6">
                 {/* Current Status */}
-                <div className="bg-white rounded-lg border border-gray-200 p-6">
+                <div className="bg-surface rounded-lg border border-gray-200 p-6">
                   <h2 className="text-lg font-medium text-gray-900 mb-6">Sharing & Access</h2>
                   
                   <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg mb-6">
@@ -593,7 +596,7 @@ const handleEmailLink = () => {
                           <button
                             onClick={handleGenerateShareLink}
                             disabled={shareLoading}
-                            className="inline-flex items-center gap-2 px-3 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50"
+                            className="inline-flex items-center gap-2 px-3 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50"
                           >
                             {shareLoading ? (
                               <Loader2 className="w-4 h-4 animate-spin" />
@@ -613,7 +616,7 @@ const handleEmailLink = () => {
                         <button
                           onClick={handleGenerateShareLink}
                           disabled={shareLoading}
-                          className="flex items-center gap-2 px-4 py-2 text-[#5B94E5] bg-blue-50 text-sm font-medium rounded-lg hover:bg-blue-100 transition-colors disabled:opacity-50"
+                          className="flex items-center gap-2 px-4 py-2 text-primary bg-blue-50 text-sm font-medium rounded-lg hover:bg-blue-100 transition-colors disabled:opacity-50"
                         >
                           <Share2 className="w-4 h-4" />
                           Generate New Link
@@ -684,7 +687,7 @@ const handleEmailLink = () => {
                       </p>
                       <Link
                         href={`/reports/${reportId}`}
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors"
                       >
                         Go to Edit & Publish
                       </Link>
@@ -693,10 +696,10 @@ const handleEmailLink = () => {
                 </div>
 
                 {/* Report Statistics */}
-                <div className="bg-white rounded-lg border border-gray-200 p-6">
+                <div className="bg-surface rounded-lg border border-gray-200 p-6">
                   <h3 className="font-medium text-gray-900 mb-4">Report Statistics</h3>
                   
-                  <div className="grid grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                     <div className="text-center">
                       <div className="text-2xl font-semibold text-gray-900">{report.responseCount}</div>
                       <div className="text-sm text-gray-500">Responses</div>
@@ -729,7 +732,7 @@ const handleEmailLink = () => {
 
             {/* Danger Zone */}
             {activeSection === 'danger' && (
-              <div className="bg-white rounded-lg border border-red-200 p-6">
+              <div className="bg-surface rounded-lg border border-red-200 p-6">
                 <h2 className="text-lg font-medium text-red-600 mb-6">Advanced Settings</h2>
                 
                 <div className="space-y-6">
@@ -798,7 +801,7 @@ const handleEmailLink = () => {
             {/* Edit Link Modal */}
             {showEditLinkModal && editTokenData && (
               <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                <div className="bg-white rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl">
+                <div className="bg-surface rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-lg font-semibold text-gray-900">Edit Link Generated</h3>
                     <button
@@ -822,7 +825,7 @@ const handleEmailLink = () => {
                   <div className="flex gap-2">
                     <button
                       onClick={copyEditLink}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7EC9] transition-colors"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
                     >
                       <Copy className="w-4 h-4" />
                       Copy Link

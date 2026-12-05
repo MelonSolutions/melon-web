@@ -46,8 +46,8 @@ export default function AuditLogDetailModal({ log, onClose }: AuditLogDetailModa
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-200 border border-gray-100">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-gray-900/60 dark:bg-black/60 animate-in fade-in duration-200">
+      <div className="bg-surface rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-200 border border-gray-100">
         {/* Header */}
         <div className="px-8 py-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
           <div className="flex items-center gap-4">
@@ -61,7 +61,7 @@ export default function AuditLogDetailModal({ log, onClose }: AuditLogDetailModa
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-white rounded-xl transition-all hover:shadow-md active:scale-90 text-gray-400 hover:text-gray-900"
+            className="p-2 hover:bg-surface rounded-xl transition-all hover:shadow-md active:scale-90 text-gray-400 hover:text-gray-900"
           >
             <X className="w-6 h-6" />
           </button>
@@ -97,7 +97,7 @@ export default function AuditLogDetailModal({ log, onClose }: AuditLogDetailModa
               <Building2 className="w-4 h-4 text-gray-400" />
               <h3 className="text-xs font-black uppercase tracking-widest text-gray-900">Organization</h3>
             </div>
-            <div className="bg-white border border-gray-200 rounded-2xl p-5 flex items-center gap-4 hover:border-primary/30 transition-colors group">
+            <div className="bg-surface border border-gray-200 rounded-2xl p-5 flex items-center gap-4 hover:border-primary/30 transition-colors group">
               <div className="w-12 h-12 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center group-hover:bg-primary/5 transition-colors">
                 <Building2 className="w-6 h-6 text-gray-400 group-hover:text-primary transition-colors" />
               </div>
@@ -115,7 +115,7 @@ export default function AuditLogDetailModal({ log, onClose }: AuditLogDetailModa
               <h3 className="text-xs font-black uppercase tracking-widest text-gray-900">Administrator Context</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-white border border-gray-200 rounded-2xl p-4 flex items-center gap-3">
+              <div className="bg-surface border border-gray-200 rounded-2xl p-4 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center">
                   <User className="w-5 h-5 text-indigo-500" />
                 </div>
@@ -149,7 +149,7 @@ export default function AuditLogDetailModal({ log, onClose }: AuditLogDetailModa
               <Info className="w-4 h-4 text-gray-400" />
               <h3 className="text-xs font-black uppercase tracking-widest text-gray-900">Change Reason</h3>
             </div>
-            <div className="bg-white rounded-2xl p-6 text-gray-900 leading-relaxed text-sm font-medium border border-gray-200 shadow-inner">
+            <div className="bg-surface rounded-2xl p-6 text-gray-900 leading-relaxed text-sm font-medium border border-gray-200 shadow-inner">
               {log.reason}
             </div>
           </div>

@@ -87,12 +87,12 @@ const NotificationDropdown = () => {
         </svg>
         
         {unreadCount > 0 && (
-          <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
+          <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-surface" />
         )}
       </button>
 
       {isOpen && (
-        <div className="origin-top-right absolute right-0 mt-2 w-80 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none z-10">
+        <div className="origin-top-right absolute right-0 mt-2 w-80 rounded-md shadow-lg bg-surface ring-1 ring-black ring-opacity-5 focus:outline-none z-10">
           <div className="py-1">
             <div className="px-4 py-2 border-b border-gray-200">
               <div className="flex justify-between items-center">

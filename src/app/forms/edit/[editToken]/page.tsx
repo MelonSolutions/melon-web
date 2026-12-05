@@ -94,7 +94,7 @@ export default function EditFormPage() {
     return (
       <PublicFormLayout>
         <div className="flex flex-col items-center justify-center py-20">
-          <div className="w-10 h-10 border-3 border-gray-200 border-t-[#5B94E5] rounded-full animate-spin mb-4" />
+          <div className="w-10 h-10 border-3 border-gray-200 border-t-primary rounded-full animate-spin mb-4" />
           <p className="text-gray-500 text-sm">Loading survey editor...</p>
         </div>
       </PublicFormLayout>
@@ -105,7 +105,7 @@ export default function EditFormPage() {
   if (error && !report) {
     return (
       <PublicFormLayout>
-        <div className="bg-white rounded-xl border border-gray-200 p-10 text-center max-w-md mx-auto">
+        <div className="bg-surface rounded-xl border border-gray-200 p-10 text-center max-w-md mx-auto">
           <div className="text-red-400 text-5xl mb-4">⚠️</div>
           <h1 className="text-xl font-semibold text-gray-900 mb-2">
             Survey Not Found
@@ -126,7 +126,7 @@ export default function EditFormPage() {
     <PublicFormLayout>
       <div className="space-y-5">
         {/* Sticky save bar */}
-        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-sm rounded-xl border border-gray-200 p-4 shadow-sm flex items-center justify-between">
+        <div className="sticky top-0 z-10 bg-surface/95 backdrop-blur-sm rounded-xl border border-gray-200 p-4 shadow-sm flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             <span className="text-sm font-medium text-gray-700">
@@ -167,7 +167,7 @@ export default function EditFormPage() {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#5B94E5] text-white text-sm font-semibold rounded-lg hover:bg-[#4A7EC9] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary-hover active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
             >
               {saving ? (
                 <>
@@ -221,7 +221,7 @@ export default function EditFormPage() {
         )}
 
         {/* Survey details card */}
-        <div className="bg-white rounded-xl border border-gray-200 border-t-4 border-t-[#5B94E5] p-6 space-y-5">
+        <div className="bg-surface rounded-xl border border-gray-200 border-t-4 border-t-primary p-6 space-y-5">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1.5">
               Survey Title <span className="text-red-500">*</span>
@@ -232,7 +232,7 @@ export default function EditFormPage() {
               onChange={(e) =>
                 setReport({ ...report, title: e.target.value })
               }
-              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder-gray-400 text-lg font-semibold focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors outline-none"
+              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg bg-surface text-gray-900 placeholder-gray-400 text-lg font-semibold focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none"
               placeholder="Enter survey title"
             />
           </div>
@@ -247,7 +247,7 @@ export default function EditFormPage() {
               onChange={(e) =>
                 setReport({ ...report, description: e.target.value })
               }
-              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors outline-none resize-none"
+              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg bg-surface text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none resize-none"
               rows={3}
               placeholder="Survey description or instructions for respondents"
             />
@@ -262,7 +262,7 @@ export default function EditFormPage() {
               onChange={(e) =>
                 setReport({ ...report, category: e.target.value })
               }
-              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors outline-none"
+              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg bg-surface text-gray-900 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none"
             >
               {CATEGORIES.map((cat) => (
                 <option key={cat.value} value={cat.value}>

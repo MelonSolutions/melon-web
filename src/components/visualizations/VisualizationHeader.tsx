@@ -14,7 +14,7 @@ interface StatsCardProps {
 
 function StatsCard({ icon: Icon, title, value }: StatsCardProps) {
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
+    <div className="bg-surface rounded-lg border border-gray-200 p-4 sm:p-6">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm font-medium text-gray-600">{title}</p>
@@ -32,7 +32,7 @@ interface VisualizationHeaderProps {
 
 export function VisualizationHeader({ stats }: VisualizationHeaderProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
       <StatsCard
         icon={Database}
         title="Data Sources"

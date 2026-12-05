@@ -74,8 +74,8 @@ export const KYCStatusChart: React.FC<KYCStatusChartProps> = ({ data }) => {
             <Tooltip
               formatter={(value: number, name: string) => [value, name]}
               contentStyle={{
-                backgroundColor: '#FFF',
-                border: '1px solid #E5E7EB',
+                backgroundColor: 'var(--chart-tooltip-bg)',
+                border: '1px solid var(--chart-tooltip-border)',
                 borderRadius: '8px',
                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
                 fontSize: '13px',

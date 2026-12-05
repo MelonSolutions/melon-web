@@ -28,7 +28,7 @@ const InteractiveMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-full bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+      <div className="w-full h-full bg-gray-100 flex items-center justify-center">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4" />
           <p className="text-gray-600 font-medium">Loading interactive map...</p>
@@ -338,11 +338,11 @@ export default function MapViewPage() {
   };
 
   return (
-    <div className="h-full flex flex-col bg-white overflow-hidden">
-      <div className="bg-white border-b border-gray-200 px-8 py-4 flex-shrink-0 shadow-sm">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">
+    <div className="h-full flex flex-col bg-surface overflow-hidden">
+      <div className="bg-surface border-b border-gray-200 px-3 sm:px-8 py-3 sm:py-4 flex-shrink-0 shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">
               Geospatial Intelligence
             </h1>
             <p className="text-sm text-gray-500 mt-1">
@@ -350,7 +350,7 @@ export default function MapViewPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none -mx-1 px-1 whitespace-nowrap">
             <div className="flex items-center gap-2 border-r border-gray-300 pr-3">
               <button
                 onClick={() => setShowImportModal(true)}
@@ -411,7 +411,7 @@ export default function MapViewPage() {
       <div className="flex-1 flex relative overflow-hidden">
         <div className="flex-1 relative overflow-hidden">
           {loading ? (
-            <div className="w-full h-full bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+            <div className="w-full h-full bg-gray-100 flex items-center justify-center">
               <div className="text-center">
                 <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4" />
                 <p className="text-gray-600 font-medium">Loading geographic data...</p>
@@ -442,7 +442,7 @@ export default function MapViewPage() {
           />
 
           {loading && (
-            <div className="absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center z-[2000]">
+            <div className="absolute inset-0 bg-surface bg-opacity-75 flex items-center justify-center z-[2000]">
               <div className="text-center">
                 <div className="w-8 h-8 border-2 border-gray-300 border-t-blue-600 rounded-full animate-spin mx-auto mb-2" />
                 <p className="text-gray-600">Loading map data...</p>

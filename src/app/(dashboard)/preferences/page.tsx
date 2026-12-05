@@ -19,7 +19,7 @@ export default function PreferencesPage() {
   if (isLoading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#5B94E5]"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
       </div>
     );
   }
@@ -41,10 +41,10 @@ export default function PreferencesPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">Trial Preferences</h1>
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">Trial Preferences</h1>
             <p className="text-gray-600 mt-1">Manage your Pay-Per-Use trial and view your usage metrics</p>
           </div>
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-sm font-medium">
@@ -56,7 +56,7 @@ export default function PreferencesPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
         {/* Card 1: Surveys */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 flex flex-col justify-between">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-gray-900 font-medium">Active Surveys</h3>
@@ -73,7 +73,7 @@ export default function PreferencesPage() {
         </div>
 
         {/* Card 2: Responses */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 md:col-span-2 flex flex-col justify-between">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6 md:col-span-2 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-gray-900 font-medium">Response Usage</h3>
@@ -95,7 +95,7 @@ export default function PreferencesPage() {
               <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
                 <div
                   style={{ width: `${responsePercentage}%` }}
-                  className="h-full bg-[#5B94E5] rounded-full transition-all duration-500"
+                  className="h-full bg-primary rounded-full transition-all duration-500"
                 />
               </div>
               <p className="text-xs text-gray-500 mt-2 text-right">{responsePercentage}% of limit used</p>
@@ -104,7 +104,7 @@ export default function PreferencesPage() {
         </div>
 
         {/* Card 3: Time Remaining */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 flex flex-col justify-between md:col-span-3">
+        <div className="bg-surface rounded-lg border border-gray-200 p-6 flex flex-col justify-between md:col-span-3">
           <div className="flex items-center gap-6">
             <div className="p-4 bg-orange-50 rounded-full shrink-0">
               <Clock className="w-8 h-8 text-orange-500" />
@@ -120,10 +120,10 @@ export default function PreferencesPage() {
         </div>
 
         {/* Upgrade Banner */}
-        <div className="bg-white rounded-lg border border-gray-200 overflow-hidden md:col-span-3">
+        <div className="bg-surface rounded-lg border border-gray-200 overflow-hidden md:col-span-3">
           <div className="bg-gray-50 border-b border-gray-200 px-6 py-4">
             <div className="flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-[#5B94E5]" />
+              <Building2 className="w-5 h-5 text-primary" />
               <h3 className="text-lg font-medium text-gray-900">Upgrade to Full Organization</h3>
             </div>
           </div>
@@ -136,8 +136,8 @@ export default function PreferencesPage() {
             </div>
 
             <button
-              onClick={() => window.location.href = 'mailto:admin@melon.ng'}
-              className="shrink-0 bg-[#5B94E5] hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 cursor-pointer"
+              onClick={() => window.location.href = 'mailto:dev@melon.ng'}
+              className="shrink-0 bg-primary hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 cursor-pointer"
             >
               <CreditCard className="w-4 h-4" />
               Contact Sales

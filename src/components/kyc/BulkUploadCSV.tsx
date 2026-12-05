@@ -159,7 +159,7 @@ export function BulkUploadCSV() {
         </div>
         <button
           onClick={downloadKYCTemplate}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#5B94E5] bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors"
         >
           <Download className="w-4 h-4" />
           Download Template
@@ -167,7 +167,7 @@ export function BulkUploadCSV() {
       </div>
 
       {isMelonAdmin && organizations.length > 0 && (
-        <div className="bg-white p-4 border border-gray-200 rounded-lg">
+        <div className="bg-surface p-4 border border-gray-200 rounded-lg">
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Source Organization <span className="text-red-500">*</span>
           </label>
@@ -188,7 +188,7 @@ export function BulkUploadCSV() {
         onDrop={handleDrop}
         className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
           dragActive
-            ? 'border-[#5B94E5] bg-blue-50'
+            ? 'border-primary bg-blue-50'
             : 'border-gray-300 hover:border-gray-400'
         }`}
       >
@@ -207,7 +207,7 @@ export function BulkUploadCSV() {
 
           {uploading ? (
             <div className="space-y-2">
-              <div className="w-8 h-8 border-4 border-[#5B94E5] border-t-transparent rounded-full animate-spin mx-auto"></div>
+              <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
               <p className="text-sm text-gray-600">Uploading and processing CSV...</p>
             </div>
           ) : (
@@ -221,7 +221,7 @@ export function BulkUploadCSV() {
 
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="px-4 py-2 bg-[#5B94E5] text-white text-sm font-medium rounded-lg hover:bg-[#4A7BC8] transition-colors"
+                className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"
               >
                 Browse Files
               </button>
@@ -238,7 +238,7 @@ export function BulkUploadCSV() {
       {result && (
         <div className="space-y-4">
           {/* Summary */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
+          <div className="bg-surface border border-gray-200 rounded-lg p-6">
             <h3 className="text-base font-semibold text-gray-900 mb-4">Upload Summary</h3>
             <div className="grid grid-cols-3 gap-4">
               <div className="text-center p-4 bg-gray-50 rounded-lg">
@@ -261,7 +261,7 @@ export function BulkUploadCSV() {
 
           {/* Successful Records */}
           {result.successfulRecords.length > 0 && (
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
+            <div className="bg-surface border border-gray-200 rounded-lg p-6">
               <h3 className="text-base font-semibold text-gray-900 mb-4 flex items-center gap-2">
                 <CheckCircle className="w-5 h-5 text-green-600" />
                 Successfully Created ({result.successfulRecords.length})
@@ -287,7 +287,7 @@ export function BulkUploadCSV() {
 
           {/* Failed Records */}
           {result.failedRecords.length > 0 && (
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
+            <div className="bg-surface border border-gray-200 rounded-lg p-6">
               <h3 className="text-base font-semibold text-gray-900 mb-4 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-red-600" />
                 Failed Records ({result.failedRecords.length})

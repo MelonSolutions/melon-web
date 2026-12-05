@@ -56,7 +56,7 @@ export function LinkReportModal({ projectId, onClose, onSuccess }: LinkReportMod
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+      <div className="bg-surface rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <div className="flex items-center gap-3">
@@ -94,7 +94,7 @@ export function LinkReportModal({ projectId, onClose, onSuccess }: LinkReportMod
 
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-[#5B94E5]" />
+              <Loader2 className="w-8 h-8 animate-spin text-primary" />
             </div>
           ) : error ? (
             <div className="text-center py-12">
@@ -102,7 +102,7 @@ export function LinkReportModal({ projectId, onClose, onSuccess }: LinkReportMod
               <p className="text-xs text-gray-500">{error}</p>
               <button
                 onClick={fetch}
-                className="mt-4 text-sm text-[#5B94E5] hover:text-[#4A7BC8] font-medium"
+                className="mt-4 text-sm text-primary hover:text-primary-hover font-medium"
               >
                 Try again
               </button>
@@ -127,7 +127,7 @@ export function LinkReportModal({ projectId, onClose, onSuccess }: LinkReportMod
                   onClick={() => setSelectedReportId(report._id)}
                   className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
                     selectedReportId === report._id
-                      ? 'border-[#5B94E5] bg-blue-50'
+                      ? 'border-primary bg-blue-50'
                       : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                   }`}
                 >
@@ -159,7 +159,7 @@ export function LinkReportModal({ projectId, onClose, onSuccess }: LinkReportMod
                       </div>
                     </div>
                     {selectedReportId === report._id && (
-                      <CheckCircle className="w-5 h-5 text-[#5B94E5] flex-shrink-0 ml-3" />
+                      <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 ml-3" />
                     )}
                   </div>
                 </div>
@@ -173,14 +173,14 @@ export function LinkReportModal({ projectId, onClose, onSuccess }: LinkReportMod
           <button
             onClick={onClose}
             disabled={linking}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-surface border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
           >
             Cancel
           </button>
           <button
             onClick={handleLink}
             disabled={!selectedReportId || linking}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#5B94E5] rounded-lg hover:bg-[#4A7BC8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {linking ? (
               <span className="flex items-center gap-2">

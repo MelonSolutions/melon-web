@@ -11,14 +11,14 @@ export default function KYCLoading() {
 
       <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="bg-white rounded-lg border border-gray-200 p-6">
+          <div key={i} className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="h-8 w-12 bg-gray-200 rounded animate-pulse mb-2"></div>
             <div className="h-4 w-24 bg-gray-200 rounded animate-pulse"></div>
           </div>
         ))}
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-surface rounded-lg border border-gray-200 p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="h-6 w-32 bg-gray-200 rounded animate-pulse"></div>
           <div className="flex items-center gap-2">

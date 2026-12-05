@@ -241,7 +241,7 @@ function VerificationTrendsCardSection({
           onClick={() => setShowFilterDrawer(!showFilterDrawer)}
           className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors ${hasCustomFilter || showFilterDrawer
             ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-            : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+            : 'bg-surface border-gray-200 text-gray-600 hover:bg-gray-50'
             }`}
         >
           <Filter className="w-3.5 h-3.5" />
@@ -262,7 +262,7 @@ function VerificationTrendsCardSection({
               <select
                 value={orgId}
                 onChange={(e) => handleOrgChange(e.target.value)}
-                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
               >
                 {renderOrgOptions(organizations)}
               </select>
@@ -275,7 +275,7 @@ function VerificationTrendsCardSection({
             <select
               value={getTimeValue('', month)}
               onChange={(e) => handleTimeChange(e.target.value)}
-              className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+              className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
             >
               {renderTimeFilterOptions(availableMonths)}
             </select>
@@ -388,7 +388,7 @@ function GeographicDistributionCardSection({
           onClick={() => setShowFilterDrawer(!showFilterDrawer)}
           className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors ${hasCustomFilter || showFilterDrawer
             ? 'bg-orange-50 border-orange-200 text-orange-700'
-            : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+            : 'bg-surface border-gray-200 text-gray-600 hover:bg-gray-50'
             }`}
         >
           <Filter className="w-3.5 h-3.5" />
@@ -409,7 +409,7 @@ function GeographicDistributionCardSection({
               <select
                 value={orgId}
                 onChange={(e) => handleOrgChange(e.target.value)}
-                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+                className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
               >
                 {renderOrgOptions(organizations)}
               </select>
@@ -422,7 +422,7 @@ function GeographicDistributionCardSection({
             <select
               value={getTimeValue('', month)}
               onChange={(e) => handleTimeChange(e.target.value)}
-              className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
+              className="w-full h-8 px-2 text-xs border border-gray-200 rounded-md bg-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer pr-6 truncate font-medium"
             >
               {renderTimeFilterOptions(availableMonths)}
             </select>
@@ -706,7 +706,7 @@ function KYCContent() {
   return (
     <div className="space-y-6">
       {/* Page Header Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-surface p-5 rounded-xl border border-gray-200 shadow-sm">
         <div className="flex-1">
           <h1 className="text-2xl font-bold text-gray-900 tracking-tight">KYC Management</h1>
           <p className="text-xs text-gray-500 mt-1 flex flex-wrap items-center gap-2">
@@ -725,7 +725,7 @@ function KYCContent() {
                 Organization
               </label>
               <select
-                className="w-full truncate px-3 py-2 text-sm font-medium border border-gray-200 rounded-lg bg-gray-50/50 hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer transition-colors pr-8 text-gray-800"
+                className="w-full truncate px-3 py-2 text-sm font-medium border border-gray-200 rounded-lg bg-gray-50/50 hover:bg-surface focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer transition-colors pr-8 text-gray-800"
                 value={organizationId}
                 onChange={(e) => setOrganizationId(e.target.value)}
                 style={{
@@ -746,7 +746,7 @@ function KYCContent() {
             <select
               value={getTimeValue(timeRange, monthFilter)}
               onChange={(e) => handleGlobalTimeChange(e.target.value)}
-              className="w-full truncate px-3 py-2 text-sm font-medium border border-gray-200 rounded-lg bg-gray-50/50 hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer transition-colors pr-8 text-gray-800"
+              className="w-full truncate px-3 py-2 text-sm font-medium border border-gray-200 rounded-lg bg-gray-50/50 hover:bg-surface focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer transition-colors pr-8 text-gray-800"
               style={{
                 backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`,
                 backgroundRepeat: 'no-repeat',
@@ -774,23 +774,23 @@ function KYCContent() {
 
       {/* Stats Overview */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div className="bg-surface rounded-xl border border-gray-200 p-5 shadow-sm">
           <div className="text-sm font-medium text-gray-500 mb-1">Total Requests</div>
           <div className="text-2xl font-bold text-gray-900">{dashboardStats.totalUsers || 0}</div>
         </div>
-        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div className="bg-surface rounded-xl border border-gray-200 p-5 shadow-sm">
           <div className="text-sm font-medium text-gray-500 mb-1">Verified</div>
           <div className="text-2xl font-bold text-emerald-600">{dashboardStats.verified || 0}</div>
         </div>
-        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div className="bg-surface rounded-xl border border-gray-200 p-5 shadow-sm">
           <div className="text-sm font-medium text-gray-500 mb-1">In Review</div>
           <div className="text-2xl font-bold text-indigo-600">{dashboardStats.inReview || 0}</div>
         </div>
-        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div className="bg-surface rounded-xl border border-gray-200 p-5 shadow-sm">
           <div className="text-sm font-medium text-gray-500 mb-1">Pending</div>
           <div className="text-2xl font-bold text-amber-600">{dashboardStats.pending || 0}</div>
         </div>
-        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div className="bg-surface rounded-xl border border-gray-200 p-5 shadow-sm">
           <div className="text-sm font-medium text-gray-500 mb-1">Rejected</div>
           <div className="text-2xl font-bold text-red-600">{dashboardStats.rejected || 0}</div>
         </div>
@@ -800,8 +800,8 @@ function KYCContent() {
       <IssueMetrics organizationId={organizationId} />
 
       {/* Insights & Analysis Section */}
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm transition-all">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-white to-gray-50/50 gap-4">
+      <div className="bg-surface rounded-xl border border-gray-200 overflow-hidden shadow-sm transition-all">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-100 gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center flex-shrink-0">
               <BarChart3 className="w-5 h-5 text-indigo-600" />
@@ -876,9 +876,9 @@ function KYCContent() {
       {!hasUsers && !hasFilters ? (
         <KYCEmpty />
       ) : (
-        <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div className="bg-surface rounded-xl border border-gray-200 shadow-sm overflow-hidden">
           {/* Action Header & Refresh/Export Buttons */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-6 border-b border-gray-200 gap-4 bg-white">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-6 border-b border-gray-200 gap-4 bg-surface">
             <h2 className="text-base font-bold text-gray-900">
               Verification Requests
             </h2>
@@ -910,7 +910,7 @@ function KYCContent() {
                 <span>Daily Report</span>
               </Button>
 
-              <div className="flex items-center border border-gray-200 rounded-lg bg-white ml-1">
+              <div className="flex items-center border border-gray-200 rounded-lg bg-surface ml-1">
                 <button
                   onClick={() => setView('grid')}
                   className={`p-2 hover:text-gray-900 transition-colors ${view === 'grid' ? 'text-primary bg-gray-50' : 'text-gray-400'
@@ -968,7 +968,7 @@ function KYCContent() {
           )}
 
           {/* Search Input & Status Pill Filters (Matching Screenshot) */}
-          <div className="p-4 sm:p-6 border-b border-gray-200 bg-white space-y-4">
+          <div className="p-4 sm:p-6 border-b border-gray-200 bg-surface space-y-4">
             <div className="flex flex-col md:flex-row items-center gap-4">
               <div className="w-full md:flex-1">
                 <Input
@@ -989,8 +989,8 @@ function KYCContent() {
                       key={tab.id}
                       onClick={() => setStatusFilter(tab.id)}
                       className={`px-3 py-1.5 text-xs font-semibold rounded-full border transition-all ${isActive
-                        ? 'bg-gray-900 border-gray-900 text-white shadow-xs'
-                        : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
+                        ? 'bg-gray-900 border-gray-900 text-gray-50 shadow-xs'
+                        : 'bg-surface border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
                         }`}
                     >
                       {tab.label}

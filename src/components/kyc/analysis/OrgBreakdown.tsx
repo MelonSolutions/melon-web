@@ -45,7 +45,7 @@ export const OrgBreakdown: React.FC<OrgBreakdownProps> = ({ data }) => {
           data={sortedData}
           margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
         >
-          <CartesianGrid strokeDasharray="3 3" horizontal={true} stroke="#F3F4F6" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" horizontal={true} stroke="var(--chart-grid)" vertical={false} />
           <XAxis type="number" hide />
           <YAxis
             dataKey="name"
@@ -53,12 +53,12 @@ export const OrgBreakdown: React.FC<OrgBreakdownProps> = ({ data }) => {
             width={120}
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 12, fill: '#374151', fontWeight: 500 }}
+            tick={{ fontSize: 12, fill: 'var(--color-gray-700)', fontWeight: 500 }}
           />
           <Tooltip
-            cursor={{ fill: '#F9FAFB' }}
+            cursor={{ fill: 'var(--color-gray-50)' }}
             contentStyle={{
-              backgroundColor: '#FFF',
+              backgroundColor: 'var(--chart-tooltip-bg)',
               border: 'none',
               borderRadius: '8px',
               boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'

@@ -92,12 +92,12 @@ export function PortfolioFilters({
             placeholder="Search projects..."
             value={filters.search}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors bg-white"
+            className="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors bg-surface"
           />
         </div>
 
         {/* View Toggle */}
-        <div className="flex border border-gray-300 rounded-lg overflow-hidden bg-white">
+        <div className="flex border border-gray-300 rounded-lg overflow-hidden bg-surface">
           <button
             onClick={() => onViewChange('grid')}
             className={`px-3 py-2 transition-colors ${

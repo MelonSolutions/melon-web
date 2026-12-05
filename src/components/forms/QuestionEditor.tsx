@@ -9,7 +9,7 @@ import { IMPACT_METRIC_TYPE, QUESTION_TYPES, isChoiceType, typeInfo, withTypeDef
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ');
 
 const inputClass =
-  'w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none transition hover:border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20';
+  'w-full rounded-lg border border-gray-200 bg-surface px-3 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none transition hover:border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20';
 
 /** Grows a textarea with its content. */
 const autosize = (el: HTMLTextAreaElement | null) => {
@@ -126,7 +126,7 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: 
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
       <span
         aria-hidden
-        className="relative h-5 w-9 rounded-full bg-gray-200 transition-colors peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-4"
+        className="relative h-5 w-9 rounded-full bg-gray-200 transition-colors peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-surface after:shadow after:transition-transform peer-checked:after:translate-x-4"
       />
       {label}
     </label>
@@ -207,7 +207,7 @@ export function QuestionEditor({
   return (
     <section
       className={cx(
-        'group relative rounded-xl border bg-white shadow-sm transition-shadow focus-within:shadow-md',
+        'group relative rounded-xl border bg-surface shadow-sm transition-shadow focus-within:shadow-md',
         error ? 'border-red-300' : 'border-gray-200 focus-within:border-primary/60',
       )}
     >

@@ -73,7 +73,7 @@ export function MetricsFilters({
           placeholder="Search metrics..."
           value={filters.search}
           onChange={(e) => handleSearchChange(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors bg-white"
+          className="w-full pl-10 pr-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors bg-surface"
         />
       </div>
 
@@ -82,7 +82,7 @@ export function MetricsFilters({
         <select
           value={filters.status}
           onChange={(e) => handleStatusChange(e.target.value)}
-          className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] bg-white transition-colors min-w-[120px]"
+          className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-surface transition-colors min-w-[120px]"
         >
           {statusOptions.map(option => (
             <option key={option.value} value={option.value}>
@@ -94,7 +94,7 @@ export function MetricsFilters({
         <select
           value={filters.metricType}
           onChange={(e) => handleMetricTypeChange(e.target.value)}
-          className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] bg-white transition-colors min-w-[120px]"
+          className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-surface transition-colors min-w-[120px]"
         >
           {metricTypeOptions.map(option => (
             <option key={option.value} value={option.value}>
@@ -106,7 +106,7 @@ export function MetricsFilters({
         <select
           value={filters.timeframe}
           onChange={(e) => handleTimeframeChange(e.target.value)}
-          className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] bg-white transition-colors min-w-[120px]"
+          className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-surface transition-colors min-w-[120px]"
         >
           {timeframeOptions.map(option => (
             <option key={option.value} value={option.value}>
@@ -142,7 +142,7 @@ export function MetricsFilters({
           )}
           <button
             onClick={() => onFilterChange({ search: '', status: '', metricType: '', timeframe: '' })}
-            className="text-[#5B94E5] hover:text-[#4A7BC8] text-xs font-medium"
+            className="text-primary hover:text-primary-hover text-xs font-medium"
           >
             Clear all
           </button>

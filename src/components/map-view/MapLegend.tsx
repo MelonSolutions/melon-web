@@ -23,7 +23,7 @@ export function MapLegend({ layers, selectedMetric }: MapLegendProps) {
   if (legendItems.length === 0) return null;
 
   return (
-    <div className="absolute bottom-6 left-6 z-[1000] bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden max-w-xs">
+    <div className="absolute bottom-6 left-6 z-[1000] bg-surface rounded-xl shadow-lg border border-gray-200 overflow-hidden max-w-xs">
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-gray-50">
         <h3 className="font-semibold text-gray-900">Legend</h3>

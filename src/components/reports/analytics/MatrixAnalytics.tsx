@@ -28,9 +28,9 @@ export default function MatrixAnalytics({ stats }: { stats: MatrixStats[] }) {
             ))}
           </tr>
         </thead>
-        <tbody className="bg-white divide-y divide-gray-200">
+        <tbody className="bg-surface divide-y divide-gray-200">
           {stats.map((row, idx) => (
-            <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+            <tr key={idx} className={idx % 2 === 0 ? 'bg-surface' : 'bg-gray-50'}>
               <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                 {row.row}
               </td>

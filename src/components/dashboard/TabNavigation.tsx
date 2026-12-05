@@ -16,7 +16,7 @@ const TabNavigation: React.FC<TabNavigationProps> = ({
 }) => {
   return (
     <div className={cn("border-b border-gray-200", className)}>
-      <nav className="-mb-px flex space-x-8">
+      <nav className="-mb-px flex gap-6 sm:gap-8 overflow-x-auto scrollbar-none whitespace-nowrap">
         {tabs.map((tab) => (
           <button
             key={tab}

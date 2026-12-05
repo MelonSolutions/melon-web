@@ -168,7 +168,7 @@ export function SearchableSelect({
               }
             }}
             placeholder={otherPlaceholder}
-            className="flex-1 px-3 py-2 text-sm bg-white border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-200 focus:border-amber-400 outline-none transition-all"
+            className="flex-1 px-3 py-2 text-sm bg-surface border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-200 focus:border-amber-400 outline-none transition-all"
           />
           <button
             type="button"
@@ -185,7 +185,7 @@ export function SearchableSelect({
             type="button"
             onClick={() => !disabled && setIsOpen(!isOpen)}
             disabled={disabled}
-            className={`w-full px-3 py-2 text-sm text-left bg-white border rounded-lg focus:ring-2 focus:ring-[#5B94E5] focus:border-[#5B94E5] transition-colors flex items-center justify-between ${
+            className={`w-full px-3 py-2 text-sm text-left bg-surface border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors flex items-center justify-between ${
               error ? 'border-red-300' : 'border-gray-300'
             } ${
               disabled ? 'opacity-50 cursor-not-allowed bg-gray-50' : 'cursor-pointer hover:border-gray-400'
@@ -198,7 +198,7 @@ export function SearchableSelect({
           </button>
 
           {isOpen && (
-            <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+            <div className="absolute z-50 w-full mt-1 bg-surface border border-gray-200 rounded-lg shadow-lg overflow-hidden">
               {/* Search input */}
               <div className="p-2 border-b border-gray-100">
                 <div className="relative">
@@ -209,7 +209,7 @@ export function SearchableSelect({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search..."
-                    className="w-full pl-8 pr-3 py-1.5 text-sm bg-gray-50 border border-gray-200 rounded-md focus:ring-1 focus:ring-[#5B94E5] focus:border-[#5B94E5] outline-none"
+                    className="w-full pl-8 pr-3 py-1.5 text-sm bg-gray-50 border border-gray-200 rounded-md focus:ring-1 focus:ring-primary focus:border-primary outline-none"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && filteredOptions.length === 1) {
                         handleSelect(filteredOptions[0].value);
@@ -249,7 +249,7 @@ export function SearchableSelect({
                           {option.label}
                         </span>
                         {value === option.value && (
-                          <Check className="w-4 h-4 text-[#5B94E5]" />
+                          <Check className="w-4 h-4 text-primary" />
                         )}
                       </button>
                     ))}

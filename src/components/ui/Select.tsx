@@ -41,7 +41,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             id={id}
             disabled={disabled}
             className={cn(
-              'w-full h-10 px-3 pr-10 text-sm text-gray-900 bg-white border rounded-lg transition-all duration-200 appearance-none',
+              'w-full h-10 px-3 pr-10 text-sm text-gray-900 bg-surface border rounded-lg transition-all duration-200 appearance-none',
               'focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent',
               'disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed',
               error
