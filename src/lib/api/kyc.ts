@@ -54,7 +54,11 @@ export async function fetchWithAuth(url: string, options: RequestInit = {}) {
       errorMessage = userMessage(response.status);
     }
 
-    console.error(`API Error [${response.status}] ${url}:`, errorMessage);
+    // A 401 here means the session has ended: authFetch already tried to
+    // renew it and signs the user out. That is expected, not an error.
+    if (response.status !== 401) {
+      console.error(`API Error [${response.status}] ${url}:`, errorMessage);
+    }
     throw new ApiError(errorMessage, response.status, errorCode);
   }
 

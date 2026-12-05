@@ -34,7 +34,9 @@ export function useIssueCounts(options?: { skip?: boolean }) {
       globalCounts = data;
       setCounts(data);
     } catch (err) {
-      if (err instanceof ApiError && err.status === 403) {
+      // 403: this account can't see issues. 401: the session has ended and
+      // the user is being signed out. Either way, stop polling.
+      if (err instanceof ApiError && (err.status === 403 || err.status === 401)) {
         isForbiddenRef.current = true;
         globalCounts = { unread: 0, open: 0 };
         setCounts({ unread: 0, open: 0 });
