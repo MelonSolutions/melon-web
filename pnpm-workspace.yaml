@@ -1,0 +1,4 @@
+# Settings only (single package). cross-spawn: patched release for eslint's
+# dev-only dependency (GHSA command/argument injection); same 7.x line.
+overrides:
+  cross-spawn: ^7.1.2
