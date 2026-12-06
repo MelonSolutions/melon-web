@@ -326,7 +326,7 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
                   <div className="text-[10px] uppercase tracking-wider font-semibold mb-1 text-green-700">Verification Details</div>
                   {project.verifiedAddress && (
                     <p className="text-xs text-gray-700 mb-1">
-                      <span className="font-medium text-gray-500">Verified Address:</span> {project.verifiedAddress}
+                      <span className="font-medium text-gray-500">Address from agent GPS (Google):</span> {project.verifiedAddress}
                     </p>
                   )}
                   {project.agentNotes && (

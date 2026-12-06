@@ -552,6 +552,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
     country: user.country,
     latitude: user.latitude,
     longitude: user.longitude,
+    pinPrecision: user.pinPrecision,
     status: user.status,
     verificationData: user.verificationData,
     mobileJobId: user.mobileJobId,
@@ -950,6 +951,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                               variant="compact"
                               addressLat={address.latitude}
                               addressLng={address.longitude}
+                              pinPrecision={address.pinPrecision}
                               agentLat={address.verificationData.verifiedLatitude}
                               agentLng={address.verificationData.verifiedLongitude}
                             />
@@ -1084,6 +1086,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                                 <GpsDistance
                                   addressLat={address.latitude}
                                   addressLng={address.longitude}
+                                  pinPrecision={address.pinPrecision}
                                   agentLat={address.verificationData.verifiedLatitude}
                                   agentLng={address.verificationData.verifiedLongitude}
                                 />
@@ -1092,8 +1095,11 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
 
                             {address.verificationData.verifiedAddress && (
                               <div>
-                                <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Verified Address</div>
+                                <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Google&apos;s address for the agent&apos;s GPS</div>
                                 <div className="text-sm text-gray-900">{address.verificationData.verifiedAddress}</div>
+                                <p className="mt-1 text-xs text-gray-500">
+                                  Looked up automatically, not entered by the agent. Street names and numbers are often wrong in Nigeria.
+                                </p>
                               </div>
                             )}
 

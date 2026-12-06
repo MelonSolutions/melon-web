@@ -161,6 +161,8 @@ export interface AddressData {
   country?: string;
   latitude?: number;
   longitude?: number;
+  /** exact: Google matched the address itself; approximate: only the area. Unset: client-supplied */
+  pinPrecision?: 'exact' | 'approximate';
   status?: VerificationStatus;
   verificationData?: VerificationData;
   reviewNotes?: ReviewNote[];
@@ -210,6 +212,8 @@ export interface KYCUser {
   environment?: 'live' | 'sandbox';
   latitude?: number;
   longitude?: number;
+  /** exact: Google matched the address itself; approximate: only the area. Unset: client-supplied */
+  pinPrecision?: 'exact' | 'approximate';
   status: VerificationStatus;
   hasOpenIssue?: boolean;
   documents: KYCDocument[];
