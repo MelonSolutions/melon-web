@@ -14,12 +14,17 @@ export const formatDistance = (m: number) =>
 export type DistanceTone = 'match' | 'check' | 'far';
 
 /**
- * Bands set from live submissions (Dec 2026, n=623): 44% under 300 m,
- * 23% 300 m–2 km, 33% over 2 km. A far reading can mean a wrong address pin
- * as easily as an agent in the wrong place, so the wording stays neutral.
+ * Bands agreed with ops (8 Dec 2026): within 1.5 km shows the agent was in the
+ * area; 15 km is where a reviewer should start to doubt it. Below that, a gap is
+ * normal: the submitted address and the place visited often don't line up,
+ * especially in remote areas. Even past 15 km the wording stays neutral and
+ * approval is left to the reviewer.
  */
+export const NEAR_M = 1_500;
+export const FAR_M = 15_000;
+
 export function distanceTone(m: number): DistanceTone {
-  if (m < 300) return 'match';
-  if (m < 2000) return 'check';
+  if (m < NEAR_M) return 'match';
+  if (m < FAR_M) return 'check';
   return 'far';
 }
