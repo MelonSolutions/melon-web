@@ -22,8 +22,10 @@ import {
   Menu,
   X,
   Shield,
-  MessageSquare
+  MessageSquare,
+  Store
 } from "lucide-react";
+import { isMelonPlatformUser } from '@/lib/melon-admin';
 import { useIssueCounts } from '@/hooks/useJobIssues';
 
 // Pay-as-you-go trial accounts get survey reports only; the rest of the
@@ -174,6 +176,10 @@ export default function DashboardLayout({
       href: '/map-view',
       icon: <MapIcon className="h-5 w-5" />,
     },
+    // Melon staff only: marketplace retailers waiting for a field visit
+    ...(isMelonPlatformUser(user, organization)
+      ? [{ name: 'Seller visits', href: '/seller-visits', icon: <Store className="h-5 w-5" /> }]
+      : []),
   ];
 
   // For trial users, disable everything except Reports (Surveys)
