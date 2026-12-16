@@ -19,8 +19,8 @@ interface GpsDistanceProps {
  */
 const COPY = {
   match: {
-    title: () => 'Agent GPS within 1.5 km of the address',
-    detail: 'Confirms the agent was in the area.',
+    title: (distance: string) => `Agent GPS ${distance} from the address pin`,
+    detail: 'Within 1.5 km: confirms the agent was in the area.',
   },
   check: {
     title: (distance: string) => `Agent GPS ${distance} from the address pin`,
@@ -28,8 +28,8 @@ const COPY = {
       'Address pins are placed from the written address and often sit away from the actual house, especially in rural areas.',
   },
   far: {
-    title: () => 'Agent GPS more than 15 km from the address pin',
-    detail: 'Pins can be far off when an address is hard to map. The photos and landmark show the property visited.',
+    title: (distance: string) => `Agent GPS ${distance} from the address pin`,
+    detail: 'More than 15 km. Pins can be far off when an address is hard to map. The photos and landmark show the property visited.',
   },
 } as const;
 

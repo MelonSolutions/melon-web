@@ -1098,7 +1098,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                                 <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Google&apos;s address for the agent&apos;s GPS</div>
                                 <div className="text-sm text-gray-900">{address.verificationData.verifiedAddress}</div>
                                 <p className="mt-1 text-xs text-gray-500">
-                                  Looked up automatically, not entered by the agent. Street names and numbers are often wrong in Nigeria.
+                                  Looked up automatically from the agent&apos;s GPS, not entered by the agent.
                                 </p>
                               </div>
                             )}
