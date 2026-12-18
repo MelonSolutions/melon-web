@@ -49,6 +49,7 @@ const PAGE_TITLES: Array<[string, string]> = [
   ['/visualizations', 'Visualizations'],
   ['/dashboards', 'Dashboards'],
   ['/map-view', 'Map View'],
+  ['/seller-visits', 'Seller visits'],
   ['/profile', 'Profile'],
   ['/settings', 'Settings'],
   ['/usage', 'Usage'],

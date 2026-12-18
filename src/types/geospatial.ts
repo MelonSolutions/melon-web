@@ -38,6 +38,16 @@ export interface ProjectLocation extends Coordinates {
   rejectionNote?: string;
   verifiedAddress?: string;
   agentNotes?: string;
+  /** Set on marketplace retailer pins (seller visits layer) */
+  retailer?: {
+    code: string | null;
+    queue: string;
+    verification: string;
+    ownerName: string | null;
+    address: string | null;
+    pausedReason: string | null;
+    openVisit: string | null;
+  };
 }
 
 export interface ProjectPhase {

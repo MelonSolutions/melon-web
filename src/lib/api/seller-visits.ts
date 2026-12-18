@@ -41,6 +41,36 @@ export interface RetailerList {
   items: RetailerRow[];
 }
 
+/** One retailer for the visit page. No payout account or sales: those are in the Melonverse console. */
+export interface RetailerDetail extends RetailerRow {
+  email: string | null;
+  country: string | null;
+  pendingBalance: number;
+  datasets: Array<{ id: string; title: string | null; status: string | null; createdAt: string | null }>;
+  verificationDetail: {
+    status: string;
+    requirements: Array<{ key: string; label: string; met: boolean }>;
+    decision: { status: string | null; reason: string | null; at: string | null } | null;
+    expiresAt: string | null;
+    recheckDueAt: string | null;
+  };
+  visits: Array<{
+    id: string;
+    code: string;
+    kind: 'initial' | 'recheck';
+    status: VisitStatus;
+    dispatchMode: 'direct' | 'open';
+    agent: { id: string; name: string | null; code: string | null } | null;
+    flags: string[];
+    dueAt: string | null;
+    createdAt: string | null;
+    submittedAt: string | null;
+    reportedFrom: { lat: number; lng: number; accuracyM: number | null } | null;
+    distanceM: number | null;
+    review: { outcome: string; note: string | null; at: string | null } | null;
+  }>;
+}
+
 export interface FieldAgent {
   id: string;
   code: string;
@@ -85,6 +115,22 @@ export interface VisitReport {
 }
 
 export interface VisitDetail extends VisitRow {
+  claimTtlHours?: number;
+  claimedAt?: string | null;
+  claimExpiresAt?: string | null;
+  reward?: { amount: number; isCustom: boolean; currency: string };
+  pastDue?: boolean;
+  inPool?: boolean;
+  poolEligibility?: { countries?: string[]; regions?: string[]; states?: string[]; lgas?: string[]; cities?: string[]; postalCodes?: string[] } | null;
+  reviewedAt?: string | null;
+  /** How to reach the agent (staff only) */
+  agentContact?: { phone: string | null; area: string | null } | null;
+  /** Kajari staff email, or "Melonverse admin console" */
+  sentBy?: string | null;
+  agentPickedBy?: string | null;
+  /** Where the agent was when they claimed it from the area pool */
+  claimedFrom?: { lat: number; lng: number; accuracyM?: number | null; beyondM: number | null } | null;
+  updatedAt?: string | null;
   expectedLocation: { lat: number; lng: number; address?: string } | null;
   instructions: string | null;
   report: VisitReport | null;
@@ -130,6 +176,7 @@ const qs = (q: Record<string, string | number | undefined>) => {
 export const sellerVisitsApi = {
   retailers: (q: { queue?: RetailerQueue; search?: string; page?: number; limit?: number }) =>
     call<RetailerList>(`/retailers${qs(q)}`),
+  retailer: (id: string) => call<RetailerDetail>(`/retailers/${encodeURIComponent(id)}`),
   agents: (q: { search?: string; state?: string }) => call<FieldAgent[]>(`/agents${qs({ ...q, limit: 20 })}`),
   visits: (q: { status?: string; page?: number; limit?: number }) =>
     call<{ total: number; items: VisitRow[] }>(`/visits${qs(q)}`),

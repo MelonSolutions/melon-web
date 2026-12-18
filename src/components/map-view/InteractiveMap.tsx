@@ -6,7 +6,7 @@ import { MapContainer, TileLayer, Marker, Circle, useMap, Popup, Tooltip } from 
 import { LatLngBounds, Icon, DivIcon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { ProjectLocation } from '@/types/geospatial';
-import { MapPin } from 'lucide-react';
+import { MapPin, Store } from 'lucide-react';
 import { TerrainSelector } from './TerrainSelector';
 import { markerIconFor, iconSvg, escapeHtml } from './marker-icons';
 import { MAP_TILE_LAYERS } from '@/types/map';
@@ -18,6 +18,24 @@ Icon.Default.mergeOptions({
   iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
+
+/** Seller visits queues (Kajari → marketplace retailers) */
+const RETAILER_QUEUE_COLORS: Record<string, string> = {
+  needs_visit: '#f59e0b',
+  visit_open: '#8b5cf6',
+  in_review: '#f97316',
+  not_visited: '#6b7280',
+  verified: '#10b981',
+  paused: '#ef4444',
+};
+const RETAILER_QUEUE_LABELS: Record<string, string> = {
+  needs_visit: 'Needs a visit',
+  visit_open: 'Visit under way',
+  in_review: 'Needs a look',
+  not_visited: 'Not visited',
+  verified: 'Verified',
+  paused: 'Paused',
+};
 
 function FocalCenter({ lat, lng }: { lat: number; lng: number }) {
   const map = useMap();
@@ -142,6 +160,7 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
   showCoverage: boolean;
 }) {
   const isKYC = !!project.kycStatus;
+  const shop = project.retailer;
 
   const getKYCStatusColor = (status?: string) => {
     switch (status) {
@@ -187,13 +206,15 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
     }
   };
 
-  const color = isKYC ? getKYCStatusColor(project.kycStatus) : getSectorColor(project.sector);
+  const color = shop
+    ? RETAILER_QUEUE_COLORS[shop.queue] ?? '#6b7280'
+    : isKYC ? getKYCStatusColor(project.kycStatus) : getSectorColor(project.sector);
   const isPending = project.kycStatus === 'PENDING' || project.kycStatus === 'ASSIGNED';
   const size = isSelected ? 34 : (isKYC ? 22 : 26);
   const iconSize: [number, number] = [size, size];
   const iconAnchor: [number, number] = [size / 2, size / 2];
   const glyph = iconSvg(
-    markerIconFor({ isKYC, kycStatus: project.kycStatus, sector: project.sector }),
+    shop ? Store : markerIconFor({ isKYC, kycStatus: project.kycStatus, sector: project.sector }),
     Math.round(size * 0.58)
   );
 
@@ -280,7 +301,42 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
         </Tooltip>
         
         <Popup className="kyc-popup" maxWidth={340} minWidth={280}>
-          {isKYC ? (
+          {shop ? (
+            /* ── Marketplace retailer (seller visits) ── */
+            <div className="p-0 min-w-[260px] bg-surface rounded-lg overflow-hidden" style={{ margin: '-14px -20px -14px -20px' }}>
+              <div style={{ borderTop: `3px solid ${color}` }} className="px-4 pt-3 pb-2">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-bold text-gray-900 text-sm leading-tight">{project.title}</h3>
+                  <span className="shrink-0 rounded px-2 py-0.5 text-[10px] font-bold uppercase" style={{ background: `${color}22`, color }}>
+                    {RETAILER_QUEUE_LABELS[shop.queue] ?? shop.queue}
+                  </span>
+                </div>
+                <div className="mt-0.5 text-[10px] text-gray-400 font-mono">
+                  {[shop.code, shop.ownerName].filter(Boolean).join(' · ')}
+                </div>
+              </div>
+              <div className="px-4 pb-3 space-y-1.5 text-[11px] text-gray-700">
+                {(shop.address || locationParts) && (
+                  <div>
+                    {[shop.address, ...[project.city, project.lga, project.state].filter((p) => p && !(shop.address ?? '').toLowerCase().includes(p.toLowerCase()))]
+                      .filter(Boolean)
+                      .join(', ')}
+                  </div>
+                )}
+                {project.phone && <div>{project.phone}</div>}
+                {shop.openVisit && <div className="text-gray-500">Visit {shop.openVisit} under way</div>}
+                {shop.pausedReason && <div className="text-red-700">Paused: {shop.pausedReason}</div>}
+              </div>
+              <div className="px-4 py-2.5 border-t border-gray-100 bg-gray-50">
+                <a
+                  href={`/seller-visits/${project.id}`}
+                  className="flex items-center justify-center gap-1.5 text-xs font-semibold rounded-md py-1.5 px-3 transition-colors text-indigo-600 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100"
+                >
+                  Open retailer →
+                </a>
+              </div>
+            </div>
+          ) : isKYC ? (
             /* ── Rich KYC Popup ── */
             <div className="p-0 min-w-[260px] bg-surface rounded-lg overflow-hidden" style={{ margin: '-14px -20px -14px -20px' }}>
               {/* Header with status accent bar */}
@@ -452,7 +508,7 @@ function ProjectMarker({ project, isSelected, onSelect, showCoverage }: {
         />
       )}
 
-      {showCoverage && (
+      {showCoverage && !shop && (
         <Circle
           center={[project.lat, project.lng]}
           radius={project.coverage * 1000}
