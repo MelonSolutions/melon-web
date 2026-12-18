@@ -999,9 +999,9 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
 
                 <Card>
                   <CardHeader>
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                       <CardTitle>{address.label || `Address ${index + 1}`}</CardTitle>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         {canPushToMobile &&
                           user.environment !== 'sandbox' &&
                           user.status !== 'EXPIRED' &&
@@ -1013,6 +1013,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                                 handleMobileResync(index, address.label || `Address ${index + 1}`, !!address.mobileJobId)
                               }
                               disabled={resyncingIndex !== null}
+                              className="whitespace-nowrap"
                               icon={<Smartphone className="w-4 h-4" />}
                               title={
                                 address.mobileJobId
