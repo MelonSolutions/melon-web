@@ -115,11 +115,6 @@ export default function RetailerVisitsDetailPage({ params }: { params: Promise<{
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {r.openVisit && (
-            <Button variant="secondary" onClick={() => setJudging(r.openVisit!.code)}>
-              Open visit {r.openVisit.code}
-            </Button>
-          )}
           {canSend && (
             <Button onClick={() => setSending(true)}>{r.queue === 'in_review' ? 'Send another visit' : 'Send an agent'}</Button>
           )}

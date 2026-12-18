@@ -88,7 +88,7 @@ export function Overlay({ title, onClose, children }: { title: string; onClose: 
 export function SendAgentDialog({ retailer, onClose, onSent }: { retailer: RetailerRow; onClose: () => void; onSent: () => void }) {
   const { addToast } = useToast();
   const [mode, setMode] = useState<'direct' | 'open'>('direct');
-  const [agentSearch, setAgentSearch] = useState(retailer.state ?? '');
+  const [agentSearch, setAgentSearch] = useState('');
   const [agents, setAgents] = useState<FieldAgent[]>([]);
   const [agentId, setAgentId] = useState('');
   const [dueAt, setDueAt] = useState('');
@@ -100,13 +100,21 @@ export function SendAgentDialog({ retailer, onClose, onSent }: { retailer: Retai
   useEffect(() => {
     if (mode !== 'direct') return;
     const t = setTimeout(() => {
-      sellerVisitsApi
-        .agents({ search: agentSearch.trim() || undefined })
-        .then(setAgents)
+      // Agents in the shop's state come first; everyone else follows, so a
+      // state with no agents (or a guessed state) never hides the rest
+      const search = agentSearch.trim() || undefined;
+      Promise.all([
+        retailer.state ? sellerVisitsApi.agents({ search, state: retailer.state }) : Promise.resolve([]),
+        sellerVisitsApi.agents({ search }),
+      ])
+        .then(([near, all]) => {
+          const seen = new Set(near.map((a) => a.id));
+          setAgents([...near, ...all.filter((a) => !seen.has(a.id))]);
+        })
         .catch((e) => setError((e as Error).message));
     }, 300);
     return () => clearTimeout(t);
-  }, [agentSearch, mode]);
+  }, [agentSearch, mode, retailer.state]);
 
   const submit = async () => {
     setError(null);
@@ -183,11 +191,17 @@ export function SendAgentDialog({ retailer, onClose, onSent }: { retailer: Retai
                   <span className="text-xs text-gray-500">
                     {[a.code, a.town, a.lga, a.state].filter(Boolean).join(' · ')}
                   </span>
+                  {retailer.state && a.state?.toLowerCase() === retailer.state.toLowerCase() && (
+                    <span className="ml-auto rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-800">Same state</span>
+                  )}
                 </label>
               ))
             )}
           </div>
-          <p className="text-xs text-gray-500">An agent linked to the shop (same phone, or the owner) is refused.</p>
+          <p className="text-xs text-gray-500">
+            {retailer.state ? `Agents in ${retailer.state} are listed first. ` : ''}An agent linked to the shop (same phone, or
+            the owner) is refused.
+          </p>
         </div>
       )}
 
