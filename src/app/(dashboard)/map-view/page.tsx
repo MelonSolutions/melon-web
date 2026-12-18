@@ -7,6 +7,8 @@ import dynamic from 'next/dynamic';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useAuthContext } from '@/context/AuthContext';
 import { getKYCDashboardStats } from '@/lib/api/kyc';
+import { sellerVisitsApi } from '@/lib/api/seller-visits';
+import { isMelonPlatformUser } from '@/lib/melon-admin';
 import {
   Clock,
   Download,
@@ -41,7 +43,7 @@ const InteractiveMap = dynamic(
 
 export default function MapViewPage() {
   const router = useRouter();
-  const { isTrial, isLoading: authLoading } = useAuthContext();
+  const { isTrial, isLoading: authLoading, user, organization } = useAuthContext();
 
   useEffect(() => {
     if (!authLoading && isTrial) {
@@ -156,6 +158,70 @@ export default function MapViewPage() {
       fetchKYCData();
     }
   }, [kycLayerRequested]);
+
+  // Marketplace retailers (Seller visits → Shop pin): Melon staff only
+  const retailerLayerRequested = searchParams.get('layer') === 'retailers';
+  const isMelonStaff = isMelonPlatformUser(user, organization);
+  const retailersLoadedRef = useRef(false);
+  useEffect(() => {
+    if (!retailerLayerRequested || !isMelonStaff || retailersLoadedRef.current) return;
+    retailersLoadedRef.current = true;
+    sellerVisitsApi
+      .retailers({ queue: 'all', limit: 200 })
+      .then((list) => {
+        const points = list.items
+          .filter((r) => r.location)
+          .map((r) => ({
+            id: r.id,
+            title: r.businessName ?? 'Unnamed shop',
+            description: r.verification,
+            lat: r.location!.lat,
+            lng: r.location!.lng,
+            sector: 'Finance' as const,
+            status: (r.queue === 'paused' ? 'paused' : 'active') as 'paused' | 'active',
+            impactScore: 0,
+            beneficiaries: 0,
+            coverage: 0,
+            activeAgents: 0,
+            city: r.city ?? undefined,
+            lga: r.lga ?? undefined,
+            state: r.state ?? undefined,
+            phone: r.phone ?? undefined,
+            retailer: {
+              code: r.code,
+              queue: r.queue,
+              verification: r.verification,
+              ownerName: r.ownerName,
+              address: r.address,
+              pausedReason: r.pausedReason,
+              openVisit: r.openVisit?.code ?? null,
+            },
+          }));
+        const layer: Layer = {
+          id: 'marketplace-retailers',
+          name: 'Marketplace retailers',
+          visible: true,
+          type: 'points',
+          count: points.length,
+          color: '#f59e0b',
+          opacity: 80,
+          data: points,
+          description: 'Retailer shop pins from the mobile app (seller visits)',
+          createdAt: new Date(),
+        };
+        setLayers((prev) => [layer, ...prev.filter((l) => l.id !== layer.id)]);
+        const focused = focusId ? points.find((p) => p.id === focusId) : undefined;
+        if (focused) {
+          setSelectedProject(focused as ProjectLocation);
+          setSidebarView('details');
+        }
+      })
+      .catch((e) => {
+        retailersLoadedRef.current = false;
+        addToast({ type: 'error', title: 'Could not load retailers', message: (e as Error).message });
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [retailerLayerRequested, isMelonStaff, focusId]);
 
   const [filters, setFilters] = useState<MapFilters>({
     dateRange: timeRange,

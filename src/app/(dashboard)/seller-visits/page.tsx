@@ -1,24 +1,24 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { format, formatDistanceToNow } from 'date-fns';
-import { MapPin, Store, X } from 'lucide-react';
+import Link from 'next/link';
+import { formatDistanceToNow } from 'date-fns';
+import { MapPin, Store } from 'lucide-react';
 import { PageHeader } from '@/components/layouts/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/Button';
-import { useToast } from '@/components/ui/Toast';
 import { useAuthContext } from '@/context/AuthContext';
 import { isMelonPlatformUser } from '@/lib/melon-admin';
 import { cn } from '@/lib/utils';
+import { RetailerList, RetailerQueue, RetailerRow, VisitRow, sellerVisitsApi } from '@/lib/api/seller-visits';
 import {
-  FieldAgent,
-  RetailerList,
-  RetailerQueue,
-  RetailerRow,
-  VisitDetail,
-  VisitRow,
-  sellerVisitsApi,
-} from '@/lib/api/seller-visits';
+  REASON_LABELS,
+  STATUS_LABELS,
+  SendAgentDialog,
+  VisitPanel,
+  place,
+  retailerMapHref,
+} from '@/components/seller-visits/visit-dialogs';
 
 type Tab = RetailerQueue | 'reports';
 
@@ -33,39 +33,6 @@ const TABS: Array<{ id: Tab; label: string; hint: string }> = [
   { id: 'all', label: 'All retailers', hint: 'Every retailer that has signed up in the app (closed accounts are left out). Managing accounts is in the Melonverse admin console.' },
 ];
 
-const REASON_LABELS: Record<string, string> = {
-  first_payout: 'Money owed: the first payout waits for a passed visit',
-  earnings_threshold: 'Earnings passed the visit threshold',
-  risk_escalated: 'A dataset was rated high risk',
-  listing_reported: 'A buyer reported a listing',
-  open_dispute: 'A buyer opened a dispute',
-};
-
-const FLAG_LABELS: Record<string, string> = {
-  no_gps: 'No GPS position with the report',
-  far_from_expected: 'Reported further from the shop than allowed',
-  short_visit: 'Less time on site than required',
-  no_photos: 'No photos',
-  no_record_sample: 'Source records were not sampled',
-  low_record_match: 'Too few sampled records matched',
-  business_not_confirmed: 'The agent could not confirm the business',
-  conflict_declared: 'The agent says they have a link to this shop',
-  conflict_unanswered: 'The agent did not answer the conflict question',
-};
-
-const STATUS_LABELS: Record<string, string> = {
-  open: 'In the area pool',
-  assigned: 'Agent assigned',
-  submitted: 'Report sent',
-  changes_requested: 'Changes asked',
-  approved: 'Approved',
-  rejected: 'Rejected',
-  cancelled: 'Cancelled',
-  expired: 'Expired',
-};
-
-const place = (r: Pick<RetailerRow, 'address' | 'lga' | 'city' | 'state'>) =>
-  [r.address, r.lga, r.city, r.state].filter(Boolean).join(', ');
 
 export default function SellerVisitsPage() {
   const { user, organization } = useAuthContext();
@@ -222,7 +189,9 @@ function RetailerTable({
           {rows.map((r) => (
             <tr key={r.id}>
               <td className="px-4 py-3">
-                <div className="font-medium text-gray-900">{r.businessName ?? 'Unnamed shop'}</div>
+                <Link href={`/seller-visits/${r.id}`} className="font-medium text-gray-900 hover:text-primary hover:underline">
+                  {r.businessName ?? 'Unnamed shop'}
+                </Link>
                 <div className="text-xs text-gray-500">
                   {[r.code, r.ownerName, r.phone].filter(Boolean).join(' · ')}
                 </div>
@@ -240,14 +209,13 @@ function RetailerTable({
               <td className="px-4 py-3 text-gray-700">
                 <div>{place(r) || '—'}</div>
                 {r.location && (
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${r.location.lat},${r.location.lng}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href={retailerMapHref(r)}
+                    prefetch={false}
                     className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
                   >
                     <MapPin className="h-3 w-3" /> Shop pin
-                  </a>
+                  </Link>
                 )}
               </td>
               <td className="px-4 py-3 text-gray-500">
@@ -264,6 +232,12 @@ function RetailerTable({
               </td>
               <td className="px-4 py-3 text-right">
                 <div className="flex justify-end gap-2">
+                  <Link
+                    href={`/seller-visits/${r.id}`}
+                    className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-surface px-3 text-sm font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-50"
+                  >
+                    View
+                  </Link>
                   {!r.openVisit && r.verification !== 'verified' && (
                     <Button size="sm" onClick={() => onSend(r)}>
                       {tab === 'in_review' ? 'Send another visit' : 'Send an agent'}
@@ -312,357 +286,5 @@ function ReportList({ rows, loading, onOpen }: { rows: VisitRow[] | null; loadin
         </button>
       ))}
     </div>
-  );
-}
-
-function Overlay({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
-  return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:p-8" onClick={onClose}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className="w-full max-w-2xl rounded-xl bg-surface shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
-          <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="rounded p-1 text-gray-500 hover:bg-gray-100">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        <div className="space-y-4 px-5 py-4">{children}</div>
-      </div>
-    </div>
-  );
-}
-
-function SendAgentDialog({ retailer, onClose, onSent }: { retailer: RetailerRow; onClose: () => void; onSent: () => void }) {
-  const { addToast } = useToast();
-  const [mode, setMode] = useState<'direct' | 'open'>('direct');
-  const [agentSearch, setAgentSearch] = useState(retailer.state ?? '');
-  const [agents, setAgents] = useState<FieldAgent[]>([]);
-  const [agentId, setAgentId] = useState('');
-  const [dueAt, setDueAt] = useState('');
-  const [instructions, setInstructions] = useState('');
-  const [reward, setReward] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (mode !== 'direct') return;
-    const t = setTimeout(() => {
-      sellerVisitsApi
-        .agents({ search: agentSearch.trim() || undefined })
-        .then(setAgents)
-        .catch((e) => setError((e as Error).message));
-    }, 300);
-    return () => clearTimeout(t);
-  }, [agentSearch, mode]);
-
-  const submit = async () => {
-    setError(null);
-    if (mode === 'direct' && !agentId) return setError('Choose the agent to send.');
-    const amount = reward.trim() ? Number(reward) : undefined;
-    if (amount !== undefined && (isNaN(amount) || amount < 0)) return setError('The visit pay must be 0 or more.');
-    setBusy(true);
-    try {
-      const v = await sellerVisitsApi.createVisit(retailer.id, {
-        dispatchMode: mode,
-        ...(mode === 'direct' ? { agentId } : {}),
-        kind: 'initial',
-        ...(dueAt ? { dueAt: new Date(`${dueAt}T18:00:00`).toISOString() } : {}),
-        ...(instructions.trim() ? { instructions: instructions.trim() } : {}),
-        ...(amount !== undefined ? { rewardAmount: amount } : {}),
-      });
-      addToast({
-        type: 'success',
-        title: `Visit ${v.code} created`,
-        message: mode === 'direct' ? 'The agent sees it in the app now.' : 'Agents in the area can claim it in the app.',
-      });
-      onSent();
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <Overlay title={`Visit ${retailer.businessName ?? 'this shop'}`} onClose={onClose}>
-      <p className="text-sm text-gray-600">
-        {place(retailer) || 'No address'}
-        {retailer.location ? ' · the agent is checked against the shop pin' : ''}
-      </p>
-      <div className="grid gap-2 sm:grid-cols-2">
-        {(['direct', 'open'] as const).map((m) => (
-          <label
-            key={m}
-            className={cn(
-              'flex cursor-pointer items-start gap-2 rounded-lg border p-3 text-sm',
-              mode === m ? 'border-primary bg-primary/5' : 'border-gray-200',
-            )}
-          >
-            <input type="radio" checked={mode === m} onChange={() => setMode(m)} className="mt-1" />
-            <span>
-              <span className="block font-medium text-gray-900">{m === 'direct' ? 'Send an agent' : 'Area pool'}</span>
-              <span className="block text-xs text-gray-500">
-                {m === 'direct'
-                  ? 'You pick the agent; only they see it.'
-                  : 'Any active agent nearby can claim it in the app.'}
-              </span>
-            </span>
-          </label>
-        ))}
-      </div>
-
-      {mode === 'direct' && (
-        <div className="space-y-2">
-          <input
-            value={agentSearch}
-            onChange={(e) => setAgentSearch(e.target.value)}
-            placeholder="Search agents by name, code, phone or place"
-            className="w-full rounded-lg border border-gray-300 bg-surface px-3 py-2 text-sm"
-          />
-          <div className="max-h-56 overflow-y-auto rounded-lg border border-gray-200">
-            {agents.length === 0 ? (
-              <p className="p-3 text-sm text-gray-500">No active agents match.</p>
-            ) : (
-              agents.map((a) => (
-                <label key={a.id} className="flex cursor-pointer items-center gap-3 border-b border-gray-100 px-3 py-2 text-sm last:border-0 hover:bg-gray-50">
-                  <input type="radio" name="agent" checked={agentId === a.id} onChange={() => setAgentId(a.id)} />
-                  <span className="font-medium text-gray-900">{a.name}</span>
-                  <span className="text-xs text-gray-500">
-                    {[a.code, a.town, a.lga, a.state].filter(Boolean).join(' · ')}
-                  </span>
-                </label>
-              ))
-            )}
-          </div>
-          <p className="text-xs text-gray-500">An agent linked to the shop (same phone, or the owner) is refused.</p>
-        </div>
-      )}
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="text-sm">
-          <span className="mb-1 block font-medium text-gray-700">Due by (optional)</span>
-          <input
-            type="date"
-            value={dueAt}
-            min={format(new Date(), 'yyyy-MM-dd')}
-            onChange={(e) => setDueAt(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 bg-surface px-3 py-2"
-          />
-        </label>
-        <label className="text-sm">
-          <span className="mb-1 block font-medium text-gray-700">Visit pay (optional)</span>
-          <input
-            type="number"
-            min="0"
-            value={reward}
-            onChange={(e) => setReward(e.target.value)}
-            placeholder="Standard rate"
-            className="w-full rounded-lg border border-gray-300 bg-surface px-3 py-2"
-          />
-        </label>
-      </div>
-      <label className="block text-sm">
-        <span className="mb-1 block font-medium text-gray-700">Notes for the agent (optional)</span>
-        <textarea
-          value={instructions}
-          onChange={(e) => setInstructions(e.target.value)}
-          rows={3}
-          maxLength={2000}
-          className="w-full rounded-lg border border-gray-300 bg-surface px-3 py-2"
-          placeholder="e.g. Ask to see the sales book for last month"
-        />
-      </label>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <div className="flex justify-end gap-2">
-        <Button variant="secondary" onClick={onClose} disabled={busy}>
-          Cancel
-        </Button>
-        <Button onClick={submit} disabled={busy}>
-          {busy ? 'Sending…' : mode === 'direct' ? 'Send agent' : 'Publish to the pool'}
-        </Button>
-      </div>
-    </Overlay>
-  );
-}
-
-function Check({ ok, label }: { ok: boolean | undefined; label: string }) {
-  return (
-    <li className="flex items-center gap-2">
-      <span className={cn('inline-block h-2 w-2 rounded-full', ok ? 'bg-green-500' : 'bg-red-500')} />
-      <span className={ok ? 'text-gray-800' : 'text-red-700'}>{label}</span>
-    </li>
-  );
-}
-
-function VisitPanel({ visitRef, onClose, onChanged }: { visitRef: string; onClose: () => void; onChanged: () => void }) {
-  const { addToast } = useToast();
-  const [v, setV] = useState<VisitDetail | null>(null);
-  const [note, setNote] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    sellerVisitsApi
-      .visit(visitRef)
-      .then(setV)
-      .catch((e) => setError((e as Error).message));
-  }, [visitRef]);
-
-  const act = async (outcome: 'approved' | 'changes_requested' | 'rejected' | 'cancel') => {
-    setError(null);
-    if ((outcome === 'changes_requested' || outcome === 'rejected') && !note.trim()) {
-      return setError('Tell the agent what is wrong in the note.');
-    }
-    setBusy(true);
-    try {
-      if (outcome === 'cancel') await sellerVisitsApi.cancel(visitRef);
-      else await sellerVisitsApi.review(visitRef, outcome, note.trim() || undefined);
-      addToast({
-        type: 'success',
-        title:
-          outcome === 'approved'
-            ? 'Approved. If every check passed, the shop is now verified.'
-            : outcome === 'cancel'
-              ? 'Visit cancelled'
-              : outcome === 'rejected'
-                ? 'Report rejected'
-                : 'Sent back to the agent',
-      });
-      onChanged();
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const r = v?.report;
-  const sample = r?.recordSample;
-  return (
-    <Overlay title={v ? `${v.code} · ${v.seller?.name ?? 'Seller'}` : 'Visit'} onClose={onClose}>
-      {!v ? (
-        <p className="text-sm text-gray-500">{error ?? 'Loading…'}</p>
-      ) : (
-        <>
-          <p className="text-xs text-gray-500">
-            Approving verifies the shop if every check passes. A failed visit doesn’t stop sales on its own: Ops see it
-            in the Melonverse admin console and decide whether to pause the shop.
-          </p>
-          <p className="text-sm text-gray-600">
-            {STATUS_LABELS[v.status] ?? v.status}
-            {v.agent ? ` · ${v.agent.name ?? 'Agent'} (${v.agent.code})` : ' · not claimed yet'}
-            {v.dueAt ? ` · due ${format(new Date(v.dueAt), 'd MMM yyyy')}` : ''}
-          </p>
-          {v.flags.length > 0 && (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-              <p className="font-medium">Flags</p>
-              <ul className="mt-1 list-disc pl-5">
-                {v.flags.map((f) => (
-                  <li key={f}>{FLAG_LABELS[f] ?? f}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {r ? (
-            <div className="space-y-3 text-sm">
-              <ul className="space-y-1">
-                <Check ok={r.businessConfirmed} label={`Business found at the address${r.businessName ? ` (sign: ${r.businessName})` : ''}`} />
-                <Check ok={r.ownerIdSighted} label="Owner’s ID seen in person" />
-                <Check ok={r.tradingObserved} label="Trading going on" />
-                <Check ok={r.contactConfirmed} label="Phone number confirmed" />
-                <Check
-                  ok={Boolean(sample?.checked && sample.recordsCompared > 0 && sample.matched / sample.recordsCompared >= 0.8)}
-                  label={
-                    sample?.checked
-                      ? `${sample.matched} of ${sample.recordsCompared} sampled records matched the shop’s books`
-                      : 'Records not sampled'
-                  }
-                />
-              </ul>
-              <p className="text-gray-600">
-                {r.timeOnSiteSec ? `${Math.round(r.timeOnSiteSec / 60)} min on site` : 'Time on site not recorded'}
-                {typeof r.lat === 'number' && typeof r.lng === 'number' && (
-                  <>
-                    {' · '}
-                    <a
-                      href={`https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline"
-                    >
-                      where the agent reported from
-                    </a>
-                  </>
-                )}
-              </p>
-              {r.notes && <p className="rounded-lg bg-gray-50 p-3 text-gray-700">{r.notes}</p>}
-              {r.photos && r.photos.length > 0 && (
-                <div className="grid grid-cols-3 gap-2">
-                  {r.photos.map((p, i) => (
-                    <a key={i} href={p.url} target="_blank" rel="noopener noreferrer" className="block">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.url} alt={p.tag ?? 'Visit photo'} className="h-24 w-full rounded-lg object-cover" />
-                      {p.tag && <span className="text-xs text-gray-500">{p.tag}</span>}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          ) : (
-            <p className="text-sm text-gray-500">No report yet.</p>
-          )}
-          {v.review && (
-            <p className="text-sm text-gray-600">
-              Verdict: {v.review.outcome.replace('_', ' ')}
-              {v.review.note ? ` (${v.review.note})` : ''}
-            </p>
-          )}
-
-          {v.status === 'submitted' && (
-            <label className="block text-sm">
-              <span className="mb-1 block font-medium text-gray-700">Note to the agent (needed to send back or reject)</span>
-              <textarea
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                rows={2}
-                maxLength={1000}
-                className="w-full rounded-lg border border-gray-300 bg-surface px-3 py-2"
-              />
-            </label>
-          )}
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          <div className="flex flex-wrap justify-end gap-2">
-            {['open', 'assigned', 'changes_requested'].includes(v.status) && (
-              <Button variant="danger" onClick={() => act('cancel')} disabled={busy}>
-                Cancel visit
-              </Button>
-            )}
-            {v.status === 'submitted' && (
-              <>
-                <Button variant="danger" onClick={() => act('rejected')} disabled={busy}>
-                  Reject
-                </Button>
-                <Button variant="secondary" onClick={() => act('changes_requested')} disabled={busy}>
-                  Send back
-                </Button>
-                <Button variant="success" onClick={() => act('approved')} disabled={busy}>
-                  Approve
-                </Button>
-              </>
-            )}
-          </div>
-        </>
-      )}
-    </Overlay>
   );
 }
