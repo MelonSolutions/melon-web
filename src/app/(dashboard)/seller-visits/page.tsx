@@ -20,16 +20,17 @@ import {
   sellerVisitsApi,
 } from '@/lib/api/seller-visits';
 
-type Tab = Exclude<RetailerQueue, 'all'> | 'reports';
+type Tab = RetailerQueue | 'reports';
 
 const TABS: Array<{ id: Tab; label: string; hint: string }> = [
   { id: 'needs_visit', label: 'Needs a visit', hint: 'Retailers sell without a visit. These have a reason to check them in person.' },
-  { id: 'reports', label: 'Reports to judge', hint: 'An agent has visited. If the visit fails, pause the shop’s sales.' },
+  { id: 'reports', label: 'Reports to judge', hint: 'An agent has visited. A failed visit shows on the shop in the Melonverse admin console, where Ops decide whether to pause it.' },
   { id: 'visit_open', label: 'Visit under way', hint: 'An agent is on the way, or the visit is waiting in the area pool.' },
-  { id: 'in_review', label: 'Needs a look', hint: 'A visit was approved but a check failed (for example, too few records matched). Decide whether to pause the shop or send another visit.' },
+  { id: 'in_review', label: 'Needs a look', hint: 'A visit was approved but a check failed (for example, too few records matched). Send another visit, or ask Ops to pause the shop in the Melonverse admin console.' },
   { id: 'not_visited', label: 'Not visited', hint: 'Selling with nothing that calls for a visit. You can still send one.' },
   { id: 'verified', label: 'Verified', hint: 'A visit confirmed these shops.' },
-  { id: 'paused', label: 'Paused', hint: 'Sales paused by Melon: their datasets are off sale and new uploads are refused.' },
+  { id: 'paused', label: 'Paused', hint: 'Ops paused these shops in the Melonverse admin console. Send an agent if a new visit could clear one.' },
+  { id: 'all', label: 'All retailers', hint: 'Every retailer that has signed up in the app (closed accounts are left out). Managing accounts is in the Melonverse admin console.' },
 ];
 
 const REASON_LABELS: Record<string, string> = {
@@ -118,7 +119,7 @@ export default function SellerVisitsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Seller visits"
-        description="Marketplace retailers sign up in the mobile app and sell straight away. Send a field agent when something calls for a check, judge the report, and pause a shop if it shouldn’t be selling."
+        description="Marketplace retailers sign up in the mobile app and sell straight away. Send a field agent when something calls for a check and judge the report. Pausing, closing or editing a retailer is done in the Melonverse admin console."
       />
 
       <div className="flex flex-wrap gap-2 border-b border-gray-200">
@@ -161,7 +162,6 @@ export default function SellerVisitsPage() {
           tab={tab}
           onSend={setSendTo}
           onOpenVisit={setJudging}
-          onChanged={load}
         />
       )}
 
@@ -195,14 +195,12 @@ function RetailerTable({
   tab,
   onSend,
   onOpenVisit,
-  onChanged,
 }: {
   rows: RetailerRow[] | null;
   loading: boolean;
   tab: Tab;
   onSend: (r: RetailerRow) => void;
   onOpenVisit: (code: string) => void;
-  onChanged: () => void;
 }) {
   if (!rows) return <p className="text-sm text-gray-500">{loading ? 'Loading…' : ''}</p>;
   if (!rows.length) {
@@ -266,12 +264,11 @@ function RetailerTable({
               </td>
               <td className="px-4 py-3 text-right">
                 <div className="flex justify-end gap-2">
-                  {!r.openVisit && tab !== 'verified' && tab !== 'paused' && (
+                  {!r.openVisit && r.verification !== 'verified' && (
                     <Button size="sm" onClick={() => onSend(r)}>
                       {tab === 'in_review' ? 'Send another visit' : 'Send an agent'}
                     </Button>
                   )}
-                  <PauseButton retailer={r} onDone={onChanged} />
                 </div>
               </td>
             </tr>
@@ -279,41 +276,6 @@ function RetailerTable({
         </tbody>
       </table>
     </div>
-  );
-}
-
-function PauseButton({ retailer, onDone }: { retailer: RetailerRow; onDone: () => void }) {
-  const { addToast } = useToast();
-  const [busy, setBusy] = useState(false);
-  const paused = retailer.accountStatus === 'suspended';
-  const run = async () => {
-    let reason = '';
-    if (!paused) {
-      reason = window.prompt(`Why pause ${retailer.businessName ?? 'this shop'}? The retailer sees this.`)?.trim() ?? '';
-      if (!reason) return;
-    } else if (!window.confirm(`Resume sales for ${retailer.businessName ?? 'this shop'}?`)) {
-      return;
-    }
-    setBusy(true);
-    try {
-      if (paused) {
-        const res = await sellerVisitsApi.resume(retailer.id);
-        addToast({ type: 'success', title: 'Sales resumed', message: `${res.listingsBack} dataset(s) back on sale.` });
-      } else {
-        const res = await sellerVisitsApi.pause(retailer.id, reason);
-        addToast({ type: 'success', title: 'Sales paused', message: `${res.listingsTakenOff} dataset(s) taken off sale.` });
-      }
-      onDone();
-    } catch (e) {
-      addToast({ type: 'error', title: 'That didn’t work', message: (e as Error).message });
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (
-    <Button size="sm" variant={paused ? 'secondary' : 'ghost'} onClick={run} disabled={busy}>
-      {paused ? 'Resume sales' : 'Pause sales'}
-    </Button>
   );
 }
 
@@ -593,8 +555,8 @@ function VisitPanel({ visitRef, onClose, onChanged }: { visitRef: string; onClos
       ) : (
         <>
           <p className="text-xs text-gray-500">
-            Approving verifies the shop if every check passes. A failed visit doesn’t stop sales on its own: pause the
-            shop from the list if it shouldn’t be selling.
+            Approving verifies the shop if every check passes. A failed visit doesn’t stop sales on its own: Ops see it
+            in the Melonverse admin console and decide whether to pause the shop.
           </p>
           <p className="text-sm text-gray-600">
             {STATUS_LABELS[v.status] ?? v.status}
