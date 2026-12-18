@@ -37,7 +37,7 @@ export interface RetailerList {
   total: number;
   page: number;
   limit: number;
-  counts: Record<Exclude<RetailerQueue, 'all'>, number>;
+  counts: Record<RetailerQueue, number>;
   items: RetailerRow[];
 }
 
@@ -140,16 +140,6 @@ export const sellerVisitsApi = {
     call<VisitDetail>(`/visits/${encodeURIComponent(ref)}/review`, {
       method: 'POST',
       body: JSON.stringify({ outcome, ...(note ? { note } : {}) }),
-    }),
-  pause: (sellerId: string, reason: string) =>
-    call<{ paused: boolean; listingsTakenOff: number }>(`/retailers/${encodeURIComponent(sellerId)}/pause`, {
-      method: 'POST',
-      body: JSON.stringify({ reason }),
-    }),
-  resume: (sellerId: string) =>
-    call<{ resumed: boolean; listingsBack: number }>(`/retailers/${encodeURIComponent(sellerId)}/resume`, {
-      method: 'POST',
-      body: '{}',
     }),
   cancel: (ref: string) => call<VisitDetail>(`/visits/${encodeURIComponent(ref)}/cancel`, { method: 'POST', body: '{}' }),
 };
