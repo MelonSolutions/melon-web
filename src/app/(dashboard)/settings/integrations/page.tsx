@@ -4,20 +4,28 @@ import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import {
-  ArrowLeft, Plus, Key, Eye, EyeOff, CheckCircle, Zap, Globe, Trash2, ExternalLink, Play, RefreshCw, ChevronDown, ChevronUp, Send, Copy, Search, Filter, Clock, Activity
+  ArrowLeft, Plus, Key, Eye, EyeOff, CheckCircle, Zap, Globe, Trash2, ExternalLink, Play, RefreshCw, ChevronDown, ChevronUp, Send, Copy, RotateCcw, Search, Filter, Clock, Activity
 } from 'lucide-react';
 import { listApiKeys, createApiKey, revokeApiKey, rotateApiKey, ApiKey, getApiLogs, ApiLog, ApiLogsResponse } from '@/lib/api/api-keys';
-import { getEndpoints, createEndpoint, deleteEndpoint, rotateEndpointSecret, getEndpointHistory, testEndpoint, replayEvent, WebhookEndpoint, WebhookEventLog } from '@/lib/api/webhooks';
+import { getEndpoints, createEndpoint, deleteEndpoint, reenableEndpoint, rotateEndpointSecret, getEndpointHistory, testEndpoint, replayEvent, WebhookEndpoint, WebhookEventLog } from '@/lib/api/webhooks';
 import RequestLogsSection from '@/components/settings/RequestLogsSection';
 
+// Mirrors melon-core AVAILABLE_WEBHOOK_EVENTS (webhooks-out/dto/webhook-endpoint.dto.ts):
+// core refuses a subscription to any event not in its list
 const AVAILABLE_EVENTS_INFO = [
-  { id: 'verification.completed', label: 'verification.completed', description: 'Triggered when a KYC verification check successfully completes and passes.' },
-  { id: 'verification.rejected', label: 'verification.rejected', description: 'Triggered when a KYC verification check is rejected or fails verification.' },
-  { id: 'verification.assigned', label: 'verification.assigned', description: 'Triggered when a verification request is assigned to a review agent.' },
-  { id: 'verification.in_review', label: 'verification.in_review', description: 'Triggered when a verification enters active manual or AI review.' },
-  { id: 'customer.created', label: 'customer.created', description: 'Triggered when a new KYC customer profile is created.' },
-  { id: 'customer.updated', label: 'customer.updated', description: 'Triggered whenever customer profile details or status change.' },
-  { id: 'address.verified', label: 'address.verified', description: 'Triggered when physical address verification is finalized.' },
+  { id: 'customer.created', label: 'customer.created', description: 'A new customer was created for verification.' },
+  { id: 'customer.updated', label: 'customer.updated', description: "A customer's details were updated." },
+  { id: 'verification.assigned', label: 'verification.assigned', description: 'A field agent claimed an address to verify.' },
+  { id: 'verification.in_review', label: 'verification.in_review', description: 'The agent started the visit.' },
+  { id: 'verification.submitted', label: 'verification.submitted', description: "The agent submitted their report; the address is waiting for your decision." },
+  { id: 'address.verified', label: 'address.verified', description: 'One address was approved while others on the request are still open.' },
+  { id: 'verification.completed', label: 'verification.completed', description: 'The request is Verified (check hasAddressException for an address that failed).' },
+  { id: 'verification.not_approved', label: 'verification.not_approved', description: 'The request is Not Approved.' },
+  { id: 'verification.rejected', label: 'verification.rejected', description: 'The request is Rejected.' },
+  { id: 'verification.expired', label: 'verification.expired', description: 'The request expired: not claimed in time, or a reported issue was not resolved.' },
+  { id: 'verification.reclaimed', label: 'verification.reclaimed', description: 'The agent ran out of time; the address is back in the pool for another agent.' },
+  { id: 'verification.issue_reported', label: 'verification.issue_reported', description: 'A field agent reported a problem instead of submitting.' },
+  { id: 'verification.issue_resolved', label: 'verification.issue_resolved', description: 'A reported problem was resolved.' },
 ];
 
 const Tooltip = ({ children, content }: { children: React.ReactNode; content: string }) => {
@@ -281,6 +289,29 @@ export default function IntegrationsSettingsPage() {
     }
   };
 
+  const [reenablingEndpointId, setReenablingEndpointId] = useState<string | null>(null);
+
+  const handleReenableWebhook = async (hookId: string) => {
+    setReenablingEndpointId(hookId);
+    try {
+      await reenableEndpoint(hookId);
+      await fetchWebhooks();
+      setCustomAlert({
+        type: 'success',
+        title: 'Webhook Re-enabled',
+        message: 'New events will be sent to this endpoint again. Events from while it was disabled were not sent; use Send Test Event to check your server is reachable.',
+      });
+    } catch (error) {
+      setCustomAlert({
+        type: 'error',
+        title: 'Could Not Re-enable Webhook',
+        message: getErrorMessage(error) || 'Could not re-enable the webhook endpoint. Try again.',
+      });
+    } finally {
+      setReenablingEndpointId(null);
+    }
+  };
+
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'connected':
@@ -288,6 +319,7 @@ export default function IntegrationsSettingsPage() {
         return 'bg-green-100 text-green-800';
       case 'disconnected':
       case 'disabled':
+      case 'inactive':
       case 'revoked':
         return 'bg-red-100 text-red-800';
       case 'configured':
@@ -827,7 +859,7 @@ export default function IntegrationsSettingsPage() {
                     <div className="flex items-center gap-2 mb-1">
                       <h3 className="text-sm font-medium text-gray-900">{webhook.url}</h3>
                       <span className={`px-2 py-0.5 text-xs rounded-full ${getStatusBadge(webhook.status)}`}>
-                        {webhook.status}
+                        {webhook.status === 'inactive' ? 'disabled' : webhook.status}
                       </span>
                       {webhook.environment && (
                         <span className="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-600 uppercase border border-gray-200 font-mono">
@@ -836,8 +868,25 @@ export default function IntegrationsSettingsPage() {
                       )}
                     </div>
                     <p className="text-xs text-gray-500">Events: {webhook.events.join(', ')}</p>
+                    {webhook.status === 'inactive' && (
+                      <p className="text-xs text-red-600 mt-1">
+                        {webhook.disabledReason === 'auto_disabled_consecutive_failures'
+                          ? 'Disabled after 10 failed deliveries in a row. Fix your server, then re-enable it.'
+                          : 'This endpoint is disabled and receives no events.'}
+                      </p>
+                    )}
                   </div>
                   <div className="flex items-center gap-2">
+                    {webhook.status === 'inactive' && (
+                      <button
+                        onClick={() => handleReenableWebhook(webhook.id)}
+                        disabled={reenablingEndpointId === webhook.id}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-green-700 bg-green-50 border border-green-200 hover:bg-green-100 rounded-lg transition-colors disabled:opacity-50"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        {reenablingEndpointId === webhook.id ? 'Re-enabling…' : 'Re-enable'}
+                      </button>
+                    )}
                     <Tooltip content="Send Test Event">
                       <button
                         onClick={async () => {
