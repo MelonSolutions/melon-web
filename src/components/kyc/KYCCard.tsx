@@ -11,6 +11,7 @@ import { useToast } from '@/components/ui/Toast';
 import { useModal } from '@/components/ui/Modal';
 import { EditKYCModal } from './EditKYCModal';
 import { RejectKYCModal } from './RejectKYCModal';
+import { canRejectRequest } from '@/lib/kyc-reject';
 import { getUserId } from '@/lib/utils';
 import { useAuthContext } from '@/context/AuthContext';
 import { isMelonPlatformUser } from '@/lib/melon-admin';
@@ -272,7 +273,7 @@ export function KYCCard({ user, view, onRefetch, selectable, isSelected, onToggl
                       <Save className="w-4 h-4 text-blue-600" />
                       Edit Request
                     </button>
-                    {isMelonAdmin && user.status !== 'REJECTED' && user.status !== 'VERIFIED' && (
+                    {isMelonAdmin && canRejectRequest(user) && (
                       <button
                         onClick={(e) => {
                           e.preventDefault();
@@ -737,7 +738,7 @@ export function KYCCard({ user, view, onRefetch, selectable, isSelected, onToggl
                       <Save className="w-4 h-4 text-blue-600" />
                       Edit Request
                     </button>
-                    {isMelonAdmin && user.status !== 'REJECTED' && user.status !== 'VERIFIED' && (
+                    {isMelonAdmin && canRejectRequest(user) && (
                       <button
                         onClick={() => {
                           openModal(<RejectKYCModal user={user} onClose={closeModal} onSuccess={onRefetch} />, { size: 'lg' });

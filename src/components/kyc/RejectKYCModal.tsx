@@ -1,14 +1,43 @@
 'use client';
 
 import { useState } from 'react';
-import { X, Upload, Trash2, ShieldAlert } from 'lucide-react';
-import { KYCUser, UpdateKYCUserRequest, RejectionCode, REJECTION_CODE_OPTIONS } from '@/types/kyc';
+import { Upload, Trash2, ShieldAlert, AlertTriangle } from 'lucide-react';
+import { KYCUser, UpdateKYCUserRequest, RejectionCode, REJECTION_CODE_LABELS, getStatusDisplayName } from '@/types/kyc';
+import {
+    requestAddresses,
+    groupedRejectionOptions,
+    AGENT_FAULT_CODES,
+    CUSTOMER_FAULT_CODES,
+    RequestAddress,
+} from '@/lib/kyc-reject';
 import { updateKYCUser, ApiError, uploadDocument, uploadImageToCloudinary } from '@/lib/api/kyc';
 import { useToast } from '@/components/ui/Toast';
 import { Button } from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Select from '@/components/ui/Select';
 import Image from 'next/image';
+
+const CATEGORY_OPTIONS = groupedRejectionOptions();
+
+const effectText = (address: RequestAddress): string => {
+    switch (address.effect) {
+        case 'unclaimed':
+            return 'Not claimed yet. It will be closed; no agent is affected.';
+        case 'in_field':
+            return "An agent has claimed it and may be on the way. It will be closed and the agent won't be paid.";
+        case 'submitted':
+            return "The agent has submitted a report. It will be rejected and the agent won't be paid. If the visit was done properly, choose Not Approved on this address instead.";
+        default:
+            return `${address.status ? getStatusDisplayName(address.status) : 'Decided'}. Keeps its decision.`;
+    }
+};
+
+const effectTone: Record<RequestAddress['effect'], string> = {
+    unclaimed: 'text-gray-600',
+    in_field: 'text-amber-700',
+    submitted: 'text-error',
+    keeps_decision: 'text-gray-500',
+};
 
 interface RejectKYCModalProps {
     user: KYCUser;
@@ -23,6 +52,19 @@ export function RejectKYCModal({ user, onClose, onSuccess }: RejectKYCModalProps
 
     const [code, setCode] = useState<RejectionCode | ''>('');
     const [reason, setReason] = useState('');
+    // Until the user types their own reason, it follows the chosen category
+    const [reasonEdited, setReasonEdited] = useState(false);
+
+    const addresses = requestAddresses(user);
+    const closing = addresses.filter((a) => a.effect !== 'keeps_decision');
+    const agentsAffected = addresses.some((a) => a.effect === 'in_field' || a.effect === 'submitted');
+    const isAgentFault = !!code && AGENT_FAULT_CODES.includes(code);
+    const isCustomerFault = !!code && CUSTOMER_FAULT_CODES.includes(code);
+
+    const handleCategoryChange = (value: RejectionCode | '') => {
+        setCode(value);
+        if (!reasonEdited) setReason(value ? REJECTION_CODE_LABELS[value] : '');
+    };
     const [note, setNote] = useState('');
     const [evidenceFiles, setEvidenceFiles] = useState<{ url: string; tag?: string; }[]>([]);
 
@@ -74,7 +116,7 @@ export function RejectKYCModal({ user, onClose, onSuccess }: RejectKYCModalProps
             addToast({
                 type: 'error',
                 title: 'Validation Error',
-                message: 'A rejection reason is required.',
+                message: 'Give a short reason.',
             });
             return;
         }
@@ -83,7 +125,7 @@ export function RejectKYCModal({ user, onClose, onSuccess }: RejectKYCModalProps
             addToast({
                 type: 'error',
                 title: 'Validation Error',
-                message: 'Detailed notes are mandatory.',
+                message: 'Add details explaining the rejection.',
             });
             return;
         }
@@ -103,20 +145,21 @@ export function RejectKYCModal({ user, onClose, onSuccess }: RejectKYCModalProps
 
             addToast({
                 type: 'success',
-                title: 'Request Rejected',
-                message: 'The verification request has been successfully rejected.',
+                title: 'Request rejected',
+                message:
+                    closing.length > 0
+                        ? `${closing.length} open address${closing.length === 1 ? '' : 'es'} closed.`
+                        : 'The request is marked Rejected.',
             });
 
             onSuccess();
             onClose();
         } catch (error) {
-            if (error instanceof ApiError) {
-                addToast({
-                    type: 'error',
-                    title: 'Rejection Failed',
-                    message: error.message,
-                });
-            }
+            addToast({
+                type: 'error',
+                title: 'Could not reject the request',
+                message: error instanceof ApiError ? error.message : 'Something went wrong. Try again.',
+            });
         } finally {
             setLoading(false);
         }
@@ -130,9 +173,9 @@ export function RejectKYCModal({ user, onClose, onSuccess }: RejectKYCModalProps
                         <ShieldAlert className="w-5 h-5 text-error" />
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold text-error">Reject Verification</h3>
-                        <p className="text-sm text-error/80 mt-0.5">
-                            Super Admin Override Action
+                        <h3 className="text-xl font-semibold text-error">Reject request</h3>
+                        <p className="text-sm text-gray-600 mt-0.5">
+                            {user.firstName} {user.lastName}
                         </p>
                     </div>
                 </div>
@@ -140,45 +183,70 @@ export function RejectKYCModal({ user, onClose, onSuccess }: RejectKYCModalProps
 
             <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-6">
                 <div className="space-y-4">
-                    <p className="text-sm text-gray-600 mb-4">
-                        You are about to reject the verification request for <span className="font-semibold text-gray-900">{user.firstName} {user.lastName}</span>.
-                        Please provide detail regarding the rejection so the client can understand why it failed or address the issues.
-                    </p>
+                    <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+                        <p className="text-sm font-medium text-gray-900 mb-2">What this does</p>
+                        <ul className="space-y-2">
+                            {addresses.map((address) => (
+                                <li key={address.index} className="text-sm">
+                                    <span className="font-medium text-gray-900">{address.label}: </span>
+                                    <span className={effectTone[address.effect]}>{effectText(address)}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
 
                     <Select
                         label="Category"
-                        options={REJECTION_CODE_OPTIONS}
+                        options={CATEGORY_OPTIONS}
                         value={code}
-                        onChange={(e) => setCode(e.target.value as RejectionCode | '')}
+                        onChange={(e) => handleCategoryChange(e.target.value as RejectionCode | '')}
+                        helperText={isAgentFault ? "Use this when the agent's work was wrong." : undefined}
                         required
                         autoFocus
                     />
 
+                    {isCustomerFault && agentsAffected && (
+                        <div className="flex gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                            <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                            <p>
+                                The customer, not the agent, is the reason. Rejecting means the agent isn&rsquo;t paid.
+                                Where the agent has already visited and submitted, choose <strong>Not Approved</strong> on
+                                that address instead, so they are paid for the visit.
+                            </p>
+                        </div>
+                    )}
+
                     <Input
-                        label="Rejection Reason"
-                        placeholder="e.g. Invalid Address, Unreachable Customer"
+                        label="Reason"
+                        placeholder="A short summary"
                         value={reason}
-                        onChange={(e) => setReason(e.target.value)}
+                        onChange={(e) => {
+                            setReason(e.target.value);
+                            setReasonEdited(true);
+                        }}
+                        helperText="The agent sees this in their app."
                         required
                     />
 
                     <div className="space-y-1.5">
                         <label className="block text-sm font-medium text-gray-900">
-                            Detailed Notes <span className="text-error">*</span>
+                            Details <span className="text-error">*</span>
                         </label>
                         <textarea
                             className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm transition-all placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-4 focus:ring-primary-500/10 min-h-[120px] resize-y"
-                            placeholder="Provide detail on the rejection, agent activity logs, or call issues. This note is mandatory."
+                            placeholder="What went wrong, e.g. calls to the customer, what the photos show"
                             value={note}
                             onChange={(e) => setNote(e.target.value)}
                             required
                         />
+                        <p className="text-sm text-gray-500">The agent sees these details too.</p>
                     </div>
 
                     <div className="space-y-3">
                         <label className="block text-sm font-medium text-gray-900">
-                            Evidence / Screenshots (Optional)
+                            Evidence images (optional)
                         </label>
+                        <p className="text-sm text-gray-500 -mt-1">The agent sees these too.</p>
 
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                             {evidenceFiles.map((file, index) => (
@@ -234,7 +302,11 @@ export function RejectKYCModal({ user, onClose, onSuccess }: RejectKYCModalProps
             </form>
 
             <div className="p-6 border-t border-gray-200 bg-gray-50 flex items-center justify-between gap-3">
-                <span className="text-xs text-gray-500 italic">This action will immediately set the status to REJECTED.</span>
+                <span className="text-xs text-gray-500">
+                    {closing.length > 0
+                        ? `Closes ${closing.length} open address${closing.length === 1 ? '' : 'es'}. This can't be undone.`
+                        : "Marks the request Rejected. This can't be undone."}
+                </span>
                 <div className="flex gap-3">
                     <Button variant="secondary" onClick={onClose} disabled={loading || uploading}>
                         Cancel
@@ -246,7 +318,7 @@ export function RejectKYCModal({ user, onClose, onSuccess }: RejectKYCModalProps
                         loading={loading}
                         disabled={uploading}
                     >
-                        Confirm Rejection
+                        Reject request
                     </Button>
                 </div>
             </div>
