@@ -13,7 +13,7 @@ export default function ProjectDetailsPage() {
   const projectId = params.id as string;
   
   const { project, loading, error } = useProject(projectId);
-  const [activeTab, setActiveTab] = useState<'overview' | 'metrics' | 'team' | 'reports' | 'timeline' | 'files'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'team' | 'reports'>('overview');
 
   if (loading) {
     return (
@@ -164,11 +164,8 @@ export default function ProjectDetailsPage() {
               <nav className="-mb-px flex gap-6 sm:gap-8 overflow-x-auto scrollbar-none whitespace-nowrap">
                 {[
                   { id: 'overview', label: 'Overview' },
-                  { id: 'metrics', label: 'Metrics' },
                   { id: 'team', label: 'Team' },
                   { id: 'reports', label: 'Reports' },
-                  { id: 'timeline', label: 'Timeline' },
-                  { id: 'files', label: 'Files' },
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -345,15 +342,6 @@ export default function ProjectDetailsPage() {
                 <ProjectReports projectId={projectId} />
               )}
 
-              {['metrics', 'timeline', 'files'].includes(activeTab) && (
-                <div className="text-center py-12">
-                  <p className="text-sm text-gray-600 mb-4">
-                    {activeTab === 'metrics' && 'Detailed metrics and analytics coming soon'}
-                    {activeTab === 'timeline' && 'Project timeline and milestones coming soon'}
-                    {activeTab === 'files' && 'File attachments coming soon'}
-                  </p>
-                </div>
-              )}
             </div>
           </div>
         </div>

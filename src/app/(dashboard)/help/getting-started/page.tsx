@@ -1,166 +1,195 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 'use client';
 
 import Link from 'next/link';
-import { SUPPORT_EMAIL } from '@/lib/contact';
-import { 
+import type { LucideIcon } from 'lucide-react';
+import {
   ArrowLeft,
-  CheckCircle,
-  Play,
+  FilePlus,
+  Activity,
+  MessageSquare,
+  ClipboardCheck,
+  Plug,
   FileText,
-  BarChart3,
-  Users,
-  Target,
-  Clock,
-  ExternalLink,
-  ChevronRight
+  Share2,
+  Download,
+  Zap,
 } from 'lucide-react';
+import { SUPPORT_EMAIL } from '@/lib/contact';
+import { useAuthContext } from '@/context/AuthContext';
+
+interface Step {
+  title: string;
+  body: React.ReactNode;
+  icon: LucideIcon;
+  actions: { label: string; href: string }[];
+}
+
+// Organization accounts: the address verification journey, in the order a client meets it
+const VERIFICATION_STEPS: Step[] = [
+  {
+    title: 'Create a verification request',
+    icon: FilePlus,
+    body: (
+      <>
+        Enter the customer&rsquo;s name, phone number and customer type, then the address to verify (up to 5
+        addresses, e.g. Home and Work). Add instructions for the agent if they help, such as &ldquo;call before
+        coming&rdquo;. To create many at once, upload a CSV file.
+      </>
+    ),
+    actions: [
+      { label: 'Create Request', href: '/kyc/create' },
+      { label: 'Bulk Upload', href: '/kyc/bulk-upload' },
+    ],
+  },
+  {
+    title: 'Follow it while agents work',
+    icon: Activity,
+    body: (
+      <>
+        Each address moves from <strong>Pending</strong> to <strong>Assigned</strong> (an agent claimed it),{' '}
+        <strong>In Review</strong> (the visit started) and <strong>Submitted</strong> (the report is ready for you).
+        An address nobody claims within 7 days expires.
+      </>
+    ),
+    actions: [{ label: 'Open KYC', href: '/kyc' }],
+  },
+  {
+    title: 'Answer agents who report a problem',
+    icon: MessageSquare,
+    body: (
+      <>
+        If an agent can&rsquo;t complete a visit (e.g. the customer is unreachable), the issue appears in Messages
+        and a red dot shows on the bell. Fix the request if needed, reply, then mark the issue as fixed. Issues left
+        unresolved for 5 days close and the address expires.
+      </>
+    ),
+    actions: [{ label: 'Open Messages', href: '/messages' }],
+  },
+  {
+    title: 'Review and decide each address',
+    icon: ClipboardCheck,
+    body: (
+      <>
+        Open the request to see the agent&rsquo;s photos, notes and location, then decide:{' '}
+        <strong>Approve</strong> when everything checks out, <strong>Not Approved</strong> when the agent did the
+        visit but the customer doesn&rsquo;t meet your criteria (the agent is still paid), or{' '}
+        <strong>Reject</strong> only when the agent&rsquo;s work was wrong (the agent isn&rsquo;t paid).
+      </>
+    ),
+    actions: [{ label: 'Open KYC', href: '/kyc' }],
+  },
+  {
+    title: 'Connect your own systems (optional)',
+    icon: Plug,
+    body: (
+      <>
+        Create API keys to send requests from your systems, and add a webhook so Melon tells you when a verification
+        changes.
+      </>
+    ),
+    actions: [
+      { label: 'Integrations', href: '/settings?tab=integrations' },
+      { label: 'API documentation', href: '/help/api-docs' },
+    ],
+  },
+];
+
+// Trial and Pay-Per-Use accounts only have surveys
+const SURVEY_STEPS: Step[] = [
+  {
+    title: 'Build a survey',
+    icon: FileText,
+    body: <>Add your questions: choices, text, numbers, dates, GPS location, photos and more.</>,
+    actions: [{ label: 'Create Survey', href: '/reports/create' }],
+  },
+  {
+    title: 'Publish and share it',
+    icon: Share2,
+    body: <>Publish the survey, then copy its link or send it by email to the people who should answer.</>,
+    actions: [{ label: 'Open Surveys', href: '/reports' }],
+  },
+  {
+    title: 'Collect and export responses',
+    icon: Download,
+    body: <>Responses appear as they arrive. Open a survey to read them, or export them all as a CSV file.</>,
+    actions: [{ label: 'Open Surveys', href: '/reports' }],
+  },
+  {
+    title: 'Upgrade when you need more',
+    icon: Zap,
+    body: (
+      <>
+        Trials include a limited number of responses. Upgrade to Pay-Per-Use for unlimited responses, or contact us
+        about a full organization account with address verification.
+      </>
+    ),
+    actions: [{ label: 'Upgrade', href: '/upgrade' }],
+  },
+];
 
 export default function GettingStartedPage() {
-  const steps = [
-    {
-      id: 1,
-      title: 'Complete Your Profile',
-      description: 'Set up your account with organization details and preferences',
-      timeEstimate: '5 minutes',
-      icon: Users,
-      completed: false,
-      actions: [
-        { label: 'Edit Profile', href: '/profile' },
-        { label: 'Organization Settings', href: '/settings' }
-      ]
-    },
-    {
-      id: 2,
-      title: 'Create Your First Project',
-      description: 'Add a project to your portfolio to start tracking impact',
-      timeEstimate: '10 minutes',
-      icon: Target,
-      completed: false,
-      actions: [
-        { label: 'Create Project', href: '/portfolio/create' }
-      ]
-    },
-    {
-      id: 3,
-      title: 'Set Up Impact Metrics',
-      description: 'Define key performance indicators to measure your success',
-      timeEstimate: '15 minutes',
-      icon: BarChart3,
-      completed: false,
-      actions: [
-        { label: 'Create Metric', href: '/impact-metrics/create' }
-      ]
-    },
-    {
-      id: 4,
-      title: 'Build Your First Report',
-      description: 'Create data collection forms to gather information',
-      timeEstimate: '20 minutes',
-      icon: FileText,
-      completed: false,
-      actions: [
-        { label: 'Create Report', href: '/reports/create' }
-      ]
-    }
-  ];
+  const { isTrial } = useAuthContext();
+  const steps = isTrial ? SURVEY_STEPS : VERIFICATION_STEPS;
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
-      {/* Header */}
       <div>
-        <Link 
+        <Link
           href="/help"
           className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 mb-4 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Help Center
         </Link>
-        
+
         <div className="bg-surface border border-gray-200 rounded-lg p-5 sm:p-8">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 mb-4">
-            Welcome to Melon
-          </h1>
-          <p className="text-lg text-gray-600 mb-6">
-            Get started with impact measurement in just a few steps. We&rsquo;ll guide you through 
-            setting up your first project, creating metrics, and collecting data.
+          <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 mb-4">Getting started</h1>
+          <p className="text-lg text-gray-600">
+            {isTrial
+              ? 'Build a survey, share it, and collect responses.'
+              : 'Send a customer’s address for verification by Melon’s field agents, follow the visit, and decide on the result.'}
           </p>
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <Clock className="w-4 h-4" />
-              <span>45 minutes to complete</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <Users className="w-4 h-4" />
-              <span>No technical skills required</span>
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* Setup Steps */}
-      <div className="space-y-6">
-        <h2 className="text-2xl font-semibold text-gray-900">Setup Steps</h2>
-        
+      <ol className="space-y-6">
         {steps.map((step, index) => (
-          <div key={step.id} className="bg-surface rounded-lg border border-gray-200 p-6">
+          <li key={step.title} className="bg-surface rounded-lg border border-gray-200 p-6">
             <div className="flex items-start gap-4">
-              <div className={`p-3 rounded-lg ${step.completed ? 'bg-green-100' : 'bg-gray-100'}`}>
-                {step.completed ? (
-                  <CheckCircle className="w-6 h-6 text-green-600" />
-                ) : (
-                  <step.icon className="w-6 h-6 text-gray-600" />
-                )}
+              <div className="p-3 rounded-lg bg-gray-100 flex-shrink-0">
+                <step.icon className="w-6 h-6 text-gray-600" aria-hidden="true" />
               </div>
-              
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
-                  <h3 className="text-lg font-medium text-gray-900">
-                    Step {step.id}: {step.title}
-                  </h3>
-                  {step.completed && (
-                    <span className="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">
-                      Completed
-                    </span>
-                  )}
-                </div>
-                
-                <p className="text-gray-600 mb-4">{step.description}</p>
-                
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-sm text-gray-500">
-                    <Clock className="w-4 h-4" />
-                    <span>{step.timeEstimate}</span>
-                  </div>
-                  
-                  <div className="flex items-center gap-3">
-                    {step.actions.map((action, actionIndex) => (
-                      <Link
-                        key={actionIndex}
-                        href={action.href}
-                        className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
-                          actionIndex === 0
-                            ? 'bg-primary text-white hover:bg-blue-600'
-                            : 'text-primary hover:text-blue-600'
-                        }`}
-                      >
-                        {action.label}
-                      </Link>
-                    ))}
-                  </div>
+
+              <div className="flex-1 min-w-0">
+                <h2 className="text-lg font-medium text-gray-900 mb-2">
+                  Step {index + 1}: {step.title}
+                </h2>
+                <p className="text-gray-600 mb-4">{step.body}</p>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  {step.actions.map((action, actionIndex) => (
+                    <Link
+                      key={action.href + action.label}
+                      href={action.href}
+                      className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
+                        actionIndex === 0
+                          ? 'bg-primary text-white hover:bg-primary-hover'
+                          : 'text-primary hover:text-primary-hover'
+                      }`}
+                    >
+                      {action.label}
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
 
-      {/* Need Help */}
       <div className="bg-gray-50 rounded-lg p-6">
-        <h3 className="text-lg font-medium text-gray-900 mb-2">Need Help Getting Started?</h3>
-        <p className="text-gray-600 mb-4">
-          Email the Melon team and we&rsquo;ll help you get set up.
-        </p>
+        <h2 className="text-lg font-medium text-gray-900 mb-2">Need help getting started?</h2>
+        <p className="text-gray-600 mb-4">Email the Melon team and we&rsquo;ll help you get set up.</p>
         <a
           href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Help getting started')}`}
           className="inline-flex px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors"

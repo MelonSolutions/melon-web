@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 
 export type VerificationStatus = 
   | 'PENDING' 
@@ -401,14 +400,27 @@ export interface UpdateKYCUserRequest {
   }[];
 }
 
-export interface AuditLog {
-  _id: string;
-  userId: string;
-  action: string;
-  performedBy: string;
-  changes: Record<string, any>;
-  timestamp: string;
-  ipAddress?: string;
+/** One line of a request's change history (GET /kyc/:id/audit-logs) */
+export interface KYCHistoryItem {
+  id: string;
+  at: string;
+  scope: 'request' | 'address';
+  addressIndex?: number;
+  addressLabel?: string;
+  event: 'created' | 'updated' | 'deleted';
+  changes: { field: string; from: unknown; to: unknown }[];
+  actor: {
+    type: 'user' | 'api_key' | 'mobile_app' | 'system' | 'unknown';
+    name: string | null;
+  };
+  /** Job name for automatic changes; route for Melon staff */
+  source?: string;
+}
+
+export interface KYCHistory {
+  logs: KYCHistoryItem[];
+  /** Agent id → name, for assignedAgent changes */
+  agentNames: Record<string, string>;
 }
 
 export const STATUS_DISPLAY_NAMES: Record<VerificationStatus, string> = {

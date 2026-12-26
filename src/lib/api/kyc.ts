@@ -4,7 +4,7 @@ import {
   CreateKYCUserRequest, 
   UpdateKYCUserRequest,
   KYCDashboardStats,
-  AuditLog,
+  KYCHistory,
   RejectionCode,
   ReviewNote,
 } from '@/types/kyc';
@@ -321,8 +321,9 @@ export async function deleteDocument(
   });
 }
 
-export async function getAuditLogs(userId: string): Promise<AuditLog[]> {
-  return fetchWithAuth(`${API_BASE_URL}/kyc/${userId}/audit-logs`);
+/** Every status, agent, payment and rejection change on a request, oldest first */
+export async function getKYCHistory(userId: string): Promise<KYCHistory> {
+  return fetchWithAuth(`${API_BASE_URL}/kyc/${userId}/audit-logs`, { cache: 'no-store' });
 }
 
 export async function assignFieldAgent(

@@ -288,17 +288,6 @@ export default function CreateImpactMetricPage() {
           </div>
         </div>
 
-        {/* Report Integration */}
-        <div className="bg-surface rounded-lg border border-gray-200 p-6">
-          <h2 className="text-lg font-medium text-gray-900 mb-6">Report Integration</h2>
-          <p className="text-sm text-gray-500 mb-6">Link this metric to a report question for automatic data updates</p>
-          
-          <div className="text-center py-8 border-2 border-dashed border-gray-300 rounded-lg">
-            <p className="text-gray-500 mb-2">Report integration coming soon</p>
-            <p className="text-xs text-gray-400">You&rsquo;ll be able to link metrics to report questions for automatic updates</p>
-          </div>
-        </div>
-
         {/* Tags & Classification */}
         <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <h2 className="text-lg font-medium text-gray-900 mb-6">Tags & Classification</h2>
