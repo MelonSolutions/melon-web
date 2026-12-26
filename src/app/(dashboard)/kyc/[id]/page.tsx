@@ -32,6 +32,7 @@ import { StatusBadge } from '@/components/kyc/StatusBadge';
 import { EditKYCModal } from '@/components/kyc/EditKYCModal';
 import { RevealIdentifier } from '@/components/kyc/RevealIdentifier';
 import { RejectKYCModal } from '@/components/kyc/RejectKYCModal';
+import { canRejectRequest as canRejectWholeRequest } from '@/lib/kyc-reject';
 import { JobIssuesSection } from '@/components/kyc/issues/IssueThread';
 import { useIssuesForJob } from '@/hooks/useJobIssues';
 import { useAuthContext } from '@/context/AuthContext';
@@ -564,13 +565,9 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
   // Approved and Not Approved both pay the agent; a later whole-request
   // reject does not undo that, so the page must not say otherwise
   const paidAddresses = addresses.filter((a) => a.status === 'VERIFIED' || a.status === 'NOT_APPROVED');
-  const hasOpenAddress = addresses.some(
-    (a) => !a.status || ['PENDING', 'ASSIGNED', 'IN_REVIEW', 'VERIFICATION_SUBMITTED'].includes(a.status),
-  );
   // Mirrors the server: rejecting only closes open addresses, so a request
   // whose visited addresses are all decided has nothing left to reject
-  const canRejectRequest =
-    user.status !== 'REJECTED' && user.status !== 'VERIFIED' && (paidAddresses.length === 0 || hasOpenAddress);
+  const canRejectRequest = canRejectWholeRequest(user);
 
   const userLat = user.latitude ?? user.addresses?.[0]?.latitude;
   const userLng = user.longitude ?? user.addresses?.[0]?.longitude;

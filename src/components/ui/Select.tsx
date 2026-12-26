@@ -6,8 +6,20 @@ export interface SelectProps
   label?: string;
   error?: string;
   helperText?: string;
-  options: Array<{ value: string; label: string }>;
+  /** Options sharing a `group` are shown together under that heading */
+  options: Array<{ value: string; label: string; group?: string }>;
 }
+
+type SelectOption = SelectProps['options'][number];
+
+/** Consecutive options with the same group become one optgroup; ungrouped ones stay as they are */
+const groupOptions = (options: SelectOption[]) =>
+  options.reduce<{ group?: string; options: SelectOption[] }[]>((items, option) => {
+    const last = items[items.length - 1];
+    if (last && option.group && last.group === option.group) last.options.push(option);
+    else items.push({ group: option.group, options: [option] });
+    return items;
+  }, []);
 
 const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
   (
@@ -52,11 +64,23 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             {...props}
           >
-            {options.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
+            {groupOptions(options).map((item) =>
+              item.group ? (
+                <optgroup key={`group-${item.group}`} label={item.group}>
+                  {item.options.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : (
+                item.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))
+              ),
+            )}
           </select>
 
           <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
