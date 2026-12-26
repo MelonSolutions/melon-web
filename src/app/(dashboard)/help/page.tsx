@@ -127,7 +127,9 @@ export default function HelpCenterPage() {
   const guides = [
     {
       title: 'Getting started',
-      description: 'Set up your profile, first project, metrics and survey.',
+      description: isTrial
+        ? 'Build a survey, share it and collect responses.'
+        : 'Create a verification request, follow the visit and decide on the result.',
       href: '/help/getting-started',
       icon: BookOpen,
     },

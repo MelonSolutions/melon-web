@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const API_BASE_URL = 'https://melon-core.onrender.com';
+// Same API the rest of the app uses (lib/api/client.ts), so changing core's address is one setting
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.melon.ng';
 
 export async function GET(
   request: NextRequest,

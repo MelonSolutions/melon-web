@@ -1,6 +1,5 @@
 import React from 'react';
 import DashboardLayout from '@/components/layouts/DashboardLayout';
-// import NotificationDropdown from '@/components/dashboard/NotificationDropdown';
 // import { AuthProvider } from '@/context/AuthContext';
 
 export default function DashboardRootLayout({

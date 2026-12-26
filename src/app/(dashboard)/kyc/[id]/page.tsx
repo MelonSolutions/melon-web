@@ -31,6 +31,7 @@ import Link from 'next/link';
 import { StatusBadge } from '@/components/kyc/StatusBadge';
 import { EditKYCModal } from '@/components/kyc/EditKYCModal';
 import { RevealIdentifier } from '@/components/kyc/RevealIdentifier';
+import { KYCHistory } from '@/components/kyc/KYCHistory';
 import { RejectKYCModal } from '@/components/kyc/RejectKYCModal';
 import { canRejectRequest as canRejectWholeRequest } from '@/lib/kyc-reject';
 import { JobIssuesSection } from '@/components/kyc/issues/IssueThread';
@@ -1313,7 +1314,7 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
               </CardContent>
             </Card>
 
-
+            <KYCHistory kycId={userId} refreshKey={user.updatedAt} />
           </div>
 
           <div className="space-y-6">

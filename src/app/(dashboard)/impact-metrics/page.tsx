@@ -23,7 +23,7 @@ function ImpactMetricsContent() {
     }
   }, [isTrial, authLoading, router]);
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'all-metrics' | 'analytics' | 'reports'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'all-metrics'>('overview');
   const [filters, setFilters] = useState({
     search: '',
     status: '',
@@ -96,8 +96,6 @@ function ImpactMetricsContent() {
           {[
             { id: 'overview', label: 'Overview' },
             { id: 'all-metrics', label: 'All Metrics' },
-            { id: 'analytics', label: 'Analytics' },
-            { id: 'reports', label: 'Report Links' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -192,33 +190,6 @@ function ImpactMetricsContent() {
         </div>
       )}
 
-      {activeTab === 'analytics' && (
-        <div className="bg-surface rounded-lg border border-gray-200 p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">Analytics & Insights</h3>
-          <div className="text-center py-12">
-            <p className="text-gray-500 mb-4">Advanced analytics and insights coming soon</p>
-            <p className="text-sm text-gray-400">Get deeper insights into your metrics performance, trends, and correlations</p>
-          </div>
-        </div>
-      )}
-
-      {activeTab === 'reports' && (
-        <div className="bg-surface rounded-lg border border-gray-200 p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">Report Integration</h3>
-          <div className="text-center py-12">
-            <p className="text-gray-500 mb-4">Report linking functionality coming soon</p>
-            <p className="text-sm text-gray-400 mb-4">
-              Connect your metrics to report questions for automatic data updates
-            </p>
-            <Link
-              href="/impact-metrics/create"
-              className="text-primary hover:text-primary-hover font-medium text-sm"
-            >
-              Create a metric with report linking →
-            </Link>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
