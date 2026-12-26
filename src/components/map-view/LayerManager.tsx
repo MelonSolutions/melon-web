@@ -17,6 +17,8 @@ import {
   Download,
   MapPin
 } from 'lucide-react';
+import { useToast } from '@/components/ui/Toast';
+import { useModal } from '@/components/ui/Modal';
 
 interface Layer {
   id: string;
@@ -48,6 +50,8 @@ export function LayerManager({
   onImportClick,
   onLayerSelect 
 }: LayerManagerProps) {
+  const { askConfirm } = useModal();
+  const { addToast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'layers' | 'data'>('layers');
   const [editingLayer, setEditingLayer] = useState<string | null>(null);
@@ -103,8 +107,15 @@ export function LayerManager({
     }
   };
 
-  const deleteLayer = (layerId: string) => {
-    if (confirm('Are you sure you want to delete this layer?')) {
+  const deleteLayer = async (layerId: string) => {
+    if (
+      await askConfirm({
+        title: 'Delete layer',
+        description: 'The layer and its points will be removed from the map.',
+        confirmText: 'Delete',
+        variant: 'danger',
+      })
+    ) {
       if (onLayerDelete) {
         onLayerDelete(layerId);
       } else {
@@ -143,7 +154,7 @@ export function LayerManager({
 
   const exportLayerData = (layer: Layer) => {
     if (layer.data.length === 0) {
-      alert('No data to export for this layer');
+      addToast({ type: 'info', title: 'Nothing to export', message: 'This layer has no data yet.' });
       return;
     }
 
@@ -499,7 +510,7 @@ export function LayerManager({
                     );
                     
                     if (allData.length === 0) {
-                      alert('No data to export');
+                      addToast({ type: 'info', title: 'Nothing to export', message: 'None of the layers have data yet.' });
                       return;
                     }
 

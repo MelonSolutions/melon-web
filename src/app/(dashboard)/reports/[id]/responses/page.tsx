@@ -27,10 +27,12 @@ import { ReportNavigation } from '@/components/reports/navigation/ReportNavigati
 import OverviewStats from '@/components/reports/analytics/OverviewStats';
 import ResponseTrends from '@/components/reports/analytics/ResponseTrends';
 import QuestionBreakdown from '@/components/reports/analytics/QuestionBreakdown';
+import { useToast } from '@/components/ui/Toast';
 
 interface ResponsesPageProps {}
 
 export default function ReportResponsesPage({}: ResponsesPageProps) {
+  const { addToast } = useToast();
   const params = useParams();
   const router = useRouter();
   const reportId = params.id as string;
@@ -97,7 +99,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
       }
 
       if (responsesToExport.length === 0) {
-        alert('No responses to export');
+        addToast({ type: 'info', title: 'Nothing to export', message: 'This survey has no responses to export yet.' });
         setExportingMode(null);
         return;
       }
@@ -172,7 +174,7 @@ export default function ReportResponsesPage({}: ResponsesPageProps) {
     document.body.removeChild(link);
     } catch (err) {
       console.error('Error exporting responses:', err);
-      alert('Failed to export responses. Please try again.');
+      addToast({ type: 'error', title: 'Could not export responses', message: 'Try again.' });
     } finally {
       setExportingMode(null);
     }

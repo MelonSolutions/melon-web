@@ -40,7 +40,7 @@ export default function ReportSettingsPage() {
   const router = useRouter();
   const reportId = params.id as string;
   const { addToast } = useToast();
-  const { openModal, closeModal } = useModal();
+  const { openModal, closeModal, askConfirm } = useModal();
   
   const { report, loading: reportLoading, refetch } = useReport(reportId);
   const [loading, setLoading] = useState(false);
@@ -161,9 +161,12 @@ export default function ReportSettingsPage() {
   };
 
   const handleDelete = async () => {
-    const confirmed = confirm(
-      `Are you sure you want to delete "${report?.title}"? This will permanently delete the report and all its responses. This action cannot be undone.`
-    );
+    const confirmed = await askConfirm({
+      title: 'Delete survey',
+      description: `"${report?.title}" and all its responses will be deleted permanently. This can't be undone.`,
+      confirmText: 'Delete survey',
+      variant: 'danger',
+    });
     
     if (!confirmed) return;
     

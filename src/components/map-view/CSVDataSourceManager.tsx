@@ -29,7 +29,7 @@ export function CSVDataSourceManager({ onLayerAdd }: CSVDataSourceManagerProps) 
   
   const [dataSources, setDataSources] = useState<CSVDataSource[]>([]);
   const [loading, setLoading] = useState(true);
-  const { openModal, closeModal } = useModal();
+  const { openModal, closeModal, askConfirm } = useModal();
   const [loadingPoints, setLoadingPoints] = useState<string | null>(null);
 
   useEffect(() => {
@@ -105,7 +105,13 @@ export function CSVDataSourceManager({ onLayerAdd }: CSVDataSourceManagerProps) 
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this CSV data source?')) {
+    const ok = await askConfirm({
+      title: 'Delete CSV data source',
+      description: 'This CSV data source will be deleted. This can\'t be undone.',
+      confirmText: 'Delete',
+      variant: 'danger',
+    });
+    if (!ok) {
       return;
     }
 

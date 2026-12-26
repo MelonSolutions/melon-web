@@ -14,6 +14,7 @@ import {
   AGGREGATION_TYPES
 } from '@/types/visualization';
 import { ChartPreview } from './ChartPreview';
+import { useToast } from '@/components/ui/Toast';
 
 interface ChartBuilderProps {
   dataSources: DataSource[];
@@ -22,6 +23,7 @@ interface ChartBuilderProps {
 }
 
 export function ChartBuilder({ dataSources, onSave, onPreview }: ChartBuilderProps) {
+  const { addToast } = useToast();
   const [selectedDataSource, setSelectedDataSource] = useState<DataSource | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
@@ -294,10 +296,10 @@ export function ChartBuilder({ dataSources, onSave, onPreview }: ChartBuilderPro
         setSelectedDataSource(null);
         setPreviewData([]);
       } else {
-        alert(`Failed to save chart: ${result.error}`);
+        addToast({ type: 'error', title: 'Could not save chart', message: result.error || 'Try again.' });
       }
     } catch (error) {
-      alert('Failed to save chart');
+      addToast({ type: 'error', title: 'Could not save chart', message: 'Try again.' });
     } finally {
       setIsSaving(false);
     }
@@ -327,7 +329,7 @@ export function ChartBuilder({ dataSources, onSave, onPreview }: ChartBuilderPro
       a.click();
       URL.revokeObjectURL(url);
     } catch (error) {
-      alert('Failed to export chart');
+      addToast({ type: 'error', title: 'Could not export chart', message: 'Try again.' });
     } finally {
       setIsExporting(false);
     }
