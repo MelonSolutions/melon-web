@@ -231,6 +231,7 @@ export interface KYCUser {
     email: string;
   } | string;
   assignedAt?: string;
+  mobileAgentId?: string;
   agentNotes?: string;
   verifiedAddress?: string;
   verifiedAt?: string;

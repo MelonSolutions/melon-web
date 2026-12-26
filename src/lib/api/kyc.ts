@@ -236,6 +236,20 @@ export async function deleteKYCUser(id: string): Promise<void> {
   });
 }
 
+/**
+ * Closes a request sent twice, while no agent has claimed it. Housekeeping,
+ * not a rejection; the agent app just drops the job.
+ */
+export async function closeKYCAsDuplicate(
+  id: string,
+  body: { duplicateOf?: string; note?: string }
+): Promise<{ message: string; id: string; duplicateOf: string | null }> {
+  return fetchWithAuth(`${API_BASE_URL}/kyc/${id}/close-duplicate`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
 export async function bulkDeleteKYCUsers(userIds: string[]): Promise<any> {
   return fetchWithAuth(`${API_BASE_URL}/kyc/bulk-delete`, {
     method: 'DELETE',

@@ -86,8 +86,20 @@ export function historyLines(item: KYCHistoryItem, agentNames: Record<string, st
         if (c.to) lines.push(`Note: “${String(c.to)}”`);
         break;
       case 'isDeleted':
+        // An archive (re-log, duplicate) explains itself in archivedReason
+        if (c.to && has('archivedReason')) break;
         lines.push(c.to ? 'Request deleted' : 'Request restored');
         break;
+      case 'archivedReason':
+        if (typeof c.to === 'string' && c.to.startsWith('Closed as duplicate')) {
+          const note = c.to.split('. Note: ')[1];
+          lines.push(has('supersededBy') ? 'Closed as a duplicate of another request' : 'Closed as a duplicate');
+          if (note) lines.push(`Note: “${note}”`);
+        } else if (c.to) {
+          lines.push(String(c.to));
+        }
+        break;
+      // supersededBy: covered by the archivedReason line
       case 'addressDetails': {
         const fields = Array.isArray(c.to) ? c.to : [];
         const labels = [...new Set(fields.map((f) => ADDRESS_FIELD_LABELS[f as string] || String(f)))];

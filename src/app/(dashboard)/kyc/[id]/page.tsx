@@ -18,6 +18,7 @@ import {
   XCircle,
   Edit2,
   ShieldAlert,
+  Copy,
   RotateCcw,
   Eye,
   Download,
@@ -33,6 +34,8 @@ import { EditKYCModal } from '@/components/kyc/EditKYCModal';
 import { RevealIdentifier } from '@/components/kyc/RevealIdentifier';
 import { KYCHistory } from '@/components/kyc/KYCHistory';
 import { RejectKYCModal } from '@/components/kyc/RejectKYCModal';
+import { CloseDuplicateModal } from '@/components/kyc/CloseDuplicateModal';
+import { canCloseAsDuplicate } from '@/lib/kyc-duplicate';
 import { canRejectRequest as canRejectWholeRequest } from '@/lib/kyc-reject';
 import { JobIssuesSection } from '@/components/kyc/issues/IssueThread';
 import { useIssuesForJob } from '@/hooks/useJobIssues';
@@ -569,6 +572,13 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
   // Mirrors the server: rejecting only closes open addresses, so a request
   // whose visited addresses are all decided has nothing left to reject
   const canRejectRequest = canRejectWholeRequest(user);
+  // Housekeeping for a request sent twice, while no agent has it
+  const canCloseDuplicate = canCloseAsDuplicate(user);
+  const openCloseDuplicate = () =>
+    openModal(
+      <CloseDuplicateModal user={user} onClose={closeModal} onClosed={() => router.push('/kyc')} />,
+      { size: 'md' }
+    );
 
   const userLat = user.latitude ?? user.addresses?.[0]?.latitude;
   const userLng = user.longitude ?? user.addresses?.[0]?.longitude;
@@ -603,12 +613,33 @@ export default function KYCUserDetailsPage({ params }: PageProps) {
                 Revive Job
               </Button>
             )}
+            {canCloseDuplicate && (
+              <Button
+                variant="secondary"
+                size="sm"
+                icon={<Copy className="w-4 h-4" />}
+                onClick={openCloseDuplicate}
+                className="flex-1 sm:flex-none"
+              >
+                Close as duplicate
+              </Button>
+            )}
             {canRejectRequest && (
               <Button
                 variant="danger"
                 size="sm"
                 icon={<ShieldAlert className="w-4 h-4" />}
-                onClick={() => openModal(<RejectKYCModal user={user} onClose={closeModal} onSuccess={refetch} />, { size: 'lg' })}
+                onClick={() =>
+                  openModal(
+                    <RejectKYCModal
+                      user={user}
+                      onClose={closeModal}
+                      onSuccess={refetch}
+                      onCloseAsDuplicate={canCloseDuplicate ? () => { closeModal(); openCloseDuplicate(); } : undefined}
+                    />,
+                    { size: 'lg' }
+                  )
+                }
                 className="flex-1 sm:flex-none"
               >
                 Reject Request

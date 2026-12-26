@@ -43,9 +43,11 @@ interface RejectKYCModalProps {
     user: KYCUser;
     onClose: () => void;
     onSuccess: () => void;
+    /** Set when nobody has claimed the request: offers Close as duplicate instead */
+    onCloseAsDuplicate?: () => void;
 }
 
-export function RejectKYCModal({ user, onClose, onSuccess }: RejectKYCModalProps) {
+export function RejectKYCModal({ user, onClose, onSuccess, onCloseAsDuplicate }: RejectKYCModalProps) {
     const { addToast } = useToast();
     const [loading, setLoading] = useState(false);
     const [uploading, setUploading] = useState(false);
@@ -204,6 +206,18 @@ export function RejectKYCModal({ user, onClose, onSuccess }: RejectKYCModalProps
                         required
                         autoFocus
                     />
+
+                    {code === 'DUPLICATE_REQUEST' && onCloseAsDuplicate && (
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900">
+                            <p className="flex-1">
+                                Nobody has claimed this request yet. Close it as a duplicate instead: it isn&rsquo;t
+                                recorded as a rejection.
+                            </p>
+                            <Button type="button" variant="secondary" size="sm" onClick={onCloseAsDuplicate}>
+                                Close as duplicate
+                            </Button>
+                        </div>
+                    )}
 
                     {isCustomerFault && agentsAffected && (
                         <div className="flex gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
