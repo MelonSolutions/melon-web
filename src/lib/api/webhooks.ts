@@ -7,7 +7,10 @@ export interface WebhookEndpoint {
   url: string;
   events: string[];
   environment?: 'live' | 'sandbox' | 'all';
-  status: 'active' | 'disabled';
+  // melon-core sets 'inactive' when it disables an endpoint after repeated failed deliveries
+  status: 'active' | 'inactive';
+  disabledReason?: string;
+  consecutiveFailures?: number;
   description?: string;
   createdAt: string;
 }
@@ -71,6 +74,21 @@ export const rotateEndpointSecret = async (id: string): Promise<{ secret: string
   } catch (error) {
     throw error;
   }
+};
+
+export const reenableEndpoint = async (id: string): Promise<WebhookEndpoint> => {
+  const response = await authFetch(`${API_BASE_URL}/webhooks/config/${id}`, {
+    method: 'PUT',
+    headers: getAuthHeaders(),
+    body: JSON.stringify({ status: 'active' }),
+  });
+
+  if (!response.ok) {
+    throw await response.json();
+  }
+
+  const result = await response.json();
+  return result.data;
 };
 
 export const deleteEndpoint = async (id: string): Promise<void> => {
