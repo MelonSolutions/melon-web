@@ -5,6 +5,8 @@ import { useState } from 'react';
 import { Upload, Database, MoreHorizontal, Eye, Trash2 } from 'lucide-react';
 import { DataSource } from '@/types/visualization';
 import { formatDistanceToNow } from 'date-fns';
+import { useToast } from '@/components/ui/Toast';
+import { useModal } from '@/components/ui/Modal';
 
 interface DataSourceManagerProps {
   dataSources: DataSource[];
@@ -21,6 +23,8 @@ export function DataSourceManager({
   onDelete, 
   onPreview 
 }: DataSourceManagerProps) {
+  const { askConfirm } = useModal();
+  const { addToast } = useToast();
   const [showActions, setShowActions] = useState<string | null>(null);
   const [previewData, setPreviewData] = useState<any>(null);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
@@ -52,14 +56,21 @@ export function DataSourceManager({
           if (result.success) {
             setPreviewData(result.data);
           } else {
-            alert(`Failed to preview: ${result.error}`);
+            addToast({ type: 'error', title: 'Could not preview data source', message: result.error || 'Try again.' });
           }
           break;
         case 'delete':
-          if (confirm('Are you sure you want to delete this data source?')) {
+          if (
+            await askConfirm({
+              title: 'Delete data source',
+              description: 'This data source will be deleted. This can\'t be undone.',
+              confirmText: 'Delete',
+              variant: 'danger',
+            })
+          ) {
             const deleteResult = await onDelete(dataSourceId);
             if (!deleteResult.success) {
-              alert(`Failed to delete: ${deleteResult.error}`);
+              addToast({ type: 'error', title: 'Could not delete data source', message: deleteResult.error || 'Try again.' });
             }
           }
           break;

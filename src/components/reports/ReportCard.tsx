@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { duplicateReport, deleteReport, unpublishReport } from '@/lib/api/reports';
 import { EmailSharingModal } from '@/components/reports/EmailSharingModal';
+import { useToast } from '@/components/ui/Toast';
+import { useModal } from '@/components/ui/Modal';
 
 interface Report {
   _id: string;
@@ -40,6 +42,8 @@ interface ReportCardProps {
 }
 
 export function ReportCard({ report, view, onRefetch }: ReportCardProps) {
+  const { askConfirm } = useModal();
+  const { addToast } = useToast();
   const [showDropdown, setShowDropdown] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showEmailModal, setShowEmailModal] = useState(false);
@@ -65,9 +69,12 @@ export function ReportCard({ report, view, onRefetch }: ReportCardProps) {
   };
 
   const handleUnpublish = async () => {
-    const confirmed = confirm(
-      `Unpublish "${report.title}"? This takes the form offline and moves it back to Draft without deleting existing responses.`
-    );
+    const confirmed = await askConfirm({
+      title: 'Unpublish survey',
+      description: `"${report.title}" will go offline and move back to Draft. Its responses are kept.`,
+      confirmText: 'Unpublish',
+      variant: 'warning',
+    });
 
     if (!confirmed) return;
 
@@ -84,7 +91,12 @@ export function ReportCard({ report, view, onRefetch }: ReportCardProps) {
   };
 
   const handleDelete = async () => {
-    const confirmed = confirm(`Are you sure you want to delete "${report.title}"? This action cannot be undone.`);
+    const confirmed = await askConfirm({
+      title: 'Delete survey',
+      description: `"${report.title}" and all its responses will be deleted permanently. This can't be undone.`,
+      confirmText: 'Delete survey',
+      variant: 'danger',
+    });
     
     if (!confirmed) return;
 
@@ -102,7 +114,7 @@ export function ReportCard({ report, view, onRefetch }: ReportCardProps) {
 
 const handleShare = async () => {
   if (report.status !== 'PUBLISHED') {
-    alert('Only published reports can be shared.');
+    addToast({ type: 'info', title: 'Publish the survey first', message: 'Only published surveys can be shared.' });
     return;
   }
 
@@ -110,7 +122,7 @@ const handleShare = async () => {
   
   try {
     await navigator.clipboard.writeText(shareUrl);
-    alert('Share link copied to clipboard!');
+    addToast({ type: 'success', title: 'Share link copied' });
   } catch (error) {
     console.error('Failed to copy link:', error);
     const textArea = document.createElement('textarea');
@@ -119,7 +131,7 @@ const handleShare = async () => {
     textArea.select();
     document.execCommand('copy');
     document.body.removeChild(textArea);
-    alert('Share link copied to clipboard!');
+    addToast({ type: 'success', title: 'Share link copied' });
   }
   setShowDropdown(false);
 };

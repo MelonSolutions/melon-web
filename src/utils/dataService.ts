@@ -225,10 +225,10 @@ export class DataService {
     window.URL.revokeObjectURL(url);
   }
 
-  static exportLayerAsCSV(layer: Layer): void {
+  /** Returns false, without downloading, when the layer has no data; the caller tells the user */
+  static exportLayerAsCSV(layer: Layer): boolean {
     if (layer.data.length === 0) {
-      alert('No data to export for this layer');
-      return;
+      return false;
     }
 
     const csvContent = [
@@ -249,16 +249,17 @@ export class DataService {
     link.download = `${layer.name.replace(/\s+/g, '_')}.csv`;
     link.click();
     window.URL.revokeObjectURL(url);
+    return true;
   }
 
-  static exportAllLayersAsCSV(layers: Layer[]): void {
+  /** Returns false, without downloading, when no layer has data; the caller tells the user */
+  static exportAllLayersAsCSV(layers: Layer[]): boolean {
     const allData = layers.flatMap(layer => 
       layer.data.map(point => ({ ...point, layer: layer.name }))
     );
     
     if (allData.length === 0) {
-      alert('No data to export');
-      return;
+      return false;
     }
 
     const csvContent = [
@@ -277,5 +278,6 @@ export class DataService {
     link.download = 'all_layers_data.csv';
     link.click();
     window.URL.revokeObjectURL(url);
+    return true;
   }
 }

@@ -3,6 +3,7 @@
 
 import { useState, useRef } from 'react';
 import { X, Upload, CheckCircle, Loader, AlertCircle, Download } from 'lucide-react';
+import { useToast } from '@/components/ui/Toast';
 
 interface ImportDataModalProps {
   isOpen: boolean;
@@ -11,6 +12,7 @@ interface ImportDataModalProps {
 }
 
 export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalProps) {
+  const { addToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [importName, setImportName] = useState('');
   const [mappings, setMappings] = useState({
@@ -109,7 +111,7 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
       };
       reader.readAsText(selectedFile);
     } else {
-      alert('Please select a valid CSV file');
+      addToast({ type: 'error', title: 'Choose a CSV file', message: 'Only .csv files can be imported.' });
     }
   };
 
@@ -234,7 +236,7 @@ export function ImportDataModal({ isOpen, onClose, onImport }: ImportDataModalPr
       
     } catch (error) {
       console.error('Import error:', error);
-      alert(`Import failed: ${error instanceof Error ? error.message : 'Please check your CSV format.'}`);
+      addToast({ type: 'error', title: 'Import failed', message: error instanceof Error ? error.message : 'Check the CSV format and try again.' });
     } finally {
       setIsProcessing(false);
     }

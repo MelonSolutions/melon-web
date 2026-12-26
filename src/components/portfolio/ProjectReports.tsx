@@ -5,12 +5,14 @@ import { FileText, Plus, Link as LinkIcon, Trash2, ExternalLink, Loader2 } from 
 import { useProjectReports, useProjectReportActions } from '@/hooks/usePortfolio';
 import { LinkReportModal } from './LinkReportModal';
 import { useRouter } from 'next/navigation';
+import { useModal } from '@/components/ui/Modal';
 
 interface ProjectReportsProps {
   projectId: string;
 }
 
 export function ProjectReports({ projectId }: ProjectReportsProps) {
+  const { askConfirm } = useModal();
   const router = useRouter();
   const { reports, loading, error, refetch } = useProjectReports(projectId);
   const { unlinkReport, loading: actionLoading } = useProjectReportActions();
@@ -18,7 +20,13 @@ export function ProjectReports({ projectId }: ProjectReportsProps) {
   const [unlinkingId, setUnlinkingId] = useState<string | null>(null);
 
   const handleUnlink = async (reportId: string) => {
-    if (!confirm('Are you sure you want to unlink this report from the project?')) {
+    const ok = await askConfirm({
+      title: 'Unlink survey',
+      description: 'The survey will no longer be listed on this project. The survey and its responses are kept.',
+      confirmText: 'Unlink',
+      variant: 'warning',
+    });
+    if (!ok) {
       return;
     }
 

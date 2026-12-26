@@ -4,8 +4,10 @@ import { useState, useEffect } from 'react';
 import { Search, Settings, AlertCircle, RefreshCw, ChevronLeft, ChevronRight, Building2 } from 'lucide-react';
 import { adminApiClient, Organization, OrganizationRestrictions, AccessLevel, OrganizationStatus } from '@/lib/api/admin';
 import RestrictionEditorModal from './RestrictionEditorModal';
+import { useToast } from '@/components/ui/Toast';
 
 export default function RestrictionsTab() {
+  const { addToast } = useToast();
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [restrictions, setRestrictions] = useState<Map<string, OrganizationRestrictions>>(new Map());
   const [loading, setLoading] = useState(true);
@@ -87,7 +89,7 @@ export default function RestrictionsTab() {
         )
       );
     } catch (err: any) {
-      alert(err.message || 'Failed to toggle white-label status');
+      addToast({ type: 'error', title: 'Could not change white-label status', message: err.message || 'Try again.' });
     }
   };
 

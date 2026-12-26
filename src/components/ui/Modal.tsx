@@ -5,11 +5,14 @@
 
 import { ReactNode, useEffect, createContext, useContext, useState, isValidElement } from 'react';
 import { X, AlertTriangle, CheckCircle, Info, Upload, Trash2 } from 'lucide-react';
+import { useToast } from '@/components/ui/Toast';
 
 interface ModalContextType {
   openModal: (content: ReactNode | ModalConfig, options?: ModalOptions) => void;
   closeModal: () => void;
   openConfirmModal: (config: ConfirmModalConfig) => void;
+  /** Resolves true on confirm, false on Cancel; closing with X, Escape or the backdrop leaves it unresolved, so nothing runs */
+  askConfirm: (config: Omit<ConfirmModalConfig, 'onConfirm' | 'onCancel'>) => Promise<boolean>;
   openUploadModal: (config: UploadModalConfig) => void;
 }
 
@@ -107,6 +110,11 @@ export function ModalProvider({ children }: { children: ReactNode; }) {
     openModal(modalConfig, { size: 'sm', closable: true });
   };
 
+  const askConfirm = (config: Omit<ConfirmModalConfig, 'onConfirm' | 'onCancel'>) =>
+    new Promise<boolean>((resolve) => {
+      openConfirmModal({ ...config, onConfirm: () => resolve(true), onCancel: () => resolve(false) });
+    });
+
   const openUploadModal = (config: UploadModalConfig) => {
     setContent(<UploadModalContent config={config} onClose={closeModal} />);
     setOptions({ size: 'md', closable: true });
@@ -158,7 +166,7 @@ export function ModalProvider({ children }: { children: ReactNode; }) {
   };
 
   return (
-    <ModalContext.Provider value={{ openModal, closeModal, openConfirmModal, openUploadModal }}>
+    <ModalContext.Provider value={{ openModal, closeModal, openConfirmModal, askConfirm, openUploadModal }}>
       {children}
 
       {isOpen && (
@@ -292,6 +300,7 @@ function StandardModalContent({ config, onClose }: { config: ModalConfig; onClos
 
 // Upload Modal Content Component
 function UploadModalContent({ config, onClose }: { config: UploadModalConfig; onClose: () => void; }) {
+  const { addToast } = useToast();
   const [isDragOver, setIsDragOver] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
 
@@ -302,7 +311,7 @@ function UploadModalContent({ config, onClose }: { config: UploadModalConfig; on
     if (config.maxSize) {
       for (let i = 0; i < files.length; i++) {
         if (files[i].size > config.maxSize) {
-          alert(`File ${files[i].name} exceeds maximum size of ${(config.maxSize / 1024 / 1024).toFixed(1)}MB`);
+          addToast({ type: 'error', title: 'File too large', message: `${files[i].name} is over the ${(config.maxSize / 1024 / 1024).toFixed(1)} MB limit.` });
           return;
         }
       }

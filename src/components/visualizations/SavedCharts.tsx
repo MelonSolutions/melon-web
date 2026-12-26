@@ -5,6 +5,8 @@ import { MoreHorizontal, Edit, Eye, Share2, Trash2, Copy } from 'lucide-react';
 import { ChartConfig, CHART_TYPES } from '@/types/visualization';
 import { formatDistanceToNow } from 'date-fns';
 import { ChartPreview } from './ChartPreview';
+import { useToast } from '@/components/ui/Toast';
+import { useModal } from '@/components/ui/Modal';
 
 interface SavedChartsProps {
   charts: ChartConfig[];
@@ -15,6 +17,8 @@ interface SavedChartsProps {
 }
 
 export function SavedCharts({ charts, onEdit, onDuplicate, onDelete, onShare }: SavedChartsProps) {
+  const { askConfirm } = useModal();
+  const { addToast } = useToast();
   const [showActions, setShowActions] = useState<string | null>(null);
   const [previewChart, setPreviewChart] = useState<ChartConfig | null>(null);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
@@ -51,14 +55,21 @@ export function SavedCharts({ charts, onEdit, onDuplicate, onDelete, onShare }: 
           await onDuplicate(chart);
           break;
         case 'delete':
-          if (confirm('Are you sure you want to delete this chart?')) {
+          if (
+            await askConfirm({
+              title: 'Delete chart',
+              description: `"${chart.name}" will be deleted. This can't be undone.`,
+              confirmText: 'Delete',
+              variant: 'danger',
+            })
+          ) {
             await onDelete(chart.id);
           }
           break;
         case 'share':
           const result = await onShare(chart);
           if (result.success) {
-            alert('Chart link copied to clipboard!');
+            addToast({ type: 'success', title: 'Chart link copied' });
           }
           break;
         case 'preview':

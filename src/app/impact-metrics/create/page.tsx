@@ -13,8 +13,10 @@ import {
   TrackingStatus,
   getMetricTypeDisplayName 
 } from '@/types/impact-metrics';
+import { useToast } from '@/components/ui/Toast';
 
 export default function CreateImpactMetricPage() {
+  const { addToast } = useToast();
   const router = useRouter();
   const { createMetric, loading } = useImpactMetricActions();
   const [tags, setTags] = useState<string[]>([]);
@@ -41,27 +43,27 @@ export default function CreateImpactMetricPage() {
     try {
       // Validation
       if (!formData.name.trim()) {
-        alert('Please enter a metric name');
+        addToast({ type: 'error', title: 'Check the form', message: 'Enter a metric name.' });
         return;
       }
 
       if (!formData.startDate || !formData.endDate) {
-        alert('Please select start and end dates');
+        addToast({ type: 'error', title: 'Check the form', message: 'Select a start date and an end date.' });
         return;
       }
 
       if (new Date(formData.startDate) >= new Date(formData.endDate)) {
-        alert('End date must be after start date');
+        addToast({ type: 'error', title: 'Check the form', message: 'The end date must be after the start date.' });
         return;
       }
 
       if (formData.target <= 0) {
-        alert('Please enter a valid target value');
+        addToast({ type: 'error', title: 'Check the form', message: 'Enter a target greater than 0.' });
         return;
       }
 
       if (formData.scoringWeight <= 0 || formData.scoringWeight > 100) {
-        alert('Scoring weight must be between 1 and 100');
+        addToast({ type: 'error', title: 'Check the form', message: 'Scoring weight must be between 1 and 100.' });
         return;
       }
 
@@ -77,7 +79,7 @@ export default function CreateImpactMetricPage() {
       }
     } catch (error) {
       console.error('Error creating metric:', error);
-      alert('Failed to create metric. Please try again.');
+      addToast({ type: 'error', title: 'Could not create metric', message: 'Try again.' });
     }
   };
 

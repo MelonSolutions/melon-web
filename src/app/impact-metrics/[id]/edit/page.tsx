@@ -12,8 +12,10 @@ import {
   MetricType, 
   getMetricTypeDisplayName 
 } from '@/types/impact-metrics';
+import { useToast } from '@/components/ui/Toast';
 
 export default function EditImpactMetricPage() {
+  const { addToast } = useToast();
   const router = useRouter();
   const params = useParams();
   const metricId = params.id as string;
@@ -67,27 +69,27 @@ export default function EditImpactMetricPage() {
     try {
       // Validation
       if (!formData.name?.trim()) {
-        alert('Please enter a metric name');
+        addToast({ type: 'error', title: 'Check the form', message: 'Enter a metric name.' });
         return;
       }
 
       if (!formData.startDate || !formData.endDate) {
-        alert('Please select start and end dates');
+        addToast({ type: 'error', title: 'Check the form', message: 'Select a start date and an end date.' });
         return;
       }
 
       if (formData.startDate && formData.endDate && new Date(formData.startDate) >= new Date(formData.endDate)) {
-        alert('End date must be after start date');
+        addToast({ type: 'error', title: 'Check the form', message: 'The end date must be after the start date.' });
         return;
       }
 
       if (!formData.target || formData.target <= 0) {
-        alert('Please enter a valid target value');
+        addToast({ type: 'error', title: 'Check the form', message: 'Enter a target greater than 0.' });
         return;
       }
 
       if (!formData.scoringWeight || formData.scoringWeight <= 0 || formData.scoringWeight > 100) {
-        alert('Scoring weight must be between 1 and 100');
+        addToast({ type: 'error', title: 'Check the form', message: 'Scoring weight must be between 1 and 100.' });
         return;
       }
 
@@ -98,7 +100,7 @@ export default function EditImpactMetricPage() {
       }
     } catch (error) {
       console.error('Error updating metric:', error);
-      alert('Failed to update metric. Please try again.');
+      addToast({ type: 'error', title: 'Could not update metric', message: 'Try again.' });
     }
   };
 

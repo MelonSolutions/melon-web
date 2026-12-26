@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { X, Mail, Plus, Trash2, Send, Loader2, CheckCircle } from 'lucide-react';
 import { useAuthContext } from '@/context/AuthContext';
 import { authFetch } from '@/lib/auth/session';
+import { useToast } from '@/components/ui/Toast';
 
 interface EmailSharingModalProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ interface EmailSharingModalProps {
 }
 
 export function EmailSharingModal({ isOpen, onClose, report, shareUrl }: EmailSharingModalProps) {
+  const { addToast } = useToast();
   const [recipients, setRecipients] = useState<string[]>(['']);
   const [personalMessage, setPersonalMessage] = useState('');
   const [loading, setLoading] = useState(false);
@@ -54,12 +56,12 @@ export function EmailSharingModal({ isOpen, onClose, report, shareUrl }: EmailSh
     );
     
     if (validEmails.length === 0) {
-      alert('Please add at least one valid email address');
+      addToast({ type: 'error', title: 'Add an email address', message: 'Enter at least one valid email address.' });
       return;
     }
 
     if (!isAuthenticated) {
-      alert('You are not logged in. Please log in again.');
+      addToast({ type: 'error', title: 'You are signed out', message: 'Sign in again to send the survey.' });
       return;
     }
 
@@ -97,7 +99,7 @@ export function EmailSharingModal({ isOpen, onClose, report, shareUrl }: EmailSh
 
     } catch (error) {
       console.error('Error sending emails:', error);
-      alert(error instanceof Error ? error.message : 'Failed to send emails. Please try again.');
+      addToast({ type: 'error', title: 'Could not send emails', message: error instanceof Error ? error.message : 'Try again.' });
     } finally {
       setLoading(false);
     }

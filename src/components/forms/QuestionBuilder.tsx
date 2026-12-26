@@ -5,6 +5,7 @@ import { Plus } from 'lucide-react';
 import type { Question, QuestionType } from '@/types/reports';
 import { QuestionEditor } from './QuestionEditor';
 import { QUESTION_TYPES, duplicateOf, newQuestion } from './question-types';
+import { useModal } from '@/components/ui/Modal';
 
 /** After a render, scroll a question into view and put the cursor in its title. */
 export function focusQuestion(id: string) {
@@ -66,6 +67,7 @@ interface QuestionBuilderProps {
  * Every survey editor (create, edit, shared edit link) uses this one.
  */
 export function QuestionBuilder({ questions, onChange, confirmDelete, errors, minQuestions = 1 }: QuestionBuilderProps) {
+  const { askConfirm } = useModal();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -112,7 +114,13 @@ export function QuestionBuilder({ questions, onChange, confirmDelete, errors, mi
     const target = questions[index];
     const proceed = () => onChange(questions.filter((q) => q.id !== target.id));
     if (confirmDelete) confirmDelete(target, proceed);
-    else if (window.confirm('Delete this question?')) proceed();
+    else
+      void askConfirm({
+        title: 'Delete question',
+        description: 'This question will be removed from the form.',
+        confirmText: 'Delete',
+        variant: 'danger',
+      }).then((ok) => ok && proceed());
   };
 
   return (
